@@ -1,0 +1,322 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "username": "admin",
+      "password": "$2a$10$wVAku9nNrc8mbRtQKsQNGuxt6M/aV4v66cnrHT4SccrGxUzZX3OHy",
+      "role": "admin",
+      "name": "Administrator"
+    },
+    {
+      "id": "u2",
+      "username": "user",
+      "password": "$2a$10$LVEFh3QqXLe/XUkLC2qa.uWQddsQX7ol/7X8xqan/b/7.w9ymqtwO",
+      "role": "customer",
+      "name": "John Smith",
+      "customerId": "c1"
+    },
+    {
+      "id": "u3",
+      "username": "tech1",
+      "password": "$2a$10$5rWCHWTzmVK6G4XD7YCTZuErWHHLMttupjNlI.xcpn11lPgw5xOGa",
+      "role": "technician",
+      "name": "Abdul Hameed (Nikka)",
+      "technicianId": "t1"
+    },
+    {
+      "id": "u4",
+      "username": "tech2",
+      "password": "$2a$10$iUsSGqWPPmANG1253m.JguTqorvpeRJaHne8JIBVBqEV4Ca/Jxere",
+      "role": "technician",
+      "name": "Kamran",
+      "technicianId": "t2"
+    },
+    {
+      "id": "u5",
+      "username": "tech3",
+      "password": "$2a$10$cNrsZ1M8SKS7YrM9q5uP..rB0rp3BYndX.drHNqq6gsJPJPkHIom6",
+      "role": "technician",
+      "name": "Farhan",
+      "technicianId": "t3"
+    },
+    {
+      "id": "u6",
+      "username": "tech4",
+      "password": "$2a$10$fE32/oCFXyjD0VKfPB3X5ueCU8kpCe9/E01pncAKviHqyKzUcNw72",
+      "role": "technician",
+      "name": "Hamza Ali",
+      "technicianId": "t4"
+    }
+  ],
+  "customers": [
+    {
+      "id": "c1",
+      "name": "John Smith",
+      "phone": "+923001234567",
+      "email": "john@email.com",
+      "cars": [
+        {
+          "id": "car1",
+          "plate": "ABC-1234",
+          "make": "Toyota",
+          "model": "Corolla",
+          "year": 2022,
+          "color": "White",
+          "engine": "Petrol",
+          "km": 45230,
+          "services": [
+            {
+              "id": "s1",
+              "type": "Engine Oil Change",
+              "date": "2026-11-15",
+              "km": 45230,
+              "cost": 85,
+              "tech": "Ahmed Khan",
+              "parts": "Mobil 1 5W-30",
+              "warranty": 6,
+              "next": 55230,
+              "notes": ""
+            },
+            {
+              "id": "s2",
+              "type": "Brake Pad Replacement",
+              "date": "2026-10-28",
+              "km": 42100,
+              "cost": 220,
+              "tech": "Ahmed Khan",
+              "parts": "Bosch Ceramic",
+              "warranty": 12,
+              "next": 62100,
+              "notes": ""
+            }
+          ]
+        },
+        {
+          "id": "car2",
+          "plate": "XYZ-5678",
+          "make": "Honda",
+          "model": "Civic",
+          "year": 2020,
+          "color": "Black",
+          "engine": "Petrol",
+          "km": 62500,
+          "services": [
+            {
+              "id": "s3",
+              "type": "Engine Oil Change",
+              "date": "2026-10-05",
+              "km": 62500,
+              "cost": 75,
+              "tech": "Ahmed Khan",
+              "parts": "Castrol EDGE 5W-30",
+              "warranty": 6,
+              "next": 72500,
+              "notes": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "name": "Mike Johnson",
+      "phone": "+923009876543",
+      "email": "mike@email.com",
+      "cars": [
+        {
+          "id": "car3",
+          "plate": "DEF-9012",
+          "make": "Suzuki",
+          "model": "Swift",
+          "year": 2021,
+          "color": "Red",
+          "engine": "Petrol",
+          "km": 28000,
+          "services": [
+            {
+              "id": "s4",
+              "type": "AC Service & Gas Refill",
+              "date": "2026-11-10",
+              "km": 28000,
+              "cost": 120,
+              "tech": "Sara Riaz",
+              "parts": "R134a Gas",
+              "warranty": 3,
+              "next": 38000,
+              "notes": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": "b1795796045795",
+      "name": "Tariq mahmood",
+      "phone": "03002927221",
+      "email": "cyberfreakf9@yahoo.com",
+      "plate": "KKF-1118",
+      "date": "2026-11-30",
+      "time": "12:00",
+      "service": "Radiator Service",
+      "description": "Engine hot need radiator service and coolant change",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "pending",
+      "createdAt": "2026-11-27T16:14:05.797Z",
+      "notificationsSent": false
+    }
+  ],
+  "jobs": [
+    {
+      "id": "j1",
+      "customer": "John Smith",
+      "plate": "ABC-1234",
+      "phone": "+923001234567",
+      "service": "Engine Oil Change",
+      "tech": "Ahmed Khan",
+      "techId": "t1",
+      "cost": 85,
+      "status": "in-progress",
+      "notes": "Regular maintenance",
+      "createdAt": "2026-11-26T09:00:00"
+    },
+    {
+      "id": "j2",
+      "customer": "Mike Johnson",
+      "plate": "DEF-9012",
+      "phone": "+923009876543",
+      "service": "AC Service",
+      "tech": "Sara Riaz",
+      "techId": "t2",
+      "cost": 120,
+      "status": "pending",
+      "notes": "Gas refill needed",
+      "createdAt": "2026-11-26T10:30:00"
+    },
+    {
+      "id": "j3",
+      "customer": "Sarah Williams",
+      "plate": "GHI-3456",
+      "phone": "+923005551234",
+      "service": "Brake Pad Replacement",
+      "tech": "Bilal Ahmed",
+      "techId": "t3",
+      "cost": 220,
+      "status": "completed",
+      "notes": "Front pads",
+      "createdAt": "2026-11-25T14:00:00",
+      "completedAt": "2026-11-25T16:30:00",
+      "actualCost": 220
+    }
+  ],
+  "technicians": [
+    {
+      "id": "t1",
+      "name": "Abdul Hameed (Nikka)",
+      "role": "Senior Mechanic",
+      "specialty": "Engine & Mechanical",
+      "phone": "+923001234567",
+      "email": "ahmed@autocare.com",
+      "username": "tech1"
+    },
+    {
+      "id": "t2",
+      "name": "Kamran",
+      "role": "Radiator",
+      "specialty": "AC & Radiator",
+      "phone": "+923009876543",
+      "email": "sara@autocare.com",
+      "username": "tech2"
+    },
+    {
+      "id": "t3",
+      "name": "Farhan",
+      "role": "Master Electrician",
+      "specialty": "Auto Electrician",
+      "phone": "+923001112233",
+      "email": "bilal@autocare.com",
+      "username": "tech3"
+    },
+    {
+      "id": "t4",
+      "name": "Hamza Ali",
+      "role": "Lead Electrician",
+      "specialty": "Auto Electrician",
+      "phone": "+923004445566",
+      "email": "hamza@autocare.com",
+      "username": "tech4"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "i1",
+      "name": "Mobil 1 5W-30 (1L)",
+      "category": "Engine Oil",
+      "stock": 45,
+      "price": 18,
+      "alert": 10
+    },
+    {
+      "id": "i2",
+      "name": "Castrol EDGE 5W-30 (1L)",
+      "category": "Engine Oil",
+      "stock": 30,
+      "price": 16,
+      "alert": 10
+    },
+    {
+      "id": "i3",
+      "name": "Bosch Ceramic Brake Pads (Front)",
+      "category": "Brake Parts",
+      "stock": 12,
+      "price": 85,
+      "alert": 5
+    },
+    {
+      "id": "i4",
+      "name": "K&N Air Filter",
+      "category": "Filters",
+      "stock": 25,
+      "price": 35,
+      "alert": 8
+    },
+    {
+      "id": "i5",
+      "name": "OEM Oil Filter",
+      "category": "Filters",
+      "stock": 40,
+      "price": 12,
+      "alert": 15
+    },
+    {
+      "id": "i6",
+      "name": "NGK Iridium Spark Plug",
+      "category": "Spark Plugs",
+      "stock": 60,
+      "price": 15,
+      "alert": 20
+    },
+    {
+      "id": "i7",
+      "name": "R134a AC Gas (250g)",
+      "category": "AC Gas",
+      "stock": 8,
+      "price": 25,
+      "alert": 10
+    },
+    {
+      "id": "i8",
+      "name": "Car Battery 12V 60Ah",
+      "category": "Battery",
+      "stock": 5,
+      "price": 120,
+      "alert": 3
+    }
+  ],
+  "backupDate": "2026-11-28T12:13:58.164Z"
+}

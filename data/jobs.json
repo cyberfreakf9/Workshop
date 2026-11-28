@@ -8,9 +8,14 @@
     "tech": "Ahmed Khan",
     "techId": "t1",
     "cost": 85,
-    "status": "in-progress",
+    "status": "completed",
     "notes": "Regular maintenance",
-    "createdAt": "2026-11-26T09:00:00"
+    "createdAt": "2026-11-26T09:00:00",
+    "actualCost": 85,
+    "partsUsed": "",
+    "workNotes": "",
+    "updatedAt": "2026-11-28T12:15:01.279Z",
+    "completedAt": "2026-11-28T12:15:01.279Z"
   },
   {
     "id": "j2",

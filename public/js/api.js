@@ -39,12 +39,21 @@ class AutoCareAPI {
             const response = await fetch(url, config);
             const data = await response.json();
             if (!response.ok) {
-                if (response.status === 401 || response.status === 403) {
-                    this.clearAuth();
-                    window.location.href = '/login.html';
-                }
-                throw new Error(data.error || 'Request failed');
-            }
+    // ✅ Only logout on 401 (invalid/expired token)
+    // 403 = logged in but wrong role → just throw error, DON'T logout
+    if (response.status === 401) {
+        this.clearAuth();
+        window.location.href = '/login.html';
+    }
+    throw new Error(data.error || `Request failed (${response.status})`);
+}
+            // if (!response.ok) {
+            //     if (response.status === 401 || response.status === 403) {
+            //         this.clearAuth();
+            //         window.location.href = '/login.html';
+            //     }
+            //     throw new Error(data.error || 'Request failed');
+            // }
             return data;
         } catch (error) {
             console.error('API Error:', error);

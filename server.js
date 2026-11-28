@@ -162,11 +162,21 @@ app.post('/api/auth/login', (req, res) => {
         return res.status(401).json({ error: 'Invalid credentials' });
     }
     
+    // const token = jwt.sign(
+    //     { id: user.id, username: user.username, role: user.role, name: user.name },
+    //     JWT_SECRET, { expiresIn: '24h' }
+    // );
     const token = jwt.sign(
-        { id: user.id, username: user.username, role: user.role, name: user.name },
-        JWT_SECRET, { expiresIn: '24h' }
-    );
-    
+    { 
+        id: user.id, 
+        username: user.username, 
+        role: user.role, 
+        name: user.name,
+        customerId: user.customerId || null,
+        technicianId: user.technicianId || null
+    },
+    JWT_SECRET, { expiresIn: '24h' }
+);
     res.json({
         token,
         user: {
@@ -200,9 +210,13 @@ app.put('/api/auth/change-password', authenticateToken, (req, res) => {
 });
 
 // ============ APPOINTMENTS ============
-app.get('/api/appointments', authenticateToken, requireRole('admin'), (req, res) => {
+// ✅ Allow admin AND technician to read appointments
+app.get('/api/appointments', authenticateToken, requireRole('admin', 'technician'), (req, res) => {
     res.json(readData('appointments.json'));
 });
+// app.get('/api/appointments', authenticateToken, requireRole('admin'), (req, res) => {
+//     res.json(readData('appointments.json'));
+// });
 
 app.post('/api/appointments', (req, res) => {
     const appointments = readData('appointments.json');
