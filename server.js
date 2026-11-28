@@ -613,6 +613,21 @@ app.get('/api/backups', authenticateToken, requireRole('admin'), (req, res) => {
 });
 
 // ============ FALLBACK ============
+//   injected code start 
+   // Allow public access to technician list (for the homepage)
+app.get('/api/technicians/public', (req, res) => {
+    const technicians = readData('technicians.json');
+    // Remove sensitive info like passwords before sending to public
+    const publicTechs = technicians.map(t => ({
+        id: t.id,
+        name: t.name,
+        role: t.role,
+        specialty: t.specialty,
+        phone: t.phone
+    }));
+    res.json(publicTechs);
+});
+    // injected code end 
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });

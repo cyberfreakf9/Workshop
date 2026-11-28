@@ -42,9 +42,13 @@ class AutoCareAPI {
     // ✅ Only logout on 401 (invalid/expired token)
     // 403 = logged in but wrong role → just throw error, DON'T logout
     if (response.status === 401) {
-        this.clearAuth();
-        window.location.href = '/login.html';
-    }
+    this.clearAuth();
+    window.location.href = '/index.html';  // ✅ Redirect to home page
+}
+    // if (response.status === 401) {
+    //     this.clearAuth();
+    //     window.location.href = '/login.html';
+    // }
     throw new Error(data.error || `Request failed (${response.status})`);
 }
             // if (!response.ok) {

@@ -517,5 +517,33 @@
             document.getElementById(id).style.display = 'none';
         }
     </script>
+     <!-- added stript start  -->
+      <script>
+    // This script runs automatically when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        const now = new Date();
+        const day = now.getDay(); // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
+        const hour = now.getHours(); // 0 to 23
+
+        // Logic: Open if NOT Friday AND time is between 10 AM and 9 PM (21:00)
+        const isFriday = (day === 5);
+        const isOpenHours = (hour >= 10 && hour < 21); 
+        const isOpen = !isFriday && isOpenHours;
+
+        const statusEl = document.getElementById('workshop-status');
+        
+        if (statusEl) {
+            if (isOpen) {
+                // ✅ OPEN STATE
+                statusEl.innerHTML = '✅ Workshop is OPEN';
+                statusEl.className = 'hidden md:block px-4 py-2 rounded-full text-sm font-semibold bg-green-100 text-green-700';
+            } else {
+                // ❌ CLOSED STATE
+                statusEl.innerHTML = '🔒 Workshop is CLOSED';
+                statusEl.className = 'hidden md:block px-4 py-2 rounded-full text-sm font-semibold bg-red-100 text-red-700';
+            }
+        }
+    });
+</script>
 </body>
 </html>

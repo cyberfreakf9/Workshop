@@ -26,9 +26,14 @@
     "tech": "Sara Riaz",
     "techId": "t2",
     "cost": 120,
-    "status": "pending",
+    "status": "completed",
     "notes": "Gas refill needed",
-    "createdAt": "2026-11-26T10:30:00"
+    "createdAt": "2026-11-26T10:30:00",
+    "actualCost": 120,
+    "partsUsed": "",
+    "workNotes": "",
+    "updatedAt": "2026-11-28T17:06:07.547Z",
+    "completedAt": "2026-11-28T17:06:07.547Z"
   },
   {
     "id": "j3",
@@ -44,5 +49,18 @@
     "createdAt": "2026-11-25T14:00:00",
     "completedAt": "2026-11-25T16:30:00",
     "actualCost": 220
+  },
+  {
+    "id": "j1795885778720",
+    "customer": "Tariq mahmood",
+    "plate": "KKF-1118",
+    "phone": "03002927221",
+    "service": "Radiator Service",
+    "techId": "t2",
+    "cost": 1500,
+    "notes": "Engine hot need radiator service and coolant change",
+    "tech": "Kamran",
+    "status": "pending",
+    "createdAt": "2026-11-28T17:09:38.722Z"
   }
 ]

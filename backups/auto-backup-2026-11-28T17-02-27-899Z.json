@@ -44,7 +44,7 @@
       "username": "tech4",
       "password": "$2a$10$fE32/oCFXyjD0VKfPB3X5ueCU8kpCe9/E01pncAKviHqyKzUcNw72",
       "role": "technician",
-      "name": "Hamza Ali",
+      "name": "Hamza Ali khan",
       "technicianId": "t4"
     }
   ],
@@ -181,9 +181,14 @@
       "tech": "Ahmed Khan",
       "techId": "t1",
       "cost": 85,
-      "status": "in-progress",
+      "status": "completed",
       "notes": "Regular maintenance",
-      "createdAt": "2026-11-26T09:00:00"
+      "createdAt": "2026-11-26T09:00:00",
+      "actualCost": 85,
+      "partsUsed": "",
+      "workNotes": "",
+      "updatedAt": "2026-11-28T12:15:01.279Z",
+      "completedAt": "2026-11-28T12:15:01.279Z"
     },
     {
       "id": "j2",
@@ -244,7 +249,7 @@
     },
     {
       "id": "t4",
-      "name": "Hamza Ali",
+      "name": "Hamza Ali khan",
       "role": "Lead Electrician",
       "specialty": "Auto Electrician",
       "phone": "+923004445566",
@@ -318,5 +323,5 @@
       "alert": 3
     }
   ],
-  "backupDate": "2026-11-27T17:46:30.879Z"
+  "backupDate": "2026-11-28T17:02:27.928Z"
 }
