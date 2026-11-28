@@ -1,0 +1,38 @@
+[
+  {
+    "id": "t1",
+    "name": "Abdul Hameed (Nikka)",
+    "role": "Senior Mechanic",
+    "specialty": "Engine & Mechanical",
+    "phone": "+923001234567",
+    "email": "ahmed@autocare.com",
+    "username": "tech1"
+  },
+  {
+    "id": "t2",
+    "name": "Kamran",
+    "role": "Radiator",
+    "specialty": "AC & Radiator",
+    "phone": "+923009876543",
+    "email": "sara@autocare.com",
+    "username": "tech2"
+  },
+  {
+    "id": "t3",
+    "name": "Farhan",
+    "role": "Master Electrician",
+    "specialty": "Auto Electrician",
+    "phone": "+923001112233",
+    "email": "bilal@autocare.com",
+    "username": "tech3"
+  },
+  {
+    "id": "t4",
+    "name": "Hamza Ali",
+    "role": "Lead Electrician",
+    "specialty": "Auto Electrician",
+    "phone": "+923004445566",
+    "email": "hamza@autocare.com",
+    "username": "tech4"
+  }
+]

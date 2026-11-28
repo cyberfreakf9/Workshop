@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Mehran Autos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-purple-50 min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md fade-in">
+        <div class="text-center mb-8">
+            <a href="index.html" class="inline-flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-2xl">A</div>
+                <span class="text-3xl font-extrabold text-slate-900">Auto<span class="text-blue-600">Care</span></span>
+            </a>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl p-8">
+            <div class="grid grid-cols-3 bg-slate-100 rounded-xl p-1 mb-6 gap-1">
+                <button onclick="switchLoginTab('customer')" id="tab-customer" class="py-2.5 rounded-lg font-semibold text-xs transition bg-white text-blue-600 shadow-sm">
+                    👤 Customer
+                </button>
+                <button onclick="switchLoginTab('admin')" id="tab-admin" class="py-2.5 rounded-lg font-semibold text-xs transition text-slate-600">
+                    🔧 Admin
+                </button>
+                <button onclick="switchLoginTab('technician')" id="tab-technician" class="py-2.5 rounded-lg font-semibold text-xs transition text-slate-600">
+                    ⚙️ Technician
+                </button>
+            </div>
+
+            <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded-lg text-sm mb-4"></div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Username</label>
+                    <input type="text" id="username" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="Enter username" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Password</label>
+                    <input type="password" id="password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="Enter password" required>
+                </div>
+                <button type="submit" id="login-btn" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Login</button>
+            </form>
+
+            <div class="mt-6 p-4 bg-blue-50 rounded-xl">
+                <p class="text-xs text-slate-600 mb-3 text-center"><strong>Demo Credentials</strong></p>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-white p-2 rounded-lg">
+                        <p class="text-xs text-slate-500">Customer</p>
+                        <p class="text-xs font-mono text-blue-700"><strong>user</strong>/<strong>user</strong></p>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg">
+                        <p class="text-xs text-slate-500">Admin</p>
+                        <p class="text-xs font-mono text-blue-700"><strong>admin</strong>/<strong>admin</strong></p>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg">
+                        <p class="text-xs text-slate-500">Technician</p>
+                        <p class="text-xs font-mono text-blue-700"><strong>tech1</strong>/<strong>tech1</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="index.html" class="text-slate-500 text-sm hover:text-slate-700">← Back to Home</a>
+            </div>
+        </div>
+
+        <p class="text-center text-xs text-slate-400 mt-6">&copy; 2026 Mehran Autos</p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        let loginMode = 'customer';
+
+        function switchLoginTab(mode) {
+            loginMode = mode;
+            const tabs = { customer: 'tab-customer', admin: 'tab-admin', technician: 'tab-technician' };
+            Object.keys(tabs).forEach(key => {
+                const tab = document.getElementById(tabs[key]);
+                if (key === mode) {
+                    const activeColor = key === 'admin' ? 'bg-slate-800 text-white shadow-sm' :
+                                       key === 'technician' ? 'bg-orange-500 text-white shadow-sm' :
+                                       'bg-white text-blue-600 shadow-sm';
+                    tab.className = `py-2.5 rounded-lg font-semibold text-xs transition ${activeColor}`;
+                } else {
+                    tab.className = 'py-2.5 rounded-lg font-semibold text-xs transition text-slate-600';
+                }
+            });
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorBox = document.getElementById('login-error');
+            const loginBtn = document.getElementById('login-btn');
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            errorBox.classList.add('hidden');
+
+            try {
+                const data = await api.login(username, password);
+                
+                if (data.user.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else if (data.user.role === 'technician') {
+                    window.location.href = 'technician.html';
+                } else if (data.user.role === 'customer') {
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (error) {
+                errorBox.textContent = '❌ ' + error.message;
+                errorBox.classList.remove('hidden');
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Login';
+            }
+        }
+    </script>
+</body>
+</html>

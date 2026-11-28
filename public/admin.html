@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Mehran Autos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50">
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900">AutoCare <span class="text-blue-600">Admin</span></h1>
+                    <p class="text-xs text-slate-500">Workshop Management Panel</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="hidden md:flex items-center space-x-2 bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-sm font-semibold">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span id="workshop-status">OPEN</span>
+                </div>
+                <button onclick="showChangePasswordModal()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" title="Change Password">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                </button>
+                <button onclick="showBackupModal()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" title="Backup & Restore">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                </button>
+                <button onclick="adminLogout()" class="p-2 rounded-lg hover:bg-red-50 text-slate-500 hover:text-red-600 transition" title="Logout">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 min-h-[calc(100vh-65px)] hidden md:block">
+            <nav class="p-4 space-y-1">
+                <button onclick="showSection('dashboard')" data-section="dashboard" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-blue-600 bg-blue-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button onclick="showSection('appointments')" data-section="appointments" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>Appointments</span>
+                    <span id="appointment-badge" class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full hidden">0</span>
+                </button>
+                <button onclick="showSection('customers')" data-section="customers" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span>Customers</span>
+                </button>
+                <button onclick="showSection('jobs')" data-section="jobs" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    <span>Jobs Queue</span>
+                </button>
+                <button onclick="showSection('technicians')" data-section="technicians" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.606 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <span>Technicians</span>
+                </button>
+                <button onclick="showSection('inventory')" data-section="inventory" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <span>Inventory</span>
+                </button>
+                <button onclick="showSection('reports')" data-section="reports" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    <span>Reports</span>
+                </button>
+                <button onclick="showSection('backup')" data-section="backup" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>Backup & Restore</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-6 md:p-8 overflow-x-hidden">
+
+            <!-- DASHBOARD -->
+            <section id="section-dashboard" class="admin-section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Dashboard Overview</h2>
+                    <p class="text-slate-500 text-sm">Welcome back! Here's what's happening today.</p>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100">
+                        <span id="stat-today-jobs" class="text-3xl font-bold text-blue-600">0</span>
+                        <p class="text-sm text-slate-600 mt-1">Today's Jobs</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100">
+                        <span id="stat-revenue" class="text-3xl font-bold text-green-600">$0</span>
+                        <p class="text-sm text-slate-600 mt-1">Today's Revenue</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100">
+                        <span id="stat-customers" class="text-3xl font-bold text-purple-600">0</span>
+                        <p class="text-sm text-slate-600 mt-1">Total Customers</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100">
+                        <span id="stat-pending" class="text-3xl font-bold text-orange-600">0</span>
+                        <p class="text-sm text-slate-600 mt-1">Pending Jobs</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl p-6 mb-6 text-white">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold">📅 Today's Appointments</h3>
+                        <button onclick="showSection('appointments')" class="bg-white/20 hover:bg-white/30 px-4 py-1.5 rounded-full text-sm font-semibold transition">View All →</button>
+                    </div>
+                    <div id="today-appointments-preview" class="grid md:grid-cols-3 gap-3"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-100 p-6">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">🔥 Recent Jobs</h3>
+                        <div id="recent-jobs-list" class="space-y-3"></div>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-100 p-6">
+                        <h3 class="text-lg font-bold text-slate-900 mb-4">⚡ Quick Actions</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="showSection('appointments')" class="p-4 bg-orange-50 hover:bg-orange-100 rounded-xl text-left transition">
+                                <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <p class="font-semibold text-slate-900 text-sm">Appointments</p>
+                            </button>
+                            <button onclick="showSection('customers')" class="p-4 bg-blue-50 hover:bg-blue-100 rounded-xl text-left transition">
+                                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                </div>
+                                <p class="font-semibold text-slate-900 text-sm">Search by Plate</p>
+                            </button>
+                            <button onclick="showSection('jobs'); setTimeout(() => showAddJobModal(), 100)" class="p-4 bg-green-50 hover:bg-green-100 rounded-xl text-left transition">
+                                <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                </div>
+                                <p class="font-semibold text-slate-900 text-sm">New Job</p>
+                            </button>
+                            <button onclick="showSection('technicians')" class="p-4 bg-purple-50 hover:bg-purple-100 rounded-xl text-left transition">
+                                <div class="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.606 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <p class="font-semibold text-slate-900 text-sm">Technicians</p>
+                            </button>
+                            <button onclick="showBackupModal()" class="p-4 bg-indigo-50 hover:bg-indigo-100 rounded-xl text-left transition">
+                                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                </div>
+                                <p class="font-semibold text-slate-900 text-sm">Backup Data</p>
+                            </button>
+                            <button onclick="showSection('inventory')" class="p-4 bg-pink-50 hover:bg-pink-100 rounded-xl text-left transition">
+                                <div class="w-10 h-10 bg-pink-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                </div>
+                                <p class="font-semibold text-slate-900 text-sm">Inventory</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- APPOINTMENTS -->
+            <section id="section-appointments" class="admin-section hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">📅 Appointments</h2>
+                    <p class="text-slate-500 text-sm">Manage customer bookings</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="appt-total" class="text-3xl font-bold text-blue-600">0</span><p class="text-sm text-slate-600 mt-1">Total</p></div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="appt-pending" class="text-3xl font-bold text-orange-600">0</span><p class="text-sm text-slate-600 mt-1">Pending</p></div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="appt-today" class="text-3xl font-bold text-green-600">0</span><p class="text-sm text-slate-600 mt-1">Today</p></div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="appt-upcoming" class="text-3xl font-bold text-purple-600">0</span><p class="text-sm text-slate-600 mt-1">Upcoming</p></div>
+                </div>
+                <div class="flex space-x-2 mb-6 overflow-x-auto">
+                    <button onclick="filterAppointments('all', event)" class="appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white">All</button>
+                    <button onclick="filterAppointments('pending', event)" class="appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Pending</button>
+                    <button onclick="filterAppointments('confirmed', event)" class="appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Confirmed</button>
+                    <button onclick="filterAppointments('completed', event)" class="appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Completed</button>
+                    <button onclick="filterAppointments('cancelled', event)" class="appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Cancelled</button>
+                </div>
+                <div id="appointments-list" class="space-y-3"></div>
+            </section>
+
+            <!-- CUSTOMERS -->
+            <section id="section-customers" class="admin-section hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Customers</h2>
+                    <p class="text-slate-500 text-sm">Search by license plate or browse all customers</p>
+                </div>
+                <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-6 mb-6 text-white">
+                    <h3 class="text-lg font-bold mb-3">🔍 Search by License Plate</h3>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="plate-search" onkeyup="searchByPlate(event)" placeholder="Enter plate (e.g., ABC-1234)" class="flex-1 px-5 py-3 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none font-mono uppercase text-lg">
+                        <button onclick="performPlateSearch()" class="bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition">Search</button>
+                    </div>
+                </div>
+                <div id="plate-search-results" class="hidden mb-6"></div>
+                <div class="bg-white rounded-2xl border border-slate-100 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-900">All Customers</h3>
+                        <span id="customer-count" class="text-sm text-slate-500">0 customers</span>
+                    </div>
+                    <div id="customers-list" class="space-y-3"></div>
+                </div>
+            </section>
+
+            <section id="section-customer-detail" class="admin-section hidden">
+                <button onclick="showSection('customers')" class="mb-4 flex items-center space-x-2 text-slate-600 hover:text-blue-600 font-semibold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    <span>Back to Customers</span>
+                </button>
+                <div id="customer-detail-content"></div>
+            </section>
+
+            <!-- JOBS -->
+            <section id="section-jobs" class="admin-section hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div><h2 class="text-2xl font-bold text-slate-900">Jobs Queue</h2><p class="text-slate-500 text-sm">Manage active work orders</p></div>
+                    <button onclick="showAddJobModal()" class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        <span>New Job</span>
+                    </button>
+                </div>
+                <div class="flex space-x-2 mb-6 overflow-x-auto">
+                    <button onclick="filterJobs('all', event)" class="job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white">All</button>
+                    <button onclick="filterJobs('pending', event)" class="job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Pending</button>
+                    <button onclick="filterJobs('in-progress', event)" class="job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">In Progress</button>
+                    <button onclick="filterJobs('completed', event)" class="job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Completed</button>
+                </div>
+                <div id="jobs-list" class="space-y-3"></div>
+            </section>
+
+            <!-- TECHNICIANS -->
+            <section id="section-technicians" class="admin-section hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div><h2 class="text-2xl font-bold text-slate-900">Technicians</h2><p class="text-slate-500 text-sm">Manage staff, track work & earnings</p></div>
+                    <button onclick="showAddTechnicianModal()" class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        <span>Add Technician</span>
+                    </button>
+                </div>
+                <div id="technicians-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"></div>
+                <div id="tech-detail" class="hidden bg-white rounded-2xl border border-slate-100 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-slate-900" id="tech-detail-name">Technician</h3>
+                        <button onclick="document.getElementById('tech-detail').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <div id="tech-detail-content"></div>
+                </div>
+            </section>
+
+            <!-- INVENTORY -->
+            <section id="section-inventory" class="admin-section hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div><h2 class="text-2xl font-bold text-slate-900">Inventory</h2><p class="text-slate-500 text-sm">Track parts, oil, and supplies</p></div>
+                    <button onclick="showAddInventoryModal()" class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        <span>Add Item</span>
+                    </button>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-600 uppercase">Item</th>
+                                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-600 uppercase">Category</th>
+                                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-600 uppercase">Stock</th>
+                                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-600 uppercase">Price</th>
+                                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-600 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-list" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section id="section-reports" class="admin-section hidden">
+                <div class="mb-6"><h2 class="text-2xl font-bold text-slate-900">Reports & Analytics</h2><p class="text-slate-500 text-sm">Business insights</p></div>
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100"><p class="text-sm text-slate-500 mb-1">This Month Revenue</p><p id="report-month-revenue" class="text-3xl font-bold text-green-600">$0</p></div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100"><p class="text-sm text-slate-500 mb-1">Jobs Completed</p><p id="report-month-jobs" class="text-3xl font-bold text-blue-600">0</p></div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100"><p class="text-sm text-slate-500 mb-1">Avg. Job Value</p><p id="report-avg-value" class="text-3xl font-bold text-purple-600">$0</p></div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-100 p-6"><h3 class="text-lg font-bold text-slate-900 mb-4">🏆 Top Services</h3><div id="top-services-list" class="space-y-3"></div></div>
+                <div class="bg-white rounded-2xl border border-slate-100 p-6 mt-6"><h3 class="text-lg font-bold text-slate-900 mb-4">🏅 Top Technicians</h3><div id="top-technicians-list" class="space-y-3"></div></div>
+            </section>
+
+            <!-- BACKUP & RESTORE -->
+            <section id="section-backup" class="admin-section hidden">
+                <div class="mb-6"><h2 class="text-2xl font-bold text-slate-900">💾 Backup & Restore</h2><p class="text-slate-500 text-sm">Protect your data with backups</p></div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Export Backup</h3>
+                        <p class="text-green-100 text-sm mb-4">Download all your data as a JSON file for safekeeping</p>
+                        <button onclick="downloadBackup()" class="bg-white text-green-600 px-6 py-3 rounded-xl font-bold hover:bg-green-50 transition w-full">📥 Download Backup</button>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4 4m0 0l4-4m-4 4V4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Restore from Backup</h3>
+                        <p class="text-blue-100 text-sm mb-4">Upload a backup file to restore your data</p>
+                        <input type="file" id="restore-file" accept=".json" class="hidden" onchange="handleRestoreFile(event)">
+                        <button onclick="document.getElementById('restore-file').click()" class="bg-white text-blue-600 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition w-full">📤 Upload Backup</button>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6 mb-6">
+                    <div class="flex items-start space-x-3">
+                        <svg class="w-6 h-6 text-yellow-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <div>
+                            <h4 class="font-bold text-yellow-800 mb-1">⚠️ Important Notes</h4>
+                            <ul class="text-sm text-yellow-700 space-y-1">
+                                <li>• Auto backup runs daily and keeps last 7 backups</li>
+                                <li>• Restoring will REPLACE all current data</li>
+                                <li>• A safety backup is created before restore</li>
+                                <li>• Store backups in a safe location (cloud/external drive)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-100 p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">📋 Recent Backups</h3>
+                    <div id="backups-list" class="space-y-2"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ============ MODALS ============ -->
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">🔐 Change Password</h2>
+                    <button onclick="closeModal('changePasswordModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleChangePassword(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Current Password *</label>
+                            <input type="password" id="current-password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">New Password *</label>
+                            <input type="password" id="new-password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required minlength="4">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Confirm New Password *</label>
+                            <input type="password" id="confirm-password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required minlength="4">
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('changePasswordModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Change Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup Modal (Quick Access) -->
+    <div id="backupModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">💾 Backup & Restore</h2>
+                    <button onclick="closeModal('backupModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="closeModal('backupModal'); showSection('backup'); downloadBackup()" class="w-full bg-green-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-green-700 transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>Download Full Backup</span>
+                    </button>
+                    <button onclick="closeModal('backupModal'); document.getElementById('restore-file').click()" class="w-full bg-blue-600 text-white px-6 py-4 rounded-xl font-bold hover:bg-blue-700 transition flex items-center justify-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4 4m0 0l4-4m-4 4V4"></path></svg>
+                        <span>Restore from Backup</span>
+                    </button>
+                    <button onclick="closeModal('backupModal'); showSection('backup')" class="w-full bg-slate-100 text-slate-700 px-6 py-4 rounded-xl font-bold hover:bg-slate-200 transition">
+                        View Backup History
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Technician Modal -->
+    <div id="editTechnicianModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">✏️ Edit Technician</h2>
+                    <button onclick="closeModal('editTechnicianModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleEditTechnician(event)">
+                    <input type="hidden" id="edit-tech-id">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Full Name *</label>
+                            <input type="text" id="edit-tech-name" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Role *</label>
+                            <input type="text" id="edit-tech-role" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Specialty *</label>
+                            <select id="edit-tech-specialty" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                                <option>Engine & Mechanical</option><option>Auto Electrician</option><option>AC & Radiator</option><option>Diagnostics & Tuning</option><option>Body & Paint</option><option>Tires & Alignment</option><option>General</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Phone</label>
+                            <input type="text" id="edit-tech-phone" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
+                            <input type="email" id="edit-tech-email" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('editTechnicianModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Inventory Modal -->
+    <div id="editInventoryModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">✏️ Edit Inventory Item</h2>
+                    <button onclick="closeModal('editInventoryModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleEditInventory(event)">
+                    <input type="hidden" id="edit-inv-id">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Item Name *</label>
+                            <input type="text" id="edit-inv-name" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Category *</label>
+                                <select id="edit-inv-category" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                                    <option>Engine Oil</option><option>Filters</option><option>Brake Parts</option><option>Tires</option><option>Battery</option><option>Spark Plugs</option><option>Coolant</option><option>AC Gas</option><option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Stock *</label>
+                                <input type="number" id="edit-inv-stock" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Price ($) *</label>
+                                <input type="number" id="edit-inv-price" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Low Stock Alert</label>
+                                <input type="number" id="edit-inv-alert" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('editInventoryModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Car Modal -->
+    <div id="editCarModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">✏️ Edit Car Details</h2>
+                    <button onclick="closeModal('editCarModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleEditCar(event)">
+                    <input type="hidden" id="edit-car-id">
+                    <input type="hidden" id="edit-car-customer-id">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Make *</label>
+                            <input type="text" id="edit-car-make" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Model *</label>
+                            <input type="text" id="edit-car-model" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Year *</label>
+                            <input type="number" id="edit-car-year" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Color</label>
+                            <input type="text" id="edit-car-color" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Engine</label>
+                            <select id="edit-car-engine" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                                <option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Mileage (km)</label>
+                            <input type="number" id="edit-car-km" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0">
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('editCarModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Service Modal -->
+    <div id="editServiceModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">✏️ Edit Service Record</h2>
+                    <button onclick="closeModal('editServiceModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleEditService(event)">
+                    <input type="hidden" id="edit-svc-id">
+                    <input type="hidden" id="edit-svc-car-id">
+                    <input type="hidden" id="edit-svc-customer-id">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Service Type *</label>
+                            <select id="edit-svc-type" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                                <option>Engine Oil Change</option><option>Brake Pad Replacement</option><option>Air Filter Replacement</option><option>Oil Filter Replacement</option><option>General Tuning</option><option>AC Service & Gas Refill</option><option>Radiator Service</option><option>Tire Replacement</option><option>Wheel Alignment</option><option>Battery Replacement</option><option>Spark Plug Replacement</option><option>Timing Belt Replacement</option><option>Transmission Service</option><option>Body & Paint Work</option><option>Electrical Repair</option><option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Date *</label>
+                            <input type="date" id="edit-svc-date" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Mileage (km) *</label>
+                            <input type="number" id="edit-svc-km" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Cost ($) *</label>
+                            <input type="number" id="edit-svc-cost" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Technician</label>
+                            <input type="text" id="edit-svc-tech" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Parts / Oil Used</label>
+                            <input type="text" id="edit-svc-parts" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Warranty (months)</label>
+                            <input type="number" id="edit-svc-warranty" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Next Service (km)</label>
+                            <input type="number" id="edit-svc-next" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0">
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('editServiceModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Job Modal -->
+    <div id="addJobModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Create New Job</h2>
+                    <button onclick="closeModal('addJobModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleAddJob(event)">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Customer Name *</label><input type="text" id="job-customer" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">License Plate *</label><input type="text" id="job-plate" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600 uppercase" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Phone</label><input type="text" id="job-phone" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Service Required *</label><select id="job-service" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required><option>Engine Oil Change</option><option>Brake Pad Replacement</option><option>Air Filter Replacement</option><option>General Tuning</option><option>AC Service</option><option>Radiator Service</option><option>Tire Replacement</option><option>Wheel Alignment</option><option>Battery Replacement</option><option>Electrical Repair</option><option>Body & Paint</option><option>Other</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Assigned Technician *</label><select id="job-tech" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Estimated Cost ($)</label><input type="number" id="job-cost" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01"></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Notes</label><textarea id="job-notes" rows="2" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></textarea></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('addJobModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Create Job</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Inventory Modal -->
+    <div id="addInventoryModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Add Inventory Item</h2>
+                    <button onclick="closeModal('addInventoryModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleAddInventory(event)">
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Item Name *</label><input type="text" id="inv-name" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Category *</label><select id="inv-category" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required><option>Engine Oil</option><option>Filters</option><option>Brake Parts</option><option>Tires</option><option>Battery</option><option>Spark Plugs</option><option>Coolant</option><option>AC Gas</option><option>Other</option></select></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Stock *</label><input type="number" id="inv-stock" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" required></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Price ($) *</label><input type="number" id="inv-price" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01" required></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-2">Low Stock Alert</label><input type="number" id="inv-alert" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0"></div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('addInventoryModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Add Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Technician Modal -->
+    <div id="addTechnicianModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Add Technician</h2>
+                    <button onclick="closeModal('addTechnicianModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleAddTechnician(event)">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Full Name *</label><input type="text" id="tech-name-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Role *</label><input type="text" id="tech-role-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Specialty *</label><select id="tech-specialty-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required><option>Engine & Mechanical</option><option>Auto Electrician</option><option>AC & Radiator</option><option>Diagnostics & Tuning</option><option>Body & Paint</option><option>Tires & Alignment</option><option>General</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Phone</label><input type="text" id="tech-phone-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Email</label><input type="email" id="tech-email-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Login Username *</label><input type="text" id="tech-username-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Login Password *</label><input type="text" id="tech-password-input" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('addTechnicianModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Add Technician</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Convert Appointment Modal -->
+    <div id="convertJobModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Convert to Job</h2>
+                    <button onclick="closeModal('convertJobModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <div id="convert-job-info" class="bg-slate-50 p-4 rounded-xl mb-4 text-sm"></div>
+                <form onsubmit="handleConvertToJob(event)">
+                    <input type="hidden" id="convert-appt-id">
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Assign Technician *</label><select id="convert-tech" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Estimated Cost ($)</label><input type="number" id="convert-cost" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01"></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('convertJobModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Create Job</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        let adminData = null;
+        let currentJobFilter = 'all';
+        let currentApptFilter = 'all';
+
+        async function initAdmin() {
+            if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'admin') {
+                window.location.href = 'login.html';
+                return;
+            }
+            try {
+                const [customers, technicians, jobs, inventory, appointments] = await Promise.all([
+                    api.getCustomers(), api.getTechnicians(), api.getJobs(), api.getInventory(), api.getAppointments()
+                ]);
+                adminData = { customers, technicians, jobs, inventory, appointments };
+                renderAllAdmin();
+                updateWorkshopStatus();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error loading data.');
+                api.logout();
+                window.location.href = 'login.html';
+            }
+        }
+
+        function updateWorkshopStatus() {
+            const now = new Date();
+            const day = now.getDay();
+            const hour = now.getHours();
+            const isFriday = (day === 5);
+            const isOpen = !isFriday && hour >= 10 && hour < 21;
+            const statusEl = document.getElementById('workshop-status');
+            statusEl.textContent = isOpen ? 'OPEN' : 'CLOSED';
+            statusEl.parentElement.className = isOpen
+                ? 'hidden md:flex items-center space-x-2 bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-sm font-semibold'
+                : 'hidden md:flex items-center space-x-2 bg-red-100 text-red-700 px-3 py-1.5 rounded-full text-sm font-semibold';
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('section-' + section).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = btn.dataset.section === section
+                    ? 'nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-blue-600 bg-blue-50'
+                    : 'nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:bg-slate-50';
+            });
+            window.scrollTo(0, 0);
+            if (section === 'backup') loadBackupsList();
+        }
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('hidden'); }
+
+        function adminLogout() {
+            if (!confirm('Logout?')) return;
+            api.logout();
+            window.location.href = 'login.html';
+        }
+
+        function renderAllAdmin() {
+            renderDashboard();
+            renderAppointments();
+            renderCustomers();
+            renderJobs();
+            renderTechnicians();
+            renderInventory();
+            renderReports();
+        }
+
+        // ============ DASHBOARD ============
+        function renderDashboard() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayJobs = adminData.jobs.filter(j => j.createdAt.startsWith(today));
+            document.getElementById('stat-today-jobs').textContent = todayJobs.length;
+            document.getElementById('stat-revenue').textContent = '$' + todayJobs.reduce((s, j) => s + (j.cost || 0), 0);
+            document.getElementById('stat-customers').textContent = adminData.customers.length;
+            document.getElementById('stat-pending').textContent = adminData.jobs.filter(j => j.status !== 'completed').length;
+
+            const todayAppts = adminData.appointments.filter(a => a.date === today && a.status !== 'cancelled');
+            const preview = document.getElementById('today-appointments-preview');
+            preview.innerHTML = todayAppts.length === 0
+                ? '<p class="text-orange-100 text-sm col-span-3">No appointments today</p>'
+                : todayAppts.slice(0, 3).map(a => `<div class="bg-white/10 backdrop-blur rounded-xl p-3"><p class="font-bold text-sm">${a.time} - ${a.name}</p><p class="text-xs text-orange-100">${a.service}</p></div>`).join('');
+
+            const recent = [...adminData.jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
+            document.getElementById('recent-jobs-list').innerHTML = recent.length === 0
+                ? '<p class="text-slate-400 text-sm text-center py-4">No jobs yet</p>'
+                : recent.map(j => {
+                    const color = j.status === 'completed' ? 'bg-green-100 text-green-700' : j.status === 'in-progress' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700';
+                    const text = j.status === 'completed' ? 'Completed' : j.status === 'in-progress' ? 'In Progress' : 'Pending';
+                    return `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl"><div class="flex-1 min-w-0"><p class="font-semibold text-slate-900 text-sm truncate">${j.customer} • ${j.plate}</p><p class="text-xs text-slate-500">${j.service} • ${j.tech}</p></div><span class="text-xs font-semibold px-2 py-1 rounded-full ${color}">${text}</span></div>`;
+                }).join('');
+        }
+
+        // ============ APPOINTMENTS ============
+        function renderAppointments() {
+            const list = document.getElementById('appointments-list');
+            const badge = document.getElementById('appointment-badge');
+            let appointments = adminData.appointments;
+            const today = new Date().toISOString().split('T')[0];
+
+            document.getElementById('appt-total').textContent = appointments.length;
+            document.getElementById('appt-pending').textContent = appointments.filter(a => a.status === 'pending').length;
+            document.getElementById('appt-today').textContent = appointments.filter(a => a.date === today).length;
+            document.getElementById('appt-upcoming').textContent = appointments.filter(a => a.date > today && a.status !== 'cancelled' && a.status !== 'completed').length;
+
+            const pendingCount = appointments.filter(a => a.status === 'pending').length;
+            badge.textContent = pendingCount;
+            badge.classList.toggle('hidden', pendingCount === 0);
+
+            if (currentApptFilter !== 'all') appointments = appointments.filter(a => a.status === currentApptFilter);
+            appointments = [...appointments].sort((a, b) => new Date(a.date) - new Date(b.date) || a.time.localeCompare(b.time));
+
+            if (appointments.length === 0) {
+                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No appointments</p></div>';
+                return;
+            }
+
+            list.innerHTML = appointments.map(appt => {
+                const statusColor = appt.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' : appt.status === 'confirmed' ? 'bg-blue-100 text-blue-700 border-blue-200' : appt.status === 'cancelled' ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-orange-100 text-orange-700 border-orange-200';
+                const statusText = appt.status === 'completed' ? '✓ Completed' : appt.status === 'confirmed' ? '✓ Confirmed' : appt.status === 'cancelled' ? '✗ Cancelled' : '⏳ Pending';
+                const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                const isToday = appt.date === today;
+                const isPast = appt.date < today;
+                const notifyIcons = (appt.notifyMethods || []).map(m => m === 'whatsapp' ? '💬' : m === 'call' ? '📞' : '📧').join(' ');
+
+                return `<div class="bg-white p-5 rounded-2xl border ${isToday ? 'border-orange-300 ring-2 ring-orange-100' : 'border-slate-100'}">
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                        <div class="flex-1">
+                            <div class="flex items-center flex-wrap gap-2 mb-2">
+                                <h4 class="font-bold text-slate-900 text-lg">${appt.name}</h4>
+                                <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${appt.plate}</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusColor}">${statusText}</span>
+                                ${isToday ? '<span class="text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full font-semibold">TODAY</span>' : ''}
+                                ${isPast && appt.status !== 'completed' && appt.status !== 'cancelled' ? '<span class="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full font-semibold">PAST DUE</span>' : ''}
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-3">
+                                <div><p class="text-slate-500 text-xs">📅 Date</p><p class="font-semibold text-slate-900">${formattedDate}</p></div>
+                                <div><p class="text-slate-500 text-xs">⏰ Time</p><p class="font-semibold text-slate-900">${appt.time}</p></div>
+                                <div><p class="text-slate-500 text-xs">📞 Phone</p><p class="font-semibold text-slate-900">${appt.phone}</p></div>
+                                <div><p class="text-slate-500 text-xs">🔧 Service</p><p class="font-semibold text-slate-900">${appt.service}</p></div>
+                            </div>
+                            ${appt.email ? `<div class="mb-3"><p class="text-slate-500 text-xs">📧 Email: <span class="font-semibold text-slate-900">${appt.email}</span></p></div>` : ''}
+                            ${notifyIcons ? `<div class="mb-3"><p class="text-slate-500 text-xs">🔔 Notify via: <span class="text-lg">${notifyIcons}</span></p></div>` : ''}
+                            <div class="bg-slate-50 p-3 rounded-lg"><p class="text-xs text-slate-500 mb-1">📝 Description:</p><p class="text-sm text-slate-700">${appt.description}</p></div>
+                        </div>
+                        <div class="flex flex-col space-y-2 min-w-[180px]">
+                            <select onchange="updateAppointmentStatus('${appt.id}', this.value)" class="text-xs border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-600">
+                                <option value="pending" ${appt.status === 'pending' ? 'selected' : ''}>⏳ Pending</option>
+                                <option value="confirmed" ${appt.status === 'confirmed' ? 'selected' : ''}>✓ Confirmed</option>
+                                <option value="completed" ${appt.status === 'completed' ? 'selected' : ''}>✓ Completed</option>
+                                <option value="cancelled" ${appt.status === 'cancelled' ? 'selected' : ''}>✗ Cancelled</option>
+                            </select>
+                            <button onclick="openConvertJobModal('${appt.id}')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">🔧 Convert to Job</button>
+                            ${appt.email ? `<button onclick="openEmailComposer('${appt.id}')" class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700">📧 Send Email</button>` : ''}
+                            <a href="https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-lg text-sm font-semibold text-center">💬 WhatsApp</a>
+                            <a href="tel:${appt.phone}" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold text-center">📞 Call</a>
+                            <button onclick="deleteAppointment('${appt.id}')" class="text-red-500 hover:bg-red-50 px-4 py-2 rounded-lg text-sm">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterAppointments(status, event) {
+            currentApptFilter = status;
+            document.querySelectorAll('.appt-filter-btn').forEach(btn => btn.className = 'appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200');
+            event.target.className = 'appt-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white';
+            renderAppointments();
+        }
+
+        async function updateAppointmentStatus(apptId, status) {
+            try {
+                await api.updateAppointment(apptId, { status });
+                adminData.appointments = await api.getAppointments();
+                renderAppointments();
+                renderDashboard();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function openEmailComposer(apptId) {
+            const appt = adminData.appointments.find(a => a.id === apptId);
+            if (!appt || !appt.email) return alert('❌ No email address');
+            document.getElementById('email-appt-id').value = apptId;
+            document.getElementById('email-recipient').textContent = appt.email;
+            document.getElementById('email-customer-name').textContent = appt.name;
+            document.getElementById('email-subject').value = `Appointment Confirmation - ${appt.service} on ${new Date(appt.date).toLocaleDateString()}`;
+            const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('email-body').value = `Dear ${appt.name},\n\nThank you for booking with Mehran Autos!\n\nAPPOINTMENT DETAILS:\n━━━━━━━━━━━━━━━━━━━━━━━━━━\nService: ${appt.service}\nDate: ${formattedDate}\nTime: ${appt.time}\nVehicle: ${appt.plate}\n\nWHAT TO EXPECT:\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n• Our team will be ready at your scheduled time\n• Please arrive 5-10 minutes early\n• Bring your vehicle registration\n\nDESCRIPTION:\n"${appt.description}"\n\nCONTACT US:\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n📞 +92 300 1234567\n💬 WhatsApp: +92 300 1234567\n📧 info@autocarepro.com\n\nBest regards,\nMehran Autos Team`;
+            document.getElementById('emailComposerModal').style.display = 'block';
+        }
+
+        function handleSendEmail(event) {
+            event.preventDefault();
+            console.log('📧 Email sent (simulated):', document.getElementById('email-recipient').textContent);
+            closeModal('emailComposerModal');
+            alert('✅ Email sent! (Simulated - check console)');
+        }
+
+        function openConvertJobModal(apptId) {
+            const appt = adminData.appointments.find(a => a.id === apptId);
+            if (!appt) return;
+            document.getElementById('convert-appt-id').value = apptId;
+            document.getElementById('convert-job-info').innerHTML = `<p><strong>Customer:</strong> ${appt.name}</p><p><strong>Plate:</strong> ${appt.plate}</p><p><strong>Service:</strong> ${appt.service}</p><p><strong>Date:</strong> ${new Date(appt.date).toLocaleDateString()} at ${appt.time}</p>`;
+            document.getElementById('convert-tech').innerHTML = adminData.technicians.map(t => `<option value="${t.id}">${t.name} (${t.specialty})</option>`).join('');
+            document.getElementById('convertJobModal').style.display = 'block';
+        }
+
+        async function handleConvertToJob(e) {
+            e.preventDefault();
+            const apptId = document.getElementById('convert-appt-id').value;
+            const techId = document.getElementById('convert-tech').value;
+            const cost = parseFloat(document.getElementById('convert-cost').value) || 0;
+            const appt = adminData.appointments.find(a => a.id === apptId);
+            if (!appt) return;
+            try {
+                await api.createJob({ customer: appt.name, plate: appt.plate, phone: appt.phone, service: appt.service, techId, cost, notes: appt.description });
+                await api.updateAppointment(apptId, { status: 'confirmed' });
+                adminData.jobs = await api.getJobs();
+                adminData.appointments = await api.getAppointments();
+                closeModal('convertJobModal');
+                renderAppointments(); renderJobs(); renderDashboard(); renderTechnicians();
+                e.target.reset();
+                alert('✅ Converted to job!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteAppointment(apptId) {
+            if (!confirm('Delete this appointment?')) return;
+            try {
+                await api.deleteAppointment(apptId);
+                adminData.appointments = await api.getAppointments();
+                renderAppointments(); renderDashboard();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ CUSTOMERS ============
+        function renderCustomers() {
+            document.getElementById('customer-count').textContent = `${adminData.customers.length} customers`;
+            const list = document.getElementById('customers-list');
+            if (adminData.customers.length === 0) {
+                list.innerHTML = '<p class="text-slate-400 text-center py-8">No customers yet</p>';
+                return;
+            }
+            list.innerHTML = adminData.customers.map(c => {
+                const totalServices = c.cars.reduce((sum, car) => sum + car.services.length, 0);
+                return `<div class="flex items-center justify-between p-4 bg-slate-50 hover:bg-blue-50 rounded-xl transition">
+                    <div class="flex items-center space-x-4 cursor-pointer flex-1" onclick="viewCustomer('${c.id}')">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">${c.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}</div>
+                        <div>
+                            <p class="font-bold text-slate-900">${c.name}</p>
+                            <p class="text-xs text-slate-500">${c.phone || 'No phone'} • ${c.cars.length} car${c.cars.length !== 1 ? 's' : ''} • ${totalServices} services</p>
+                        </div>
+                    </div>
+                    <button onclick="deleteCustomer('${c.id}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg" title="Delete Customer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        async function deleteCustomer(customerId) {
+            const customer = adminData.customers.find(c => c.id === customerId);
+            if (!customer) return;
+            if (!confirm(`⚠️ DELETE ${customer.name}?\n\nThis will permanently remove:\n• Customer account\n• All cars\n• All service history\n\nThis CANNOT be undone!`)) return;
+            try {
+                await api.deleteCustomer(customerId);
+                adminData.customers = await api.getCustomers();
+                renderCustomers(); renderDashboard();
+                alert('✅ Customer deleted');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function searchByPlate(e) { if (e && e.key === 'Enter') performPlateSearch(); }
+
+        async function performPlateSearch() {
+            const plate = document.getElementById('plate-search').value.trim().toUpperCase();
+            const resultsDiv = document.getElementById('plate-search-results');
+            if (!plate) { resultsDiv.classList.add('hidden'); return; }
+            try {
+                const result = await api.getCustomerByPlate(plate);
+                const { customer, car } = result;
+                const sortedServices = [...car.services].sort((a, b) => new Date(b.date) - new Date(a.date));
+                const totalSpent = car.services.reduce((sum, s) => sum + s.cost, 0);
+                resultsDiv.classList.remove('hidden');
+                resultsDiv.innerHTML = `<div class="bg-white rounded-2xl border-2 border-blue-200 overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-5 text-white">
+                        <div class="flex items-center justify-between">
+                            <div><p class="text-xs text-blue-100 uppercase">Vehicle Found</p><h3 class="text-2xl font-bold">${car.year} ${car.make} ${car.model}</h3><p class="font-mono text-lg mt-1">${car.plate}</p></div>
+                            <button onclick="viewCustomer('${customer.id}')" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-blue-50">View Profile →</button>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+                            <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Owner</p><p class="font-bold text-slate-900 text-sm">${customer.name}</p></div>
+                            <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Phone</p><p class="font-bold text-slate-900 text-sm">${customer.phone || 'N/A'}</p></div>
+                            <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Mileage</p><p class="font-bold text-slate-900 text-sm">${car.km.toLocaleString()} km</p></div>
+                            <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Total Spent</p><p class="font-bold text-green-600 text-sm">$${totalSpent}</p></div>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-3">Service History (${car.services.length})</h4>
+                        <div class="space-y-2 max-h-80 overflow-y-auto">
+                            ${sortedServices.length === 0 ? '<p class="text-slate-400 text-sm text-center py-4">No records</p>' : sortedServices.map(s => `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl"><div class="flex-1 min-w-0"><p class="font-semibold text-slate-900 text-sm">${s.type}</p><p class="text-xs text-slate-500">${new Date(s.date).toLocaleDateString()} • ${s.km.toLocaleString()} km • ${s.tech || 'N/A'}</p></div><span class="font-bold text-slate-900">$${s.cost}</span></div>`).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            } catch (error) {
+                resultsDiv.classList.remove('hidden');
+                resultsDiv.innerHTML = `<div class="bg-red-50 border border-red-200 rounded-2xl p-6 text-center"><h3 class="text-lg font-bold text-red-700 mb-1">No vehicle found</h3><p class="text-sm text-red-600">Plate <strong>${plate}</strong> not registered</p></div>`;
+            }
+        }
+
+        function viewCustomer(customerId) {
+            const customer = adminData.customers.find(c => c.id === customerId);
+            if (!customer) return;
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('section-customer-detail').classList.remove('hidden');
+            document.getElementById('customer-detail-content').innerHTML = `
+                <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-6 text-white mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-2xl font-bold">${customer.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}</div>
+                            <div><h2 class="text-2xl font-bold">${customer.name}</h2><p class="text-blue-100 text-sm">${customer.phone || 'No phone'} • ${customer.email || 'No email'}</p></div>
+                        </div>
+                        <button onclick="deleteCustomer('${customer.id}'); showSection('customers')" class="bg-red-500/20 hover:bg-red-500/40 text-white px-4 py-2 rounded-lg text-sm font-semibold">🗑️ Delete Customer</button>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">🚗 Vehicles (${customer.cars.length})</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    ${customer.cars.map(car => `
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100">
+                            <div class="flex items-center justify-between mb-3">
+                                <div><h4 class="font-bold text-slate-900">${car.year} ${car.make} ${car.model}</h4><p class="font-mono text-blue-600 font-bold">${car.plate}</p></div>
+                                <div class="flex space-x-2">
+                                    <button onclick="openEditCarModal('${customer.id}', '${car.id}')" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-blue-700">✏️ Edit</button>
+                                    <button onclick="deleteCar('${customer.id}', '${car.id}')" class="bg-red-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-red-600">🗑️</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 text-xs mb-3">
+                                <div class="bg-slate-50 p-2 rounded-lg"><p class="text-slate-500">Color</p><p class="font-bold text-slate-900">${car.color || 'N/A'}</p></div>
+                                <div class="bg-slate-50 p-2 rounded-lg"><p class="text-slate-500">Engine</p><p class="font-bold text-slate-900">${car.engine || 'N/A'}</p></div>
+                                <div class="bg-slate-50 p-2 rounded-lg"><p class="text-slate-500">KM</p><p class="font-bold text-slate-900">${car.km.toLocaleString()}</p></div>
+                            </div>
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-xs text-slate-500"><strong>${car.services.length}</strong> service records</p>
+                                <button onclick="openAddServiceModal('${customer.id}', '${car.id}')" class="bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-green-700">+ Add Service</button>
+                            </div>
+                            ${car.services.length > 0 ? `<div class="space-y-2 mt-3 max-h-60 overflow-y-auto">
+                                ${[...car.services].sort((a, b) => new Date(b.date) - new Date(a.date)).map(s => `
+                                    <div class="flex items-center justify-between p-2 bg-slate-50 rounded-lg text-xs">
+                                        <div class="flex-1 min-w-0">
+                                            <p class="font-semibold text-slate-900">${s.type}</p>
+                                            <p class="text-slate-500">${new Date(s.date).toLocaleDateString()} • $${s.cost}</p>
+                                        </div>
+                                        <div class="flex space-x-1">
+                                            <button onclick="openEditServiceModal('${customer.id}', '${car.id}', '${s.id}')" class="text-blue-600 hover:bg-blue-50 p-1 rounded">✏️</button>
+                                            <button onclick="deleteService('${customer.id}', '${car.id}', '${s.id}')" class="text-red-500 hover:bg-red-50 p-1 rounded">🗑️</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>` : ''}
+                        </div>
+                    `).join('')}
+                </div>`;
+            window.scrollTo(0, 0);
+        }
+
+        async function deleteCar(customerId, carId) {
+            if (!confirm('Delete this car and all its service history?')) return;
+            try {
+                await api.deleteCar(customerId, carId);
+                adminData.customers = await api.getCustomers();
+                viewCustomer(customerId);
+                alert('✅ Car deleted');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteService(customerId, carId, serviceId) {
+            if (!confirm('Delete this service record?')) return;
+            try {
+                await api.deleteService(customerId, carId, serviceId);
+                adminData.customers = await api.getCustomers();
+                viewCustomer(customerId);
+                alert('✅ Service deleted');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ EDIT CAR ============
+        function openEditCarModal(customerId, carId) {
+            const customer = adminData.customers.find(c => c.id === customerId);
+            const car = customer.cars.find(c => c.id === carId);
+            if (!car) return;
+            document.getElementById('edit-car-id').value = carId;
+            document.getElementById('edit-car-customer-id').value = customerId;
+            document.getElementById('edit-car-make').value = car.make;
+            document.getElementById('edit-car-model').value = car.model;
+            document.getElementById('edit-car-year').value = car.year;
+            document.getElementById('edit-car-color').value = car.color || '';
+            document.getElementById('edit-car-engine').value = car.engine || 'Petrol';
+            document.getElementById('edit-car-km').value = car.km;
+            document.getElementById('editCarModal').style.display = 'block';
+        }
+
+        async function handleEditCar(e) {
+            e.preventDefault();
+            const customerId = document.getElementById('edit-car-customer-id').value;
+            const carId = document.getElementById('edit-car-id').value;
+            const data = {
+                make: document.getElementById('edit-car-make').value,
+                model: document.getElementById('edit-car-model').value,
+                year: parseInt(document.getElementById('edit-car-year').value),
+                color: document.getElementById('edit-car-color').value,
+                engine: document.getElementById('edit-car-engine').value,
+                km: parseInt(document.getElementById('edit-car-km').value) || 0
+            };
+            try {
+                await api.updateCar(customerId, carId, data);
+                adminData.customers = await api.getCustomers();
+                closeModal('editCarModal');
+                viewCustomer(customerId);
+                alert('✅ Car updated!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ EDIT SERVICE ============
+        function openEditServiceModal(customerId, carId, serviceId) {
+            const customer = adminData.customers.find(c => c.id === customerId);
+            const car = customer.cars.find(c => c.id === carId);
+            const service = car.services.find(s => s.id === serviceId);
+            if (!service) return;
+            document.getElementById('edit-svc-id').value = serviceId;
+            document.getElementById('edit-svc-car-id').value = carId;
+            document.getElementById('edit-svc-customer-id').value = customerId;
+            document.getElementById('edit-svc-type').value = service.type;
+            document.getElementById('edit-svc-date').value = service.date;
+            document.getElementById('edit-svc-km').value = service.km;
+            document.getElementById('edit-svc-cost').value = service.cost;
+            document.getElementById('edit-svc-tech').value = service.tech || '';
+            document.getElementById('edit-svc-parts').value = service.parts || '';
+            document.getElementById('edit-svc-warranty').value = service.warranty || 0;
+            document.getElementById('edit-svc-next').value = service.next || 0;
+            document.getElementById('editServiceModal').style.display = 'block';
+        }
+
+        async function handleEditService(e) {
+            e.preventDefault();
+            const customerId = document.getElementById('edit-svc-customer-id').value;
+            const carId = document.getElementById('edit-svc-car-id').value;
+            const serviceId = document.getElementById('edit-svc-id').value;
+            const data = {
+                type: document.getElementById('edit-svc-type').value,
+                date: document.getElementById('edit-svc-date').value,
+                km: parseInt(document.getElementById('edit-svc-km').value),
+                cost: parseFloat(document.getElementById('edit-svc-cost').value),
+                tech: document.getElementById('edit-svc-tech').value,
+                parts: document.getElementById('edit-svc-parts').value,
+                warranty: parseInt(document.getElementById('edit-svc-warranty').value) || 0,
+                next: parseInt(document.getElementById('edit-svc-next').value) || 0
+            };
+            try {
+                await api.updateService(customerId, carId, serviceId, data);
+                adminData.customers = await api.getCustomers();
+                closeModal('editServiceModal');
+                viewCustomer(customerId);
+                alert('✅ Service updated!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function openAddServiceModal(customerId, carId) {
+            const customer = adminData.customers.find(c => c.id === customerId);
+            const car = customer.cars.find(c => c.id === carId);
+            // Reuse existing add service modal from before - for brevity, using simple prompt approach
+            const type = prompt('Service Type:');
+            if (!type) return;
+            const cost = parseFloat(prompt('Cost ($):')) || 0;
+            const km = parseInt(prompt('Mileage (km):')) || car.km;
+            api.addService(customerId, carId, { type, cost, km, date: new Date().toISOString().split('T')[0], tech: '', parts: '', warranty: 0, next: 0, notes: '' })
+                .then(() => api.getCustomers()).then(customers => {
+                    adminData.customers = customers;
+                    viewCustomer(customerId);
+                    alert('✅ Service added');
+                }).catch(err => alert('❌ ' + err.message));
+        }
+
+        // ============ JOBS ============
+        function renderJobs() {
+            const list = document.getElementById('jobs-list');
+            let jobs = adminData.jobs;
+            if (currentJobFilter !== 'all') jobs = jobs.filter(j => j.status === currentJobFilter);
+            jobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            if (jobs.length === 0) {
+                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No jobs</p></div>';
+                return;
+            }
+            list.innerHTML = jobs.map(j => {
+                const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' : j.status === 'in-progress' ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-orange-100 text-orange-700 border-orange-200';
+                const statusText = j.status === 'completed' ? '✓ Completed' : j.status === 'in-progress' ? '⚙️ In Progress' : '⏳ Pending';
+                return `<div class="bg-white p-5 rounded-2xl border border-slate-100">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <h4 class="font-bold text-slate-900">${j.customer}</h4>
+                                <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${j.plate}</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusColor}">${statusText}</span>
+                            </div>
+                            <p class="text-sm text-slate-600">${j.service} • <strong>${j.tech}</strong></p>
+                            ${j.notes ? `<p class="text-xs text-slate-500 mt-1 italic">"${j.notes}"</p>` : ''}
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xl font-bold text-slate-900">$${j.cost || 0}</span>
+                            <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-blue-600">
+                                <option value="pending" ${j.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                <option value="in-progress" ${j.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                                <option value="completed" ${j.status === 'completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+                            <button onclick="deleteJob('${j.id}')" class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg></button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterJobs(status, event) {
+            currentJobFilter = status;
+            document.querySelectorAll('.job-filter-btn').forEach(btn => btn.className = 'job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200');
+            event.target.className = 'job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white';
+            renderJobs();
+        }
+
+        async function updateJobStatus(jobId, status) {
+            try {
+                await api.updateJob(jobId, { status });
+                adminData.jobs = await api.getJobs();
+                renderDashboard(); renderJobs(); renderTechnicians(); renderReports();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteJob(jobId) {
+            if (!confirm('Delete this job?')) return;
+            try {
+                await api.deleteJob(jobId);
+                adminData.jobs = await api.getJobs();
+                renderDashboard(); renderJobs(); renderTechnicians();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ TECHNICIANS ============
+        function renderTechnicians() {
+            const grid = document.getElementById('technicians-grid');
+            grid.innerHTML = adminData.technicians.map(tech => {
+                const techJobs = adminData.jobs.filter(j => j.techId === tech.id);
+                const completed = techJobs.filter(j => j.status === 'completed');
+                const pending = techJobs.filter(j => j.status !== 'completed');
+                const earnings = completed.reduce((sum, j) => sum + (j.actualCost || j.cost || 0), 0);
+                const initials = tech.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                return `<div class="bg-white p-5 rounded-2xl border border-slate-100 hover:border-blue-200 transition">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold">${initials}</div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-900 truncate">${tech.name}</h4>
+                            <p class="text-xs text-slate-500 truncate">${tech.role}</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center mb-3">
+                        <div class="bg-slate-50 p-2 rounded-lg"><p class="text-lg font-bold text-blue-600">${pending.length}</p><p class="text-xs text-slate-500">Active</p></div>
+                        <div class="bg-slate-50 p-2 rounded-lg"><p class="text-lg font-bold text-green-600">${completed.length}</p><p class="text-xs text-slate-500">Done</p></div>
+                        <div class="bg-slate-50 p-2 rounded-lg"><p class="text-lg font-bold text-purple-600">$${earnings}</p><p class="text-xs text-slate-500">Earned</p></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
+                        <span class="text-slate-500">Login: <strong class="text-slate-700">${tech.username}</strong></span>
+                        <div class="flex space-x-1">
+                            <button onclick="openEditTechnicianModal('${tech.id}')" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded" title="Edit">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button onclick="viewTechnician('${tech.id}')" class="text-slate-600 hover:bg-slate-50 p-1.5 rounded" title="View">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            </button>
+                            <button onclick="deleteTechnician('${tech.id}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded" title="Delete">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openEditTechnicianModal(techId) {
+            const tech = adminData.technicians.find(t => t.id === techId);
+            if (!tech) return;
+            document.getElementById('edit-tech-id').value = techId;
+            document.getElementById('edit-tech-name').value = tech.name;
+            document.getElementById('edit-tech-role').value = tech.role;
+            document.getElementById('edit-tech-specialty').value = tech.specialty;
+            document.getElementById('edit-tech-phone').value = tech.phone || '';
+            document.getElementById('edit-tech-email').value = tech.email || '';
+            document.getElementById('editTechnicianModal').style.display = 'block';
+        }
+
+        async function handleEditTechnician(e) {
+            e.preventDefault();
+            const techId = document.getElementById('edit-tech-id').value;
+            const data = {
+                name: document.getElementById('edit-tech-name').value,
+                role: document.getElementById('edit-tech-role').value,
+                specialty: document.getElementById('edit-tech-specialty').value,
+                phone: document.getElementById('edit-tech-phone').value,
+                email: document.getElementById('edit-tech-email').value
+            };
+            try {
+                await api.updateTechnician(techId, data);
+                adminData.technicians = await api.getTechnicians();
+                closeModal('editTechnicianModal');
+                renderTechnicians();
+                alert('✅ Technician updated!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function viewTechnician(techId) {
+            const tech = adminData.technicians.find(t => t.id === techId);
+            if (!tech) return;
+            document.getElementById('tech-detail').classList.remove('hidden');
+            document.getElementById('tech-detail-name').textContent = tech.name;
+            const techJobs = adminData.jobs.filter(j => j.techId === tech.id);
+            const completed = techJobs.filter(j => j.status === 'completed');
+            const earnings = completed.reduce((sum, j) => sum + (j.actualCost || j.cost || 0), 0);
+            document.getElementById('tech-detail-content').innerHTML = `
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Role</p><p class="font-bold text-slate-900 text-sm">${tech.role}</p></div>
+                    <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Specialty</p><p class="font-bold text-slate-900 text-sm">${tech.specialty}</p></div>
+                    <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Phone</p><p class="font-bold text-slate-900 text-sm">${tech.phone || 'N/A'}</p></div>
+                    <div class="bg-slate-50 p-3 rounded-xl"><p class="text-xs text-slate-500">Earnings</p><p class="font-bold text-green-600 text-sm">$${earnings}</p></div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-bold text-slate-900">📋 Work History (${techJobs.length})</h4>
+                    <button onclick="openEditTechnicianModal('${tech.id}')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700">✏️ Edit Details</button>
+                </div>
+                <div class="space-y-2 max-h-96 overflow-y-auto">
+                    ${techJobs.length === 0 ? '<p class="text-slate-400 text-sm text-center py-4">No jobs yet</p>' :
+                    techJobs.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(j => {
+                        const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700' : j.status === 'in-progress' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700';
+                        const statusText = j.status === 'completed' ? '✓' : j.status === 'in-progress' ? '⚙️' : '⏳';
+                        return `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                            <div class="flex-1 min-w-0"><p class="font-semibold text-slate-900 text-sm">${j.service} • ${j.customer}</p><p class="text-xs text-slate-500">${j.plate} • ${new Date(j.createdAt).toLocaleDateString()}</p></div>
+                            <div class="text-right ml-3"><span class="text-xs font-semibold px-2 py-1 rounded-full ${statusColor}">${statusText}</span><p class="font-bold text-slate-900 mt-1">$${j.actualCost || j.cost || 0}</p></div>
+                        </div>`;
+                    }).join('')}
+                </div>`;
+            document.getElementById('tech-detail').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAddTechnicianModal() { document.getElementById('addTechnicianModal').style.display = 'block'; }
+
+        async function handleAddTechnician(e) {
+            e.preventDefault();
+            const newTech = {
+                name: document.getElementById('tech-name-input').value,
+                role: document.getElementById('tech-role-input').value,
+                specialty: document.getElementById('tech-specialty-input').value,
+                phone: document.getElementById('tech-phone-input').value,
+                email: document.getElementById('tech-email-input').value,
+                username: document.getElementById('tech-username-input').value,
+                password: document.getElementById('tech-password-input').value
+            };
+            try {
+                await api.createTechnician(newTech);
+                adminData.technicians = await api.getTechnicians();
+                renderTechnicians();
+                closeModal('addTechnicianModal');
+                e.target.reset();
+                alert('✅ Technician added!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteTechnician(techId) {
+            const tech = adminData.technicians.find(t => t.id === techId);
+            if (!tech) return;
+            if (!confirm(`Remove ${tech.name}?`)) return;
+            try {
+                await api.deleteTechnician(techId);
+                adminData.technicians = await api.getTechnicians();
+                renderTechnicians();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ INVENTORY ============
+        function renderInventory() {
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = adminData.inventory.map(item => {
+                const isLow = item.stock <= (item.alert || 10);
+                return `<tr class="${isLow ? 'bg-red-50' : ''}">
+                    <td class="px-6 py-4"><p class="font-semibold text-slate-900 text-sm">${item.name}</p>${isLow ? '<p class="text-xs text-red-600 font-semibold">⚠️ Low stock</p>' : ''}</td>
+                    <td class="px-6 py-4 text-sm text-slate-600">${item.category}</td>
+                    <td class="px-6 py-4"><span class="font-bold ${isLow ? 'text-red-600' : 'text-slate-900'}">${item.stock}</span></td>
+                    <td class="px-6 py-4 text-sm font-semibold text-slate-900">$${item.price}</td>
+                    <td class="px-6 py-4">
+                        <div class="flex space-x-1">
+                            <button onclick="openEditInventoryModal('${item.id}')" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg" title="Edit">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button onclick="deleteInventory('${item.id}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg" title="Delete">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function openEditInventoryModal(itemId) {
+            const item = adminData.inventory.find(i => i.id === itemId);
+            if (!item) return;
+            document.getElementById('edit-inv-id').value = itemId;
+            document.getElementById('edit-inv-name').value = item.name;
+            document.getElementById('edit-inv-category').value = item.category;
+            document.getElementById('edit-inv-stock').value = item.stock;
+            document.getElementById('edit-inv-price').value = item.price;
+            document.getElementById('edit-inv-alert').value = item.alert || 10;
+            document.getElementById('editInventoryModal').style.display = 'block';
+        }
+
+        async function handleEditInventory(e) {
+            e.preventDefault();
+            const itemId = document.getElementById('edit-inv-id').value;
+            const data = {
+                name: document.getElementById('edit-inv-name').value,
+                category: document.getElementById('edit-inv-category').value,
+                stock: parseInt(document.getElementById('edit-inv-stock').value),
+                price: parseFloat(document.getElementById('edit-inv-price').value),
+                alert: parseInt(document.getElementById('edit-inv-alert').value) || 10
+            };
+            try {
+                await api.updateInventoryItem(itemId, data);
+                adminData.inventory = await api.getInventory();
+                closeModal('editInventoryModal');
+                renderInventory();
+                alert('✅ Item updated!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteInventory(itemId) {
+            if (!confirm('Delete this item?')) return;
+            try {
+                await api.deleteInventoryItem(itemId);
+                adminData.inventory = await api.getInventory();
+                renderInventory();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function showAddInventoryModal() { document.getElementById('addInventoryModal').style.display = 'block'; }
+
+        async function handleAddInventory(e) {
+            e.preventDefault();
+            const newItem = {
+                name: document.getElementById('inv-name').value,
+                category: document.getElementById('inv-category').value,
+                stock: parseInt(document.getElementById('inv-stock').value),
+                price: parseFloat(document.getElementById('inv-price').value),
+                alert: parseInt(document.getElementById('inv-alert').value) || 10
+            };
+            try {
+                await api.createInventoryItem(newItem);
+                adminData.inventory = await api.getInventory();
+                renderInventory();
+                closeModal('addInventoryModal');
+                e.target.reset();
+                alert('✅ Item added!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ REPORTS ============
+        function renderReports() {
+            const thisMonth = new Date().toISOString().substring(0, 7);
+            const monthJobs = adminData.jobs.filter(j => j.createdAt.startsWith(thisMonth) && j.status === 'completed');
+            const monthRevenue = monthJobs.reduce((sum, j) => sum + (j.actualCost || j.cost || 0), 0);
+            const avgValue = monthJobs.length > 0 ? monthRevenue / monthJobs.length : 0;
+            document.getElementById('report-month-revenue').textContent = '$' + monthRevenue;
+            document.getElementById('report-month-jobs').textContent = monthJobs.length;
+            document.getElementById('report-avg-value').textContent = '$' + avgValue.toFixed(0);
+
+            const serviceCount = {};
+            adminData.jobs.forEach(j => serviceCount[j.service] = (serviceCount[j.service] || 0) + 1);
+            const topServices = Object.entries(serviceCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const maxCount = topServices[0]?.[1] || 1;
+            const list = document.getElementById('top-services-list');
+            list.innerHTML = topServices.length === 0 ? '<p class="text-slate-400 text-sm text-center py-4">No data</p>' :
+                topServices.map(([service, count]) => `<div><div class="flex justify-between text-sm mb-1"><span class="font-semibold text-slate-700">${service}</span><span class="text-slate-500">${count} jobs</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full" style="width: ${(count / maxCount) * 100}%"></div></div></div>`).join('');
+
+            const techEarnings = {};
+            adminData.jobs.forEach(j => {
+                if (j.status === 'completed' && j.techId) {
+                    if (!techEarnings[j.techId]) techEarnings[j.techId] = { name: j.tech, total: 0, count: 0 };
+                    techEarnings[j.techId].total += (j.actualCost || j.cost || 0);
+                    techEarnings[j.techId].count++;
+                }
+            });
+            const topTechs = Object.values(techEarnings).sort((a, b) => b.total - a.total).slice(0, 5);
+            const maxEarnings = topTechs[0]?.total || 1;
+            document.getElementById('top-technicians-list').innerHTML = topTechs.length === 0 ? '<p class="text-slate-400 text-sm text-center py-4">No data</p>' :
+                topTechs.map((tech, index) => {
+                    const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '  ';
+                    return `<div><div class="flex justify-between text-sm mb-1"><span class="font-semibold text-slate-700">${medal} ${tech.name}</span><span class="text-slate-500">${tech.count} jobs • <strong class="text-green-600">$${tech.total}</strong></span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-orange-500 to-orange-600 rounded-full" style="width: ${(tech.total / maxEarnings) * 100}%"></div></div></div>`;
+                }).join('');
+        }
+
+        // ============ JOBS MODAL ============
+        function showAddJobModal() {
+            document.getElementById('job-tech').innerHTML = adminData.technicians.map(t => `<option value="${t.id}">${t.name} (${t.specialty})</option>`).join('');
+            document.getElementById('addJobModal').style.display = 'block';
+        }
+
+        async function handleAddJob(e) {
+            e.preventDefault();
+            const newJob = {
+                customer: document.getElementById('job-customer').value,
+                plate: document.getElementById('job-plate').value.toUpperCase(),
+                phone: document.getElementById('job-phone').value,
+                service: document.getElementById('job-service').value,
+                techId: document.getElementById('job-tech').value,
+                cost: parseFloat(document.getElementById('job-cost').value) || 0,
+                notes: document.getElementById('job-notes').value
+            };
+            try {
+                await api.createJob(newJob);
+                adminData.jobs = await api.getJobs();
+                renderDashboard(); renderJobs(); renderTechnicians();
+                closeModal('addJobModal');
+                e.target.reset();
+                alert('✅ Job created!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ BACKUP & RESTORE ============
+        function showBackupModal() { document.getElementById('backupModal').style.display = 'block'; }
+
+        async function downloadBackup() {
+            try {
+                const backupData = await api.getBackup();
+                const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `autocare-backup-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                alert('✅ Backup downloaded!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function handleRestoreFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!confirm('⚠️ RESTORE DATA?\n\nThis will REPLACE all current data with the backup file.\n\nA safety backup will be created automatically.\n\nContinue?')) {
+                event.target.value = '';
+                return;
+            }
+            try {
+                const text = await file.text();
+                const backupData = JSON.parse(text);
+                await api.restoreBackup(backupData);
+                // Reload all data
+                const [customers, technicians, jobs, inventory, appointments] = await Promise.all([
+                    api.getCustomers(), api.getTechnicians(), api.getJobs(), api.getInventory(), api.getAppointments()
+                ]);
+                adminData = { customers, technicians, jobs, inventory, appointments };
+                renderAllAdmin();
+                alert('✅ Data restored successfully!');
+            } catch (error) {
+                alert('❌ Restore failed: ' + error.message);
+            }
+            event.target.value = '';
+        }
+
+        async function loadBackupsList() {
+            try {
+                const backups = await api.getBackupsList();
+                const list = document.getElementById('backups-list');
+                if (backups.length === 0) {
+                    list.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">No backups yet</p>';
+                    return;
+                }
+                list.innerHTML = backups.map(b => {
+                    const sizeKB = (b.size / 1024).toFixed(1);
+                    const date = new Date(b.date).toLocaleString();
+                    return `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-semibold text-slate-900 text-sm truncate">${b.filename}</p>
+                            <p class="text-xs text-slate-500">${date} • ${sizeKB} KB</p>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                document.getElementById('backups-list').innerHTML = '<p class="text-red-500 text-sm">Error loading backups</p>';
+            }
+        }
+
+        // ============ CHANGE PASSWORD ============
+        function showChangePasswordModal() { document.getElementById('changePasswordModal').style.display = 'block'; }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            if (newPass !== confirm) return alert('❌ Passwords do not match');
+            if (newPass.length < 4) return alert('❌ Password too short (min 4 chars)');
+            try {
+                await api.changePassword(current, newPass);
+                closeModal('changePasswordModal');
+                e.target.reset();
+                alert('✅ Password changed successfully!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        // ============ EMAIL COMPOSER ============
+        function openEmailComposer(apptId) {
+            const appt = adminData.appointments.find(a => a.id === apptId);
+            if (!appt || !appt.email) return alert('❌ No email');
+            document.getElementById('email-appt-id').value = apptId;
+            document.getElementById('email-recipient').textContent = appt.email;
+            document.getElementById('email-customer-name').textContent = appt.name;
+            document.getElementById('email-subject').value = `Appointment Confirmation - ${appt.service}`;
+            const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('email-body').value = `Dear ${appt.name},\n\nThank you for booking with Mehran Autos!\n\nService: ${appt.service}\nDate: ${formattedDate}\nTime: ${appt.time}\nVehicle: ${appt.plate}\n\nDescription: "${appt.description}"\n\nContact: +92 300 1234567\n\nBest regards,\nMehran Autos Team`;
+            document.getElementById('emailComposerModal').style.display = 'block';
+        }
+
+        function handleSendEmail(event) {
+            event.preventDefault();
+            console.log('📧 Email sent (simulated)');
+            closeModal('emailComposerModal');
+            alert('✅ Email sent! (Simulated)');
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        initAdmin();
+    </script>
+</body>
+</html>

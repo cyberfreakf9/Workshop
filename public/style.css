@@ -1,0 +1,126 @@
+/* ============ BASE STYLES ============ */
+body {
+    background-color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1e293b;
+}
+
+/* ============ ANIMATIONS ============ */
+.fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ MODAL ============ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow-y: auto;
+}
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 0;
+    border-radius: 1.5rem;
+    max-width: 600px;
+    animation: fadeIn 0.3s;
+}
+
+/* ============ HOMEPAGE SERVICE BOXES ============ */
+.service-box {
+    transition: all 0.3s ease;
+}
+.service-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    border-color: #2563eb;
+}
+
+/* ============ CAR CARDS ============ */
+.car-card {
+    transition: all 0.3s ease;
+}
+.car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+}
+.car-card.active {
+    border-color: #2563eb;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+}
+
+/* ============ HISTORY CARDS ============ */
+.history-card {
+    transition: all 0.2s ease;
+}
+.history-card:hover {
+    transform: translateX(5px);
+}
+.delete-btn {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.history-card:hover .delete-btn,
+.car-card:hover .delete-btn {
+    opacity: 1;
+}
+
+/* ============ TECHNICIAN CARDS ============ */
+.tech-card {
+    transition: all 0.2s ease;
+}
+.tech-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* ============ DISABLED BUTTONS (Workshop Closed) ============ */
+.btn-disabled {
+    pointer-events: none;
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+/* ============ GRADIENT TEXT ============ */
+.gradient-text {
+    background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+/* ============ ADMIN PANEL STYLES ============ */
+.admin-section {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.nav-btn {
+    transition: all 0.2s ease;
+}
+
+/* Scrollbar for admin */
+.admin-section ::-webkit-scrollbar { width: 6px; }
+.admin-section ::-webkit-scrollbar-track { background: #f1f5f9; }
+.admin-section ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Responsive sidebar */
+@media (max-width: 768px) {
+    #sidebar:not(.hidden) {
+        position: fixed;
+        top: 65px;
+        left: 0;
+        z-index: 30;
+        height: calc(100vh - 65px);
+    }
+}

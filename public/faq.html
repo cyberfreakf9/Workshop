@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Mehran Autos - Frequently Asked Questions About Car Repair</title>
+    <meta name="description" content="Find answers to common questions about Mehran Autos services, pricing, warranties, appointments, and more. Karachi's trusted auto repair shop.">
+    <meta name="keywords" content="car repair FAQ, auto mechanic questions, Mehran Autos FAQ, oil change how often, brake pad warranty Karachi">
+    
+    <!-- FAQ Schema for Google Rich Snippets -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How often should I change my car's engine oil?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "For most modern cars, we recommend oil change every 5,000-7,500 km or every 6 months, whichever comes first. If you use synthetic oil, you can extend to 10,000 km."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do you provide warranty on repairs?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes! We provide 3-6 months warranty on labor and parts follow manufacturer warranty (typically 6-24 months). All warranties are documented in your digital service record."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How long does a typical service take?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Oil change: 30-45 minutes. Brake service: 1-2 hours. AC service: 1-2 hours. Engine diagnostics: 1 hour. Major repairs: 1-3 days depending on parts availability."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Do I need an appointment?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Appointments are recommended but not required. Booking ensures faster service and guarantees a technician is available for your vehicle. You can book online or call us."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What payment methods do you accept?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "We accept cash, JazzCash, EasyPaisa, bank transfer, and all major credit/debit cards. Payment is due upon completion of work."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div>
+                <span class="text-2xl font-extrabold text-slate-900">Auto<span class="text-blue-600">Care</span></span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-700">
+                <a href="index.html" class="hover:text-blue-600">Home</a>
+                <a href="about.html" class="hover:text-blue-600">About</a>
+                <a href="contact.html" class="hover:text-blue-600">Contact</a>
+                <a href="faq.html" class="text-blue-600">FAQ</a>
+                <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">❓ Frequently Asked Questions</h1>
+            <p class="text-xl text-blue-100">Find answers to common questions about our services</p>
+        </div>
+    </section>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+
+        <!-- Search -->
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-100 flex items-center mb-8">
+            <svg class="w-6 h-6 text-slate-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input type="text" id="faq-search" onkeyup="filterFAQ()" placeholder="Search questions..." class="w-full px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none text-lg">
+        </div>
+
+        <!-- FAQ Categories -->
+        <div class="flex flex-wrap gap-2 mb-8">
+            <button onclick="filterCategory('all', event)" class="faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white">All</button>
+            <button onclick="filterCategory('service', event)" class="faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Services</button>
+            <button onclick="filterCategory('pricing', event)" class="faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Pricing</button>
+            <button onclick="filterCategory('warranty', event)" class="faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Warranty</button>
+            <button onclick="filterCategory('appointment', event)" class="faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200">Appointments</button>
+        </div>
+
+        <!-- FAQ Items -->
+        <div id="faq-list" class="space-y-3">
+            
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="service">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">How often should I change my car's engine oil?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>For most modern cars, we recommend oil change every <strong>5,000-7,500 km</strong> or every <strong>6 months</strong>, whichever comes first. If you use synthetic oil, you can extend to 10,000 km. Factors that may require more frequent changes:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li>Heavy city traffic (like Karachi)</li>
+                        <li>Extreme heat conditions</li>
+                        <li>Short trips (engine doesn't fully warm up)</li>
+                        <li>Older vehicles (10+ years)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="warranty">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">Do you provide warranty on repairs?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>Yes! We provide comprehensive warranties:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li><strong>Labor warranty:</strong> 3-6 months on all repairs</li>
+                        <li><strong>Parts warranty:</strong> As per manufacturer (typically 6-24 months)</li>
+                        <li><strong>Brake pads:</strong> 12 months or 20,000 km</li>
+                        <li><strong>Battery:</strong> 12-24 months depending on brand</li>
+                    </ul>
+                    <p class="mt-2">All warranties are tracked in your digital service record accessible via our customer portal.</p>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="service">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">How long does a typical service take?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>Service duration depends on the work required:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li><strong>Oil change:</strong> 30-45 minutes</li>
+                        <li><strong>Brake pad replacement:</strong> 1-2 hours</li>
+                        <li><strong>AC service & gas refill:</strong> 1-2 hours</li>
+                        <li><strong>Engine diagnostics:</strong> 1 hour</li>
+                        <li><strong>Wheel alignment:</strong> 45 minutes</li>
+                        <li><strong>Major engine repair:</strong> 1-3 days</li>
+                        <li><strong>Body & paint work:</strong> 3-7 days</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="appointment">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">Do I need an appointment?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>Appointments are <strong>recommended but not required</strong>. Benefits of booking:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li>Guaranteed technician availability</li>
+                        <li>Faster service (no waiting)</li>
+                        <li>Parts can be prepared in advance</li>
+                        <li>Receive WhatsApp reminders</li>
+                    </ul>
+                    <p class="mt-2">Walk-ins are welcome but may experience wait times during peak hours (5-8 PM).</p>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="pricing">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">What payment methods do you accept?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>We accept multiple payment methods:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li>💵 Cash (PKR)</li>
+                        <li>📱 JazzCash</li>
+                        <li>📱 EasyPaisa</li>
+                        <li>🏦 Bank transfer</li>
+                        <li>💳 Credit/Debit cards (Visa, Mastercard)</li>
+                    </ul>
+                    <p class="mt-2">Payment is due upon completion of work. For large jobs, we may require 50% advance.</p>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="pricing">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">Are your prices competitive?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>Yes! We offer <strong>fair, transparent pricing</strong> that's competitive with other quality workshops in Karachi. We provide:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li>Free detailed estimates before work</li>
+                        <li>No hidden charges</li>
+                        <li>Approval required for any extra work</li>
+                        <li>Itemized invoices showing parts and labor separately</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="service">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">What car brands do you service?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>We service all major brands including:</p>
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                        <div><strong>Japanese:</strong> Toyota, Honda, Suzuki, Nissan, Mitsubishi</div>
+                        <div><strong>Korean:</strong> Hyundai, Kia</div>
+                        <div><strong>European:</strong> BMW, Mercedes, Audi, Volkswagen</div>
+                        <div><strong>American:</strong> Ford, Chevrolet</div>
+                        <div><strong>Chinese:</strong> Changan, Haval, MG, Proton</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="appointment">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">What are your working hours?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p><strong>Monday - Thursday:</strong> 10:00 AM - 9:00 PM</p>
+                    <p><strong>Friday:</strong> CLOSED</p>
+                    <p><strong>Saturday - Sunday:</strong> 10:00 AM - 9:00 PM</p>
+                    <p class="mt-2">For emergencies outside working hours, WhatsApp us and we'll respond as soon as possible.</p>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="service">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">Can I track my car's service history?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>Yes! Our <strong>digital service passport</strong> lets you:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li>View complete service history</li>
+                        <li>See what parts were used</li>
+                        <li>Track warranty periods</li>
+                        <li>Get reminders for next service</li>
+                        <li>Manage multiple vehicles</li>
+                    </ul>
+                    <p class="mt-2">Simply login to your customer dashboard to access everything.</p>
+                </div>
+            </div>
+
+            <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden" data-category="pricing">
+                <button onclick="toggleFAQ(this)" class="w-full p-5 text-left flex items-center justify-between hover:bg-slate-50 transition">
+                    <span class="font-bold text-slate-900">Do you use genuine parts?</span>
+                    <svg class="w-5 h-5 text-slate-400 faq-icon transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div class="faq-answer hidden px-5 pb-5 text-slate-600">
+                    <p>We offer <strong>three quality tiers</strong> to fit your budget:</p>
+                    <ul class="list-disc pl-6 mt-2 space-y-1">
+                        <li><strong>OEM/Genuine:</strong> Original manufacturer parts (highest quality)</li>
+                        <li><strong>Aftermarket Premium:</strong> Bosch, NGK, Denso, etc. (great value)</li>
+                        <li><strong>Economy:</strong> Budget-friendly options for older vehicles</li>
+                    </ul>
+                    <p class="mt-2">We always discuss options with you before installation.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Still have questions -->
+        <div class="mt-12 bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-8 text-center text-white">
+            <h2 class="text-2xl font-bold mb-3">Still have questions?</h2>
+            <p class="text-blue-100 mb-6">Our team is here to help. Reach out anytime!</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <a href="contact.html" class="bg-white text-blue-600 px-6 py-3 rounded-full font-bold hover:bg-blue-50 transition">Contact Us</a>
+                <a href="https://wa.me/923001234567" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition">💬 WhatsApp Us</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div>
+                    <span class="text-xl font-extrabold text-white">Auto<span class="text-blue-500">Care</span></span>
+                </div>
+                <p class="text-sm">Mehran Autos - Your trusted car repair partner in Karachi since 2010.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+                    <li><a href="faq.html" class="text-white">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Services</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>Engine Repair</li>
+                    <li>AC & Radiator</li>
+                    <li>Brake Service</li>
+                    <li>Oil Change</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Legal</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="privacy.html" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-800 text-center text-sm">
+            <p>&copy; 2026 Mehran Autos - Mehran Autos. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            const isOpen = !answer.classList.contains('hidden');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+            
+            if (!isOpen) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function filterFAQ() {
+            const query = document.getElementById('faq-search').value.toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        function filterCategory(category, event) {
+            document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+                btn.className = 'faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200';
+            });
+            event.target.className = 'faq-cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white';
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Garage | Mehran Autos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div>
+                <span class="text-2xl font-extrabold text-slate-900">Auto<span class="text-blue-600">Care</span></span>
+            </a>
+            <div class="flex items-center space-x-3">
+                <button onclick="showChangePasswordModal()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" title="Change Password">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                </button>
+                <div id="car-switcher" class="hidden items-center space-x-2 bg-slate-100 rounded-full px-3 py-1.5">
+                    <select id="car-select" onchange="switchCar()" class="bg-transparent text-sm font-semibold text-slate-700 focus:outline-none cursor-pointer"></select>
+                </div>
+                <button onclick="logout()" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-full font-semibold text-sm hover:bg-slate-300 transition">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl p-8 mb-8 text-white fade-in">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2" id="welcome-name">Welcome back!</h1>
+                    <p class="text-blue-100">Manage your garage and track every service</p>
+                </div>
+                <button onclick="showAddCarModal()" class="mt-4 md:mt-0 bg-white text-blue-600 px-5 py-2.5 rounded-full font-semibold hover:bg-blue-50 transition flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span>Add New Car</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mb-8 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-slate-900">🚗 My Garage</h2>
+                <span id="car-count" class="text-sm text-slate-500">0 vehicles</span>
+            </div>
+            <div id="garage-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="fade-in">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">🔧 Service History</h2>
+                    <p id="current-car-label" class="text-sm text-slate-500 mt-1">Select a car</p>
+                </div>
+                <button onclick="showAddServiceModal()" class="mt-3 md:mt-0 bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    <span>Add Service Record</span>
+                </button>
+            </div>
+
+            <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-100 flex items-center mb-6">
+                <svg class="w-6 h-6 text-slate-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" id="history-search" onkeyup="filterHistory()" placeholder="Search service history..." class="w-full px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none text-lg">
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="stat-services" class="text-3xl font-bold text-blue-600">0</span><p class="text-sm text-slate-600 mt-1">Total Services</p></div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="stat-km" class="text-3xl font-bold text-green-600">0</span><p class="text-sm text-slate-600 mt-1">Current KM</p></div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="stat-spent" class="text-3xl font-bold text-purple-600">$0</span><p class="text-sm text-slate-600 mt-1">Total Spent</p></div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-100"><span id="stat-last" class="text-lg font-bold text-orange-600">---</span><p class="text-sm text-slate-600 mt-1">Last Service</p></div>
+            </div>
+
+            <div id="history-list" class="space-y-4"></div>
+        </div>
+    </main>
+
+    <!-- ADD CAR MODAL -->
+    <div id="addCarModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Add New Vehicle</h2>
+                    <button onclick="closeModal('addCarModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleAddCar(event)">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">License Plate *</label><input type="text" id="car-plate" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600 uppercase" placeholder="ABC-1234" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Make *</label><input type="text" id="car-make" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="Toyota" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Model *</label><input type="text" id="car-model" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="Corolla" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Year *</label><input type="number" id="car-year" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="2022" min="1950" max="2030" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Color</label><input type="text" id="car-color" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="White"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Engine</label><select id="car-engine" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Transmission</label><select id="car-trans" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"><option>Automatic</option><option>Manual</option><option>CVT</option></select></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Current Mileage (km)</label><input type="number" id="car-km" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="45000" min="0"></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Nickname</label><input type="text" id="car-nickname" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="My Daily Driver"></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('addCarModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Add Vehicle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT CAR MODAL -->
+    <div id="editCarModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">✏️ Edit Car Details</h2>
+                    <button onclick="closeModal('editCarModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleEditCar(event)">
+                    <input type="hidden" id="edit-car-id">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Make *</label><input type="text" id="edit-car-make" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Model *</label><input type="text" id="edit-car-model" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Year *</label><input type="number" id="edit-car-year" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Color</label><input type="text" id="edit-car-color" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Engine</label><select id="edit-car-engine" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Mileage (km)</label><input type="number" id="edit-car-km" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0"></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('editCarModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD SERVICE MODAL -->
+    <div id="addServiceModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Add Service Record</h2>
+                    <button onclick="closeModal('addServiceModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleAddService(event)">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Service Type *</label><select id="svc-type" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required><option>Engine Oil Change</option><option>Brake Pad Replacement</option><option>Air Filter Replacement</option><option>Oil Filter Replacement</option><option>General Tuning</option><option>AC Service & Gas Refill</option><option>Radiator Service</option><option>Tire Replacement</option><option>Wheel Alignment</option><option>Battery Replacement</option><option>Spark Plug Replacement</option><option>Timing Belt Replacement</option><option>Transmission Service</option><option>Body & Paint Work</option><option>Electrical Repair</option><option>Other</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Date *</label><input type="date" id="svc-date" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Mileage (km) *</label><input type="number" id="svc-km" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Cost ($) *</label><input type="number" id="svc-cost" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Technician</label><input type="text" id="svc-tech" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="Ahmed Khan"></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Parts / Oil Used</label><input type="text" id="svc-parts" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" placeholder="Mobil 1 5W-30"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Warranty (months)</label><input type="number" id="svc-warranty" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Next Service (km)</label><input type="number" id="svc-next" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0"></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Notes</label><textarea id="svc-notes" rows="2" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></textarea></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('addServiceModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT SERVICE MODAL -->
+    <div id="editServiceModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">✏️ Edit Service Record</h2>
+                    <button onclick="closeModal('editServiceModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleEditService(event)">
+                    <input type="hidden" id="edit-svc-id">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Service Type *</label><select id="edit-svc-type" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required><option>Engine Oil Change</option><option>Brake Pad Replacement</option><option>Air Filter Replacement</option><option>Oil Filter Replacement</option><option>General Tuning</option><option>AC Service & Gas Refill</option><option>Radiator Service</option><option>Tire Replacement</option><option>Wheel Alignment</option><option>Battery Replacement</option><option>Spark Plug Replacement</option><option>Timing Belt Replacement</option><option>Transmission Service</option><option>Body & Paint Work</option><option>Electrical Repair</option><option>Other</option></select></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Date *</label><input type="date" id="edit-svc-date" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Mileage (km) *</label><input type="number" id="edit-svc-km" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Cost ($) *</label><input type="number" id="edit-svc-cost" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0" step="0.01" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Technician</label><input type="text" id="edit-svc-tech" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></div>
+                        <div class="col-span-2"><label class="block text-sm font-semibold text-slate-700 mb-2">Parts / Oil Used</label><input type="text" id="edit-svc-parts" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Warranty (months)</label><input type="number" id="edit-svc-warranty" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Next Service (km)</label><input type="number" id="edit-svc-next" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" min="0"></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('editServiceModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHANGE PASSWORD MODAL -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">🔐 Change Password</h2>
+                    <button onclick="closeModal('changePasswordModal')" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <form onsubmit="handleChangePassword(event)">
+                    <div class="space-y-4">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Current Password *</label><input type="password" id="current-password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">New Password *</label><input type="password" id="new-password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required minlength="4"></div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-2">Confirm New Password *</label><input type="password" id="confirm-password" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" required minlength="4"></div>
+                    </div>
+                    <div class="flex space-x-3 mt-6">
+                        <button type="button" onclick="closeModal('changePasswordModal')" class="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-semibold">Cancel</button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Change Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        let currentUser = null;
+        let activeCarId = null;
+
+        async function initDashboard() {
+            if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'customer') {
+                window.location.href = 'login.html';
+                return;
+            }
+            try {
+                currentUser = await api.getMyCustomerData();
+                document.getElementById('welcome-name').textContent = `Welcome back, ${currentUser.name}!`;
+                activeCarId = currentUser.cars[0]?.id || null;
+                renderAll();
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error loading data.');
+                api.logout();
+                window.location.href = 'login.html';
+            }
+        }
+
+        function renderAll() {
+            renderCarSwitcher();
+            renderGarage();
+            renderServices();
+            renderStats();
+        }
+
+        function renderCarSwitcher() {
+            const select = document.getElementById('car-select');
+            const switcher = document.getElementById('car-switcher');
+            if (currentUser.cars.length === 0) {
+                switcher.classList.add('hidden');
+                return;
+            }
+            switcher.classList.remove('hidden');
+            switcher.classList.add('flex');
+            select.innerHTML = currentUser.cars.map(car =>
+                `<option value="${car.id}" ${car.id === activeCarId ? 'selected' : ''}>${car.plate} - ${car.make} ${car.model}</option>`
+            ).join('');
+        }
+
+        function renderGarage() {
+            const grid = document.getElementById('garage-grid');
+            document.getElementById('car-count').textContent = `${currentUser.cars.length} vehicle${currentUser.cars.length !== 1 ? 's' : ''}`;
+            if (currentUser.cars.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white border-2 border-dashed border-slate-200 rounded-2xl p-12 text-center">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">No vehicles yet</h3>
+                    <button onclick="showAddCarModal()" class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition">Add Your First Car</button>
+                </div>`;
+                return;
+            }
+            const colors = ['bg-blue-600', 'bg-orange-500', 'bg-green-500', 'bg-purple-500', 'bg-pink-500'];
+            grid.innerHTML = currentUser.cars.map(car => {
+                const isActive = car.id === activeCarId;
+                const initials = `${car.make[0]}${car.model[0]}`.toUpperCase();
+                const colorClass = colors[Math.abs(hashCode(car.id)) % colors.length];
+                return `<div class="car-card bg-white p-5 rounded-2xl border-2 ${isActive ? 'border-blue-600' : 'border-slate-100'} relative">
+                    <div class="flex items-start space-x-4 cursor-pointer" onclick="selectCar('${car.id}')">
+                        <div class="w-14 h-14 ${colorClass} rounded-xl flex items-center justify-center text-white font-bold text-lg flex-shrink-0">${initials}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <h3 class="font-bold text-slate-900 truncate">${car.make} ${car.model}</h3>
+                                ${isActive ? '<span class="text-xs bg-blue-600 text-white px-2 py-0.5 rounded-full">Active</span>' : ''}
+                            </div>
+                            <p class="text-xs text-slate-500 mb-2">${car.year} • ${car.color || 'N/A'} • ${car.engine}</p>
+                            <p class="text-sm font-mono font-bold text-blue-600">${car.plate}</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <div class="text-xs text-slate-500">
+                            <span><strong class="text-slate-700">${car.km.toLocaleString()}</strong> km</span>
+                            <span class="mx-2">•</span>
+                            <span><strong class="text-slate-700">${car.services.length}</strong> services</span>
+                        </div>
+                        <div class="flex space-x-1">
+                            <button onclick="openEditCarModal('${car.id}')" class="text-blue-600 hover:bg-blue-50 p-1.5 rounded" title="Edit Car">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </button>
+                            <button onclick="deleteCar('${car.id}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded" title="Delete Car">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderServices() {
+            const list = document.getElementById('history-list');
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            if (!car) {
+                document.getElementById('current-car-label').textContent = 'No car selected';
+                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">Add a car to see history</p></div>';
+                return;
+            }
+            document.getElementById('current-car-label').textContent = `Showing records for: ${car.make} ${car.model} (${car.plate})`;
+            if (car.services.length === 0) {
+                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No service records yet</p></div>';
+                return;
+            }
+            const sorted = [...car.services].sort((a, b) => new Date(b.date) - new Date(a.date));
+            const colorMap = { 'Engine Oil Change': 'border-blue-600 bg-blue-50', 'Brake Pad Replacement': 'border-orange-500 bg-orange-50', 'Air Filter Replacement': 'border-purple-500 bg-purple-50', 'General Tuning': 'border-cyan-500 bg-cyan-50', 'AC Service & Gas Refill': 'border-green-500 bg-green-50' };
+            list.innerHTML = sorted.map(svc => {
+                const colorClass = colorMap[svc.type] || 'border-slate-500 bg-slate-50';
+                const dateFormatted = new Date(svc.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                return `<div class="history-card border-l-4 ${colorClass} p-5 rounded-r-xl relative">
+                    <div class="absolute top-3 right-3 flex space-x-1">
+                        <button onclick="openEditServiceModal('${svc.id}')" class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center hover:bg-blue-600 transition" title="Edit">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button onclick="deleteService('${svc.id}')" class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition" title="Delete">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                        </button>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 pr-20">
+                        <div><h3 class="text-lg font-bold text-slate-900">${svc.type}</h3><p class="text-sm text-slate-500">${dateFormatted} • ${svc.km.toLocaleString()} km</p></div>
+                        <span class="text-2xl font-bold text-slate-900 mt-2 md:mt-0">$${svc.cost}</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-2 text-sm">
+                        ${svc.parts ? `<span class="text-slate-700"><strong>Parts:</strong> ${svc.parts}</span>` : ''}
+                        ${svc.tech ? `<span class="text-slate-700"><strong>Technician:</strong> ${svc.tech}</span>` : ''}
+                        ${svc.warranty ? `<span class="text-slate-700"><strong>Warranty:</strong> ${svc.warranty} months</span>` : ''}
+                        ${svc.next ? `<span class="text-slate-700"><strong>Next Service:</strong> ${svc.next.toLocaleString()} km</span>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderStats() {
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            if (!car) return;
+            const totalSpent = car.services.reduce((sum, s) => sum + s.cost, 0);
+            const lastService = car.services.length > 0 ? new Date(Math.max(...car.services.map(s => new Date(s.date)))).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '---';
+            document.getElementById('stat-services').textContent = car.services.length;
+            document.getElementById('stat-km').textContent = car.km.toLocaleString();
+            document.getElementById('stat-spent').textContent = '$' + totalSpent.toLocaleString();
+            document.getElementById('stat-last').textContent = lastService;
+        }
+
+        function selectCar(carId) { activeCarId = carId; renderAll(); }
+        function switchCar() { activeCarId = document.getElementById('car-select').value; renderAll(); }
+
+        function showAddCarModal() { document.getElementById('addCarModal').style.display = 'block'; }
+        function showAddServiceModal() {
+            document.getElementById('addServiceModal').style.display = 'block';
+            document.getElementById('svc-date').value = new Date().toISOString().split('T')[0];
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            if (car) document.getElementById('svc-km').value = car.km;
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        async function handleAddCar(e) {
+            e.preventDefault();
+            const newCar = {
+                plate: document.getElementById('car-plate').value.toUpperCase(),
+                make: document.getElementById('car-make').value,
+                model: document.getElementById('car-model').value,
+                year: parseInt(document.getElementById('car-year').value),
+                color: document.getElementById('car-color').value,
+                engine: document.getElementById('car-engine').value,
+                trans: document.getElementById('car-trans').value,
+                km: parseInt(document.getElementById('car-km').value) || 0,
+                nickname: document.getElementById('car-nickname').value
+            };
+            try {
+                await api.addCar(currentUser.id, newCar);
+                currentUser = await api.getMyCustomerData();
+                activeCarId = currentUser.cars[currentUser.cars.length - 1].id;
+                renderAll();
+                closeModal('addCarModal');
+                e.target.reset();
+                alert('✅ Vehicle added!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function openEditCarModal(carId) {
+            const car = currentUser.cars.find(c => c.id === carId);
+            if (!car) return;
+            document.getElementById('edit-car-id').value = carId;
+            document.getElementById('edit-car-make').value = car.make;
+            document.getElementById('edit-car-model').value = car.model;
+            document.getElementById('edit-car-year').value = car.year;
+            document.getElementById('edit-car-color').value = car.color || '';
+            document.getElementById('edit-car-engine').value = car.engine || 'Petrol';
+            document.getElementById('edit-car-km').value = car.km;
+            document.getElementById('editCarModal').style.display = 'block';
+        }
+
+        async function handleEditCar(e) {
+            e.preventDefault();
+            const carId = document.getElementById('edit-car-id').value;
+            const data = {
+                make: document.getElementById('edit-car-make').value,
+                model: document.getElementById('edit-car-model').value,
+                year: parseInt(document.getElementById('edit-car-year').value),
+                color: document.getElementById('edit-car-color').value,
+                engine: document.getElementById('edit-car-engine').value,
+                km: parseInt(document.getElementById('edit-car-km').value) || 0
+            };
+            try {
+                await api.updateCar(currentUser.id, carId, data);
+                currentUser = await api.getMyCustomerData();
+                closeModal('editCarModal');
+                renderAll();
+                alert('✅ Car updated!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteCar(carId) {
+            const car = currentUser.cars.find(c => c.id === carId);
+            if (!confirm(`Remove ${car.make} ${car.model}? This deletes ALL history.`)) return;
+            try {
+                await api.deleteCar(currentUser.id, carId);
+                currentUser = await api.getMyCustomerData();
+                if (activeCarId === carId) activeCarId = currentUser.cars[0]?.id || null;
+                renderAll();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function handleAddService(e) {
+            e.preventDefault();
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            if (!car) return alert('Select a car first');
+            const newService = {
+                type: document.getElementById('svc-type').value,
+                date: document.getElementById('svc-date').value,
+                km: parseInt(document.getElementById('svc-km').value),
+                cost: parseFloat(document.getElementById('svc-cost').value),
+                tech: document.getElementById('svc-tech').value,
+                parts: document.getElementById('svc-parts').value,
+                warranty: parseInt(document.getElementById('svc-warranty').value) || 0,
+                next: parseInt(document.getElementById('svc-next').value) || 0,
+                notes: document.getElementById('svc-notes').value
+            };
+            try {
+                await api.addService(currentUser.id, car.id, newService);
+                currentUser = await api.getMyCustomerData();
+                renderAll();
+                closeModal('addServiceModal');
+                e.target.reset();
+                alert('✅ Service added!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function openEditServiceModal(serviceId) {
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            const service = car.services.find(s => s.id === serviceId);
+            if (!service) return;
+            document.getElementById('edit-svc-id').value = serviceId;
+            document.getElementById('edit-svc-type').value = service.type;
+            document.getElementById('edit-svc-date').value = service.date;
+            document.getElementById('edit-svc-km').value = service.km;
+            document.getElementById('edit-svc-cost').value = service.cost;
+            document.getElementById('edit-svc-tech').value = service.tech || '';
+            document.getElementById('edit-svc-parts').value = service.parts || '';
+            document.getElementById('edit-svc-warranty').value = service.warranty || 0;
+            document.getElementById('edit-svc-next').value = service.next || 0;
+            document.getElementById('editServiceModal').style.display = 'block';
+        }
+
+        async function handleEditService(e) {
+            e.preventDefault();
+            const serviceId = document.getElementById('edit-svc-id').value;
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            const data = {
+                type: document.getElementById('edit-svc-type').value,
+                date: document.getElementById('edit-svc-date').value,
+                km: parseInt(document.getElementById('edit-svc-km').value),
+                cost: parseFloat(document.getElementById('edit-svc-cost').value),
+                tech: document.getElementById('edit-svc-tech').value,
+                parts: document.getElementById('edit-svc-parts').value,
+                warranty: parseInt(document.getElementById('edit-svc-warranty').value) || 0,
+                next: parseInt(document.getElementById('edit-svc-next').value) || 0
+            };
+            try {
+                await api.updateService(currentUser.id, car.id, serviceId, data);
+                currentUser = await api.getMyCustomerData();
+                closeModal('editServiceModal');
+                renderAll();
+                alert('✅ Service updated!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        async function deleteService(svcId) {
+            if (!confirm('Delete this service record?')) return;
+            const car = currentUser.cars.find(c => c.id === activeCarId);
+            try {
+                await api.deleteService(currentUser.id, car.id, svcId);
+                currentUser = await api.getMyCustomerData();
+                renderAll();
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function filterHistory() {
+            const query = document.getElementById('history-search').value.toLowerCase();
+            document.querySelectorAll('.history-card').forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(query) ? 'block' : 'none';
+            });
+        }
+
+        function showChangePasswordModal() { document.getElementById('changePasswordModal').style.display = 'block'; }
+
+        async function handleChangePassword(e) {
+            e.preventDefault();
+            const current = document.getElementById('current-password').value;
+            const newPass = document.getElementById('new-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            if (newPass !== confirm) return alert('❌ Passwords do not match');
+            if (newPass.length < 4) return alert('❌ Password too short');
+            try {
+                await api.changePassword(current, newPass);
+                closeModal('changePasswordModal');
+                e.target.reset();
+                alert('✅ Password changed!');
+            } catch (error) { alert('❌ ' + error.message); }
+        }
+
+        function logout() {
+            if (!confirm('Logout?')) return;
+            api.logout();
+            window.location.href = 'login.html';
+        }
+
+        function hashCode(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash) + str.charCodeAt(i); hash |= 0; }
+            return hash;
+        }
+
+        initDashboard();
+    </script>
+</body>
+</html>

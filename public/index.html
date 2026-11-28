@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Mehran Autos | Smart Workshop - Car Repair Services in Karachi</title>
+    <meta name="description" content="Mehran Autos - Expert car repair, oil change, brake service, AC repair in Federal B Area, Karachi.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                 <!-- new line my logo  -->
+                <img src="assets/logo.png" alt="Mehran Autos" class="h-10 w-auto rounded-lg object-contain">
+               <span class="text-2xl font-extrabold text-slate-900">Mehran <span class="text-blue-600">Autos</span></span>
+                <!-- <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div> -->
+                <!-- <span class="text-2xl font-extrabold text-slate-900">Auto<span class="text-blue-600">Care</span></span> -->
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-700">
+                <a href="index.html" class="text-blue-600">Home</a>
+                <a href="about.html" class="hover:text-blue-600">About</a>
+                <a href="contact.html" class="hover:text-blue-600">Contact</a>
+                <a href="faq.html" class="hover:text-blue-600">FAQ</a>
+                <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Login</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <div id="workshop-status" class="hidden md:block px-4 py-2 rounded-full text-sm font-semibold bg-green-100 text-green-700">✅ OPEN</div>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition" aria-label="Open menu">
+                    <svg id="menu-icon-open" class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 text-slate-700 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 shadow-lg">
+            <nav class="px-6 py-4 space-y-1">
+                <a href="index.html" class="block text-blue-600 font-semibold py-3 px-3 rounded-lg bg-blue-50">🏠 Home</a>
+                <a href="about.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">ℹ️ About Us</a>
+                <a href="contact.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">📍 Contact</a>
+                <a href="faq.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">❓ FAQ</a>
+                <div class="pt-2 border-t border-slate-100 mt-2">
+                    <a href="login.html" class="block bg-blue-600 text-white px-5 py-3 rounded-xl text-center font-semibold hover:bg-blue-700 transition">🔐 Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 text-center fade-in">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-4">What does your car need today?</h1>
+        <p class="text-lg text-slate-500 max-w-2xl mx-auto">Select a service below to view available technicians and contact our experts directly.</p>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 pb-16">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <a href="technicians.html?dept=mechanic" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.606 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">General Mechanic</h3>
+                <p class="text-sm text-slate-500 mt-1">Engine, Brakes, Suspension</p>
+            </a>
+            <a href="technicians.html?dept=electrician" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Auto Electrician</h3>
+                <p class="text-sm text-slate-500 mt-1">Wiring, Battery, Sensors</p>
+            </a>
+            <a href="technicians.html?dept=radiator" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Radiator & AC</h3>
+                <p class="text-sm text-slate-500 mt-1">Cooling, Gas, Compressors</p>
+            </a>
+            <a href="technicians.html?dept=diagnostics" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Diagnostics</h3>
+                <p class="text-sm text-slate-500 mt-1">OBD2 Scanning, ECU Tuning</p>
+            </a>
+            <a href="technicians.html?dept=body" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Body & Paint</h3>
+                <p class="text-sm text-slate-500 mt-1">Dents, Scratches, Polishing</p>
+            </a>
+            <a href="technicians.html?dept=tires" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-slate-200 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Tires & Alignment</h3>
+                <p class="text-sm text-slate-500 mt-1">Wheel balancing, 3D Alignment</p>
+            </a>
+            <a href="technicians.html?dept=detailing" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Detailing</h3>
+                <p class="text-sm text-slate-500 mt-1">Wash, Polish, Ceramic</p>
+            </a>
+            <a href="technicians.html?dept=inspection" class="service-box bg-white p-6 rounded-2xl border-2 border-slate-100 aspect-square flex flex-col items-center justify-center text-center shadow-sm">
+                <div class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-4">
+                    <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800">Inspection</h3>
+                <p class="text-sm text-slate-500 mt-1">Pre-purchase, Safety Check</p>
+            </a>
+        </div>
+
+        <!-- BOOK APPOINTMENT SECTION -->
+        <div id="booking" class="mt-16 bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-12 text-white">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">📅 Book an Appointment</h2>
+                <p class="text-blue-100">Schedule your service and choose how you want to be notified</p>
+            </div>
+
+            <form onsubmit="handleBooking(event)" class="max-w-3xl mx-auto space-y-6">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Your Name *</label>
+                        <input type="text" id="book-name" required class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Phone Number *</label>
+                        <input type="tel" id="book-phone" required class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white" placeholder="+92 300 1234567">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email Address <span class="text-blue-200 font-normal">(Optional)</span></label>
+                    <input type="email" id="book-email" oninput="toggleEmailNotification()" class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white" placeholder="your@email.com">
+                    <p class="text-xs text-blue-200 mt-1">💡 Add your email to enable email notifications</p>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2">License Plate *</label>
+                    <input type="text" id="book-plate" required class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white uppercase" placeholder="ABC-1234">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Preferred Date *</label>
+                        <input type="date" id="book-date" required class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Preferred Time *</label>
+                        <select id="book-time" required class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white">
+                            <option value="">Select time slot</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Service Category *</label>
+                    <select id="book-service" required class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white">
+                        <option value="">Select service type</option>
+                        <option value="Engine Oil Change">Engine Oil Change</option>
+                        <option value="Brake Pad Replacement">Brake Pad Replacement</option>
+                        <option value="Air Filter Replacement">Air Filter Replacement</option>
+                        <option value="General Tuning">General Tuning</option>
+                        <option value="AC Service & Gas Refill">AC Service & Gas Refill</option>
+                        <option value="Radiator Service">Radiator Service</option>
+                        <option value="Tire Replacement">Tire Replacement</option>
+                        <option value="Wheel Alignment">Wheel Alignment</option>
+                        <option value="Battery Replacement">Battery Replacement</option>
+                        <option value="Electrical Repair">Electrical Repair</option>
+                        <option value="Body & Paint Work">Body & Paint Work</option>
+                        <option value="Diagnostics">Diagnostics & Scanning</option>
+                        <option value="Other">Other (specify in description)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Brief Description *</label>
+                    <textarea id="book-description" required rows="4" class="w-full px-4 py-3 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-white" placeholder="Describe the issue or service you need"></textarea>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur rounded-2xl p-5 border border-white/20">
+                    <label class="block text-sm font-semibold mb-3">🔔 How would you like to be notified?</label>
+                    <p class="text-xs text-blue-100 mb-4">Select all that apply.</p>
+                    <div class="grid md:grid-cols-3 gap-3">
+                        <label class="notify-option cursor-pointer" onclick="toggleNotifyOption('whatsapp')">
+                            <input type="checkbox" id="notify-whatsapp" value="whatsapp" checked class="hidden">
+                            <div id="box-whatsapp" class="notify-box bg-green-500 border-2 border-green-400 rounded-xl p-4 flex items-center space-x-3 transition hover:brightness-110 shadow-lg">
+                                <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-white text-sm">WhatsApp</p>
+                                    <p class="text-xs text-white/80">Always available</p>
+                                </div>
+                                <div class="checkmark-container w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="notify-option cursor-pointer" onclick="toggleNotifyOption('call')">
+                            <input type="checkbox" id="notify-call" value="call" checked class="hidden">
+                            <div id="box-call" class="notify-box bg-blue-500 border-2 border-blue-400 rounded-xl p-4 flex items-center space-x-3 transition hover:brightness-110 shadow-lg">
+                                <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-white text-sm">Phone Call</p>
+                                    <p class="text-xs text-white/80">Always available</p>
+                                </div>
+                                <div class="checkmark-container w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-md">
+                                    <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </div>
+                        </label>
+                        <label id="email-notify-label" class="notify-option cursor-not-allowed opacity-50" onclick="toggleNotifyOption('email')">
+                            <input type="checkbox" id="notify-email" value="email" disabled class="hidden">
+                            <div id="box-email" class="notify-box bg-white/10 border-2 border-white/30 rounded-xl p-4 flex items-center space-x-3 transition">
+                                <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-bold text-white text-sm">Email</p>
+                                    <p id="email-notify-hint" class="text-xs text-white/70">🔒 Add email above to enable</p>
+                                </div>
+                                <div class="checkmark-container w-7 h-7 bg-white/20 border-2 border-white/40 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-orange-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="book-btn" class="w-full bg-white text-blue-600 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition shadow-lg">
+                    📩 Book Appointment & Notify Team
+                </button>
+            </form>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-3 gap-6">
+            <a href="contact.html" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition text-center">
+                <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">📍 Visit Us</h3>
+                <p class="text-sm text-slate-600">Shop No 17, Cosmos Plaza<br>Federal B Area, Karachi</p>
+                <p class="text-blue-600 text-sm font-semibold mt-2">Get Directions →</p>
+            </a>
+            <a href="about.html" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition text-center">
+                <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">ℹ️ About Us</h3>
+                <p class="text-sm text-slate-600">15+ years of trusted service<br>5000+ happy customers</p>
+                <p class="text-blue-600 text-sm font-semibold mt-2">Learn More →</p>
+            </a>
+            <a href="faq.html" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition text-center">
+                <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="font-bold text-slate-900 mb-2">❓ FAQ</h3>
+                <p class="text-sm text-slate-600">Common questions answered<br>Service info & pricing</p>
+                <p class="text-blue-600 text-sm font-semibold mt-2">View FAQ →</p>
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div>
+                    <span class="text-xl font-extrabold text-white">Mehran<span class="text-blue-500">Autos</span></span>
+                </div>
+                <p class="text-sm mb-4">Mehran Autos - Your trusted car repair partner in Karachi since 2010.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+                    <li><a href="faq.html" class="hover:text-white">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Services</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>Engine Repair</li>
+                    <li>AC & Radiator</li>
+                    <li>Brake Service</li>
+                    <li>Oil Change</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-3">Legal</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="privacy.html" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-white">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-800 text-center text-sm">
+            <p>&copy; 2027  Mehran Autos. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="bookingSuccessModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8 text-center">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Appointment Booked!</h2>
+                <p class="text-slate-600 mb-4">Our team has been notified.</p>
+                <div id="booking-details" class="bg-slate-50 p-4 rounded-xl text-left text-sm mb-4"></div>
+                <div id="notification-summary" class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-left text-sm mb-4"></div>
+                <button onclick="closeModal('bookingSuccessModal')" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .notify-box { transition: all 0.25s ease; }
+        .checkmark-container { transition: all 0.25s ease; }
+        .checkmark-container svg { transition: transform 0.25s ease; }
+        .notify-box.checked .checkmark-container svg { animation: checkBounce 0.4s ease; }
+        @keyframes checkBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        #email-notify-label.disabled { cursor: not-allowed; opacity: 0.5; }
+        #email-notify-label.enabled { cursor: pointer; opacity: 1; }
+        #email-notify-label.enabled:hover > div { filter: brightness(1.1); }
+    </style>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.getElementById('book-date').min = new Date().toISOString().split('T')[0];
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                openIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            } else {
+                openIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            }
+        }
+
+        function toggleNotifyOption(method) {
+            const checkbox = document.getElementById('notify-' + method);
+            if (checkbox.disabled) return;
+            checkbox.checked = !checkbox.checked;
+            updateNotifyBoxVisual(method);
+        }
+
+        function updateNotifyBoxVisual(method) {
+            const checkbox = document.getElementById('notify-' + method);
+            const box = document.getElementById('box-' + method);
+            if (!box) return;
+
+            if (checkbox.checked) {
+                box.classList.add('checked');
+                if (method === 'whatsapp') box.className = 'notify-box checked bg-green-500 border-2 border-green-400 rounded-xl p-4 flex items-center space-x-3 transition hover:brightness-110 shadow-lg';
+                else if (method === 'call') box.className = 'notify-box checked bg-blue-500 border-2 border-blue-400 rounded-xl p-4 flex items-center space-x-3 transition hover:brightness-110 shadow-lg';
+                else if (method === 'email') box.className = 'notify-box checked bg-purple-500 border-2 border-purple-400 rounded-xl p-4 flex items-center space-x-3 transition hover:brightness-110 shadow-lg';
+                const svg = box.querySelector('.checkmark-container svg');
+                if (svg) svg.classList.remove('hidden');
+                const container = box.querySelector('.checkmark-container');
+                if (container) container.className = 'checkmark-container w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-md ring-2 ring-orange-400';
+            } else {
+                box.classList.remove('checked');
+                box.className = 'notify-box bg-white/10 border-2 border-white/30 rounded-xl p-4 flex items-center space-x-3 transition hover:bg-white/20';
+                const svg = box.querySelector('.checkmark-container svg');
+                if (svg) svg.classList.add('hidden');
+                const container = box.querySelector('.checkmark-container');
+                if (container) container.className = 'checkmark-container w-7 h-7 bg-white/20 border-2 border-white/40 rounded-full flex items-center justify-center';
+            }
+        }
+
+        function toggleEmailNotification() {
+            const emailInput = document.getElementById('book-email');
+            const emailCheckbox = document.getElementById('notify-email');
+            const emailLabel = document.getElementById('email-notify-label');
+            const emailHint = document.getElementById('email-notify-hint');
+            const emailValue = emailInput.value.trim();
+            const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+
+            if (isValidEmail) {
+                emailCheckbox.disabled = false;
+                emailCheckbox.checked = true;
+                emailLabel.classList.remove('disabled', 'cursor-not-allowed', 'opacity-50');
+                emailLabel.classList.add('enabled', 'cursor-pointer');
+                emailHint.textContent = '✓ Enabled - notifications will be sent';
+                emailHint.classList.remove('text-white/70');
+                emailHint.classList.add('text-green-200', 'font-semibold');
+                updateNotifyBoxVisual('email');
+            } else {
+                emailCheckbox.disabled = true;
+                emailCheckbox.checked = false;
+                emailLabel.classList.add('disabled', 'cursor-not-allowed', 'opacity-50');
+                emailLabel.classList.remove('enabled', 'cursor-pointer');
+                emailHint.textContent = emailValue === '' ? '🔒 Add email above to enable' : '⚠️ Please enter a valid email';
+                emailHint.classList.add('text-white/70');
+                emailHint.classList.remove('text-green-200', 'font-semibold');
+                const emailBox = document.getElementById('box-email');
+                emailBox.className = 'notify-box bg-white/10 border-2 border-white/30 rounded-xl p-4 flex items-center space-x-3 transition';
+                const svg = emailBox.querySelector('.checkmark-container svg');
+                if (svg) svg.classList.add('hidden');
+                const container = emailBox.querySelector('.checkmark-container');
+                if (container) container.className = 'checkmark-container w-7 h-7 bg-white/20 border-2 border-white/40 rounded-full flex items-center justify-center';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateNotifyBoxVisual('whatsapp');
+            updateNotifyBoxVisual('call');
+        });
+
+        async function handleBooking(event) {
+            event.preventDefault();
+            const bookBtn = document.getElementById('book-btn');
+            bookBtn.disabled = true;
+            bookBtn.textContent = 'Booking...';
+
+            const notifyMethods = [];
+            if (document.getElementById('notify-whatsapp').checked) notifyMethods.push('whatsapp');
+            if (document.getElementById('notify-call').checked) notifyMethods.push('call');
+            if (document.getElementById('notify-email').checked && !document.getElementById('notify-email').disabled) {
+                notifyMethods.push('email');
+            }
+
+            if (notifyMethods.length === 0) {
+                alert('⚠️ Please select at least one notification method.');
+                bookBtn.disabled = false;
+                bookBtn.textContent = '📩 Book Appointment & Notify Team';
+                return;
+            }
+
+            const booking = {
+                name: document.getElementById('book-name').value,
+                phone: document.getElementById('book-phone').value,
+                email: document.getElementById('book-email').value.trim() || null,
+                plate: document.getElementById('book-plate').value.toUpperCase(),
+                date: document.getElementById('book-date').value,
+                time: document.getElementById('book-time').value,
+                service: document.getElementById('book-service').value,
+                description: document.getElementById('book-description').value,
+                notifyMethods: notifyMethods
+            };
+
+            try {
+                const savedBooking = await api.createAppointment(booking);
+
+                const details = document.getElementById('booking-details');
+                details.innerHTML = `
+                    <p><strong>Name:</strong> ${savedBooking.name}</p>
+                    <p><strong>Phone:</strong> ${savedBooking.phone}</p>
+                    ${savedBooking.email ? `<p><strong>Email:</strong> ${savedBooking.email}</p>` : ''}
+                    <p><strong>Plate:</strong> ${savedBooking.plate}</p>
+                    <p><strong>Date:</strong> ${new Date(savedBooking.date).toLocaleDateString()}</p>
+                    <p><strong>Time:</strong> ${savedBooking.time}</p>
+                    <p><strong>Service:</strong> ${savedBooking.service}</p>
+                `;
+
+                const notifSummary = document.getElementById('notification-summary');
+                const methodLabels = { whatsapp: '💬 WhatsApp', call: '📞 Phone Call', email: '📧 Email' };
+                notifSummary.innerHTML = `
+                    <p class="font-semibold text-blue-900 mb-2">🔔 Notifications via:</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${notifyMethods.map(m => `<span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">${methodLabels[m]}</span>`).join('')}
+                    </div>
+                `;
+
+                document.getElementById('bookingSuccessModal').style.display = 'block';
+                event.target.reset();
+                toggleEmailNotification();
+                document.getElementById('notify-whatsapp').checked = true;
+                document.getElementById('notify-call').checked = true;
+                updateNotifyBoxVisual('whatsapp');
+                updateNotifyBoxVisual('call');
+                console.log('✅ Saved to server:', savedBooking);
+            } catch (error) {
+                alert('❌ Error: ' + error.message);
+                console.error(error);
+            } finally {
+                bookBtn.disabled = false;
+                bookBtn.textContent = '📩 Book Appointment & Notify Team';
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+</body>
+</html>

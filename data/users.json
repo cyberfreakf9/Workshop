@@ -1,0 +1,49 @@
+[
+  {
+    "id": "u1",
+    "username": "admin",
+    "password": "$2a$10$wVAku9nNrc8mbRtQKsQNGuxt6M/aV4v66cnrHT4SccrGxUzZX3OHy",
+    "role": "admin",
+    "name": "Administrator"
+  },
+  {
+    "id": "u2",
+    "username": "user",
+    "password": "$2a$10$LVEFh3QqXLe/XUkLC2qa.uWQddsQX7ol/7X8xqan/b/7.w9ymqtwO",
+    "role": "customer",
+    "name": "John Smith",
+    "customerId": "c1"
+  },
+  {
+    "id": "u3",
+    "username": "tech1",
+    "password": "$2a$10$5rWCHWTzmVK6G4XD7YCTZuErWHHLMttupjNlI.xcpn11lPgw5xOGa",
+    "role": "technician",
+    "name": "Abdul Hameed (Nikka)",
+    "technicianId": "t1"
+  },
+  {
+    "id": "u4",
+    "username": "tech2",
+    "password": "$2a$10$iUsSGqWPPmANG1253m.JguTqorvpeRJaHne8JIBVBqEV4Ca/Jxere",
+    "role": "technician",
+    "name": "Kamran",
+    "technicianId": "t2"
+  },
+  {
+    "id": "u5",
+    "username": "tech3",
+    "password": "$2a$10$cNrsZ1M8SKS7YrM9q5uP..rB0rp3BYndX.drHNqq6gsJPJPkHIom6",
+    "role": "technician",
+    "name": "Farhan",
+    "technicianId": "t3"
+  },
+  {
+    "id": "u6",
+    "username": "tech4",
+    "password": "$2a$10$fE32/oCFXyjD0VKfPB3X5ueCU8kpCe9/E01pncAKviHqyKzUcNw72",
+    "role": "technician",
+    "name": "Hamza Ali",
+    "technicianId": "t4"
+  }
+]

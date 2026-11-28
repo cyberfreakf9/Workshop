@@ -1,0 +1,102 @@
+[
+  {
+    "id": "c1",
+    "name": "John Smith",
+    "phone": "+923001234567",
+    "email": "john@email.com",
+    "cars": [
+      {
+        "id": "car1",
+        "plate": "ABC-1234",
+        "make": "Toyota",
+        "model": "Corolla",
+        "year": 2022,
+        "color": "White",
+        "engine": "Petrol",
+        "km": 45230,
+        "services": [
+          {
+            "id": "s1",
+            "type": "Engine Oil Change",
+            "date": "2026-11-15",
+            "km": 45230,
+            "cost": 85,
+            "tech": "Ahmed Khan",
+            "parts": "Mobil 1 5W-30",
+            "warranty": 6,
+            "next": 55230,
+            "notes": ""
+          },
+          {
+            "id": "s2",
+            "type": "Brake Pad Replacement",
+            "date": "2026-10-28",
+            "km": 42100,
+            "cost": 220,
+            "tech": "Ahmed Khan",
+            "parts": "Bosch Ceramic",
+            "warranty": 12,
+            "next": 62100,
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "car2",
+        "plate": "XYZ-5678",
+        "make": "Honda",
+        "model": "Civic",
+        "year": 2020,
+        "color": "Black",
+        "engine": "Petrol",
+        "km": 62500,
+        "services": [
+          {
+            "id": "s3",
+            "type": "Engine Oil Change",
+            "date": "2026-10-05",
+            "km": 62500,
+            "cost": 75,
+            "tech": "Ahmed Khan",
+            "parts": "Castrol EDGE 5W-30",
+            "warranty": 6,
+            "next": 72500,
+            "notes": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "name": "Mike Johnson",
+    "phone": "+923009876543",
+    "email": "mike@email.com",
+    "cars": [
+      {
+        "id": "car3",
+        "plate": "DEF-9012",
+        "make": "Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "color": "Red",
+        "engine": "Petrol",
+        "km": 28000,
+        "services": [
+          {
+            "id": "s4",
+            "type": "AC Service & Gas Refill",
+            "date": "2026-11-10",
+            "km": 28000,
+            "cost": 120,
+            "tech": "Sara Riaz",
+            "parts": "R134a Gas",
+            "warranty": 3,
+            "next": 38000,
+            "notes": ""
+          }
+        ]
+      }
+    ]
+  }
+]

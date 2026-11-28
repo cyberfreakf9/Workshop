@@ -1,0 +1,66 @@
+[
+  {
+    "id": "i1",
+    "name": "Mobil 1 5W-30 (1L)",
+    "category": "Engine Oil",
+    "stock": 45,
+    "price": 18,
+    "alert": 10
+  },
+  {
+    "id": "i2",
+    "name": "Castrol EDGE 5W-30 (1L)",
+    "category": "Engine Oil",
+    "stock": 30,
+    "price": 16,
+    "alert": 10
+  },
+  {
+    "id": "i3",
+    "name": "Bosch Ceramic Brake Pads (Front)",
+    "category": "Brake Parts",
+    "stock": 12,
+    "price": 85,
+    "alert": 5
+  },
+  {
+    "id": "i4",
+    "name": "K&N Air Filter",
+    "category": "Filters",
+    "stock": 25,
+    "price": 35,
+    "alert": 8
+  },
+  {
+    "id": "i5",
+    "name": "OEM Oil Filter",
+    "category": "Filters",
+    "stock": 40,
+    "price": 12,
+    "alert": 15
+  },
+  {
+    "id": "i6",
+    "name": "NGK Iridium Spark Plug",
+    "category": "Spark Plugs",
+    "stock": 60,
+    "price": 15,
+    "alert": 20
+  },
+  {
+    "id": "i7",
+    "name": "R134a AC Gas (250g)",
+    "category": "AC Gas",
+    "stock": 8,
+    "price": 25,
+    "alert": 10
+  },
+  {
+    "id": "i8",
+    "name": "Car Battery 12V 60Ah",
+    "category": "Battery",
+    "stock": 5,
+    "price": 120,
+    "alert": 3
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "j1",
+    "customer": "John Smith",
+    "plate": "ABC-1234",
+    "phone": "+923001234567",
+    "service": "Engine Oil Change",
+    "tech": "Ahmed Khan",
+    "techId": "t1",
+    "cost": 85,
+    "status": "in-progress",
+    "notes": "Regular maintenance",
+    "createdAt": "2026-11-26T09:00:00"
+  },
+  {
+    "id": "j2",
+    "customer": "Mike Johnson",
+    "plate": "DEF-9012",
+    "phone": "+923009876543",
+    "service": "AC Service",
+    "tech": "Sara Riaz",
+    "techId": "t2",
+    "cost": 120,
+    "status": "pending",
+    "notes": "Gas refill needed",
+    "createdAt": "2026-11-26T10:30:00"
+  },
+  {
+    "id": "j3",
+    "customer": "Sarah Williams",
+    "plate": "GHI-3456",
+    "phone": "+923005551234",
+    "service": "Brake Pad Replacement",
+    "tech": "Bilal Ahmed",
+    "techId": "t3",
+    "cost": 220,
+    "status": "completed",
+    "notes": "Front pads",
+    "createdAt": "2026-11-25T14:00:00",
+    "completedAt": "2026-11-25T16:30:00",
+    "actualCost": 220
+  }
+]
