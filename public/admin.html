@@ -724,25 +724,31 @@
         let currentJobFilter = 'all';
         let currentApptFilter = 'all';
 
-        async function initAdmin() {
-            if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'admin') {
-                window.location.href = 'login.html';
-                return;
-            }
-            try {
-                const [customers, technicians, jobs, inventory, appointments] = await Promise.all([
-                    api.getCustomers(), api.getTechnicians(), api.getJobs(), api.getInventory(), api.getAppointments()
-                ]);
-                adminData = { customers, technicians, jobs, inventory, appointments };
-                renderAllAdmin();
-                updateWorkshopStatus();
-            } catch (error) {
-                console.error('Error:', error);
-                alert('❌ Error loading data.');
-                api.logout();
-                window.location.href = 'login.html';
-            }
-        }
+      async function initAdmin() {
+    if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'admin') {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    try {
+        const [customers, technicians, jobs, inventory, appointments] = await Promise.all([
+            api.getCustomers(),
+            api.getTechnicians(),
+            api.getJobs(),
+            api.getInventory(),
+            api.getAppointments()  // ✅ This fetches all appointments
+        ]);
+
+        adminData = { customers, technicians, jobs, inventory, appointments };
+        renderAllAdmin();
+        updateWorkshopStatus();
+    } catch (error) {
+        console.error('Error loading admin data:', error);
+        alert('❌ Error loading data. Please try again.');
+        api.logout();
+        window.location.href = 'login.html';
+    }
+}
         function updateWorkshopStatus() {
     const now = new Date();
     const day = now.getDay(); // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
@@ -1239,57 +1245,163 @@ function confirmLogout() {
         }
 
         // ============ JOBS ============
+        // function renderJobs() {
+        //     const list = document.getElementById('jobs-list');
+        //     let jobs = adminData.jobs;
+        //     if (currentJobFilter !== 'all') jobs = jobs.filter(j => j.status === currentJobFilter);
+        //     jobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        //     if (jobs.length === 0) {
+        //         list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No jobs</p></div>';
+        //         return;
+        //     }
+        //     list.innerHTML = jobs.map(j => {
+        //         const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' : j.status === 'in-progress' ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-orange-100 text-orange-700 border-orange-200';
+        //         const statusText = j.status === 'completed' ? '✓ Completed' : j.status === 'in-progress' ? '⚙️ In Progress' : '⏳ Pending';
+        //         return `<div class="bg-white p-5 rounded-2xl border border-slate-100">
+        //             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        //                 <div class="flex-1">
+        //                     <div class="flex items-center space-x-2 mb-1">
+        //                         <h4 class="font-bold text-slate-900">${j.customer}</h4>
+        //                         <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${j.plate}</span>
+        //                         <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusColor}">${statusText}</span>
+        //                     </div>
+        //                     <p class="text-sm text-slate-600">${j.service} • <strong>${j.tech}</strong></p>
+        //                     ${j.notes ? `<p class="text-xs text-slate-500 mt-1 italic">"${j.notes}"</p>` : ''}
+        //                 </div>
+        //                 <div class="flex items-center space-x-2">
+        //                     <span class="text-xl font-bold text-slate-900">$${j.cost || 0}</span>
+        //                     <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-blue-600">
+        //                         <option value="pending" ${j.status === 'pending' ? 'selected' : ''}>Pending</option>
+        //                         <option value="in-progress" ${j.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+        //                         <option value="completed" ${j.status === 'completed' ? 'selected' : ''}>Completed</option>
+        //                     </select>
+        //                     <button onclick="deleteJob('${j.id}')" class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg></button>
+        //                 </div>
+        //             </div>
+        //         </div>`;
+        //     }).join('');
+        // }
         function renderJobs() {
-            const list = document.getElementById('jobs-list');
-            let jobs = adminData.jobs;
-            if (currentJobFilter !== 'all') jobs = jobs.filter(j => j.status === currentJobFilter);
-            jobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-            if (jobs.length === 0) {
-                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No jobs</p></div>';
-                return;
-            }
-            list.innerHTML = jobs.map(j => {
-                const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' : j.status === 'in-progress' ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-orange-100 text-orange-700 border-orange-200';
-                const statusText = j.status === 'completed' ? '✓ Completed' : j.status === 'in-progress' ? '⚙️ In Progress' : '⏳ Pending';
-                return `<div class="bg-white p-5 rounded-2xl border border-slate-100">
-                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-                        <div class="flex-1">
-                            <div class="flex items-center space-x-2 mb-1">
-                                <h4 class="font-bold text-slate-900">${j.customer}</h4>
-                                <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${j.plate}</span>
-                                <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusColor}">${statusText}</span>
-                            </div>
-                            <p class="text-sm text-slate-600">${j.service} • <strong>${j.tech}</strong></p>
-                            ${j.notes ? `<p class="text-xs text-slate-500 mt-1 italic">"${j.notes}"</p>` : ''}
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-xl font-bold text-slate-900">$${j.cost || 0}</span>
-                            <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-blue-600">
-                                <option value="pending" ${j.status === 'pending' ? 'selected' : ''}>Pending</option>
-                                <option value="in-progress" ${j.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
-                                <option value="completed" ${j.status === 'completed' ? 'selected' : ''}>Completed</option>
-                            </select>
-                            <button onclick="deleteJob('${j.id}')" class="p-2 text-red-500 hover:bg-red-50 rounded-lg"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg></button>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
+    const list = document.getElementById('jobs-list');
+    let jobs = adminData.jobs;
+    if (currentJobFilter !== 'all') {
+        jobs = jobs.filter(j => j.status === currentJobFilter);
+    }
+    jobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
+    if (jobs.length === 0) {
+        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No jobs in this category</p></div>';
+        return;
+    }
+
+    list.innerHTML = jobs.map(j => {
+        const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' : 
+                           j.status === 'in-progress' ? 'bg-blue-100 text-blue-700 border-blue-200' : 
+                           'bg-orange-100 text-orange-700 border-orange-200';
+        const statusText = j.status === 'completed' ? '✓ Completed' : 
+                          j.status === 'in-progress' ? '⚙️ In Progress' : '⏳ Pending';
+        
+        return `
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 transition-all duration-200" data-job-id="${j.id}">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2 mb-1">
+                            <h4 class="font-bold text-slate-900">${j.customer}</h4>
+                            <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${j.plate}</span>
+                            <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusColor}">${statusText}</span>
+                        </div>
+                        <p class="text-sm text-slate-600">${j.service} • Assigned to <strong>${j.tech}</strong></p>
+                        ${j.notes ? `<p class="text-xs text-slate-500 mt-1 italic">"${j.notes}"</p>` : ''}
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl font-bold text-slate-900">$${j.cost || 0}</span>
+                        <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:border-blue-600">
+                            <option value="pending" ${j.status === 'pending' ? 'selected' : ''}>Pending</option>
+                            <option value="in-progress" ${j.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                            <option value="completed" ${j.status === 'completed' ? 'selected' : ''}>Completed</option>
+                        </select>
+                        <button onclick="deleteJob('${j.id}')" class="p-2 text-red-500 hover:bg-red-50 rounded-lg" title="Delete">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
         function filterJobs(status, event) {
             currentJobFilter = status;
             document.querySelectorAll('.job-filter-btn').forEach(btn => btn.className = 'job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-600 border border-slate-200');
             event.target.className = 'job-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-blue-600 text-white';
             renderJobs();
         }
-
-        async function updateJobStatus(jobId, status) {
-            try {
-                await api.updateJob(jobId, { status });
-                adminData.jobs = await api.getJobs();
-                renderDashboard(); renderJobs(); renderTechnicians(); renderReports();
-            } catch (error) { alert('❌ ' + error.message); }
+    //    updatedjobstatus code start here 
+       async function updateJobStatus(jobId, newStatus) {
+    try {
+        // Show loading state
+        const jobCard = document.querySelector(`[data-job-id="${jobId}"]`);
+        if (jobCard) {
+            jobCard.style.opacity = '0.5';
         }
+
+        // Update via API
+        await api.updateJob(jobId, { status: newStatus });
+        
+        // Refresh jobs data
+        adminData.jobs = await api.getJobs();
+        
+        // Re-render the jobs list
+        renderJobs();
+        
+        // Update dashboard stats
+        renderDashboard();
+        renderTechnicians();
+        renderReports();
+
+        // Show success notification
+        showNotification('✅ Job status updated successfully!', 'success');
+        
+    } catch (error) {
+        console.error('Error updating job:', error);
+        showNotification('❌ Failed to update job status', 'error');
+        
+        // Revert the dropdown to previous value
+        renderJobs();
+    } finally {
+        if (jobCard) {
+            jobCard.style.opacity = '1';
+        }
+    }
+}
+
+// Add this notification function at the bottom of your script
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-lg text-white font-semibold transition-all duration-300 transform translate-x-full ${
+        type === 'success' ? 'bg-green-500' : 'bg-red-500'
+    }`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+
+    // Slide in
+    setTimeout(() => {
+        notification.style.transform = 'translateX(0)';
+    }, 100);
+
+    // Slide out and remove
+    setTimeout(() => {
+        notification.style.transform = 'translateX(150%)';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+        //   updatedjobstatus code end here 
+        // async function updateJobStatus(jobId, status) {
+        //     try {
+        //         await api.updateJob(jobId, { status });
+        //         adminData.jobs = await api.getJobs();
+        //         renderDashboard(); renderJobs(); renderTechnicians(); renderReports();
+        //     } catch (error) { alert('❌ ' + error.message); }
+        // }
 
         async function deleteJob(jobId) {
             if (!confirm('Delete this job?')) return;

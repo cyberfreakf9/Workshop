@@ -211,9 +211,11 @@ app.put('/api/auth/change-password', authenticateToken, (req, res) => {
 
 // ============ APPOINTMENTS ============
 // ✅ Allow admin AND technician to read appointments
+// ✅ Allow BOTH admin and technician to read appointments
 app.get('/api/appointments', authenticateToken, requireRole('admin', 'technician'), (req, res) => {
     res.json(readData('appointments.json'));
 });
+// });
 // app.get('/api/appointments', authenticateToken, requireRole('admin'), (req, res) => {
 //     res.json(readData('appointments.json'));
 // });

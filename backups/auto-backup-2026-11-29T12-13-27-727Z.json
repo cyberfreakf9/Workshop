@@ -44,7 +44,7 @@
       "username": "tech4",
       "password": "$2a$10$fE32/oCFXyjD0VKfPB3X5ueCU8kpCe9/E01pncAKviHqyKzUcNw72",
       "role": "technician",
-      "name": "Hamza Ali",
+      "name": "Hamza Ali khan",
       "technicianId": "t4"
     }
   ],
@@ -166,9 +166,63 @@
         "call",
         "email"
       ],
-      "status": "pending",
+      "status": "confirmed",
       "createdAt": "2026-11-27T16:14:05.797Z",
       "notificationsSent": false
+    },
+    {
+      "id": "b1795951747331",
+      "name": "Muhammad hanif",
+      "phone": "03002467854",
+      "email": "hanif@gmail.com",
+      "plate": "KKC-5645",
+      "date": "2026-11-30",
+      "time": "12:00",
+      "service": "General Tuning",
+      "description": "General tunning and change oil ",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "pending",
+      "createdAt": "2026-11-29T11:29:07.333Z"
+    },
+    {
+      "id": "b1795951813568",
+      "name": "Hassan Mhamood",
+      "phone": "03002467854",
+      "email": "hassan.mhamood4321@gmail.com",
+      "plate": "KKC-5647",
+      "date": "2026-11-30",
+      "time": "13:00",
+      "service": "Radiator Service",
+      "description": "need radiator service and change the coolant",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "pending",
+      "createdAt": "2026-11-29T11:30:13.569Z"
+    },
+    {
+      "id": "b1795952101663",
+      "name": "khalid mahmood",
+      "phone": "0313546949",
+      "email": "khalid@gmail.com",
+      "plate": "KCU-3456",
+      "date": "2026-11-30",
+      "time": "15:00",
+      "service": "AC Service & Gas Refill",
+      "description": "Ac gas leackage",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "pending",
+      "createdAt": "2026-11-29T11:35:01.663Z"
     }
   ],
   "jobs": [
@@ -181,9 +235,14 @@
       "tech": "Ahmed Khan",
       "techId": "t1",
       "cost": 85,
-      "status": "in-progress",
+      "status": "completed",
       "notes": "Regular maintenance",
-      "createdAt": "2026-11-26T09:00:00"
+      "createdAt": "2026-11-26T09:00:00",
+      "actualCost": 85,
+      "partsUsed": "",
+      "workNotes": "",
+      "updatedAt": "2026-11-28T12:15:01.279Z",
+      "completedAt": "2026-11-28T12:15:01.279Z"
     },
     {
       "id": "j2",
@@ -194,9 +253,14 @@
       "tech": "Sara Riaz",
       "techId": "t2",
       "cost": 120,
-      "status": "pending",
+      "status": "completed",
       "notes": "Gas refill needed",
-      "createdAt": "2026-11-26T10:30:00"
+      "createdAt": "2026-11-26T10:30:00",
+      "actualCost": 120,
+      "partsUsed": "",
+      "workNotes": "",
+      "updatedAt": "2026-11-28T17:06:07.547Z",
+      "completedAt": "2026-11-28T17:06:07.547Z"
     },
     {
       "id": "j3",
@@ -212,6 +276,24 @@
       "createdAt": "2026-11-25T14:00:00",
       "completedAt": "2026-11-25T16:30:00",
       "actualCost": 220
+    },
+    {
+      "id": "j1795885778720",
+      "customer": "Tariq mahmood",
+      "plate": "KKF-1118",
+      "phone": "03002927221",
+      "service": "Radiator Service",
+      "techId": "t2",
+      "cost": 1500,
+      "notes": "Engine hot need radiator service and coolant change",
+      "tech": "Kamran",
+      "status": "completed",
+      "createdAt": "2026-11-28T17:09:38.722Z",
+      "actualCost": 1500,
+      "partsUsed": "",
+      "workNotes": "",
+      "updatedAt": "2026-11-29T12:03:36.929Z",
+      "completedAt": "2026-11-29T12:03:36.929Z"
     }
   ],
   "technicians": [
@@ -244,7 +326,7 @@
     },
     {
       "id": "t4",
-      "name": "Hamza Ali",
+      "name": "Hamza Ali khan",
       "role": "Lead Electrician",
       "specialty": "Auto Electrician",
       "phone": "+923004445566",
@@ -318,5 +400,5 @@
       "alert": 3
     }
   ],
-  "backupDate": "2026-11-28T12:13:58.164Z"
+  "backupDate": "2026-11-29T12:13:27.737Z"
 }

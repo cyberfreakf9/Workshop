@@ -441,78 +441,154 @@
             updateNotifyBoxVisual('call');
         });
 
+        // async function handleBooking(event) {
+        //     event.preventDefault();
+        //     const bookBtn = document.getElementById('book-btn');
+        //     bookBtn.disabled = true;
+        //     bookBtn.textContent = 'Booking...';
+
+        //     const notifyMethods = [];
+        //     if (document.getElementById('notify-whatsapp').checked) notifyMethods.push('whatsapp');
+        //     if (document.getElementById('notify-call').checked) notifyMethods.push('call');
+        //     if (document.getElementById('notify-email').checked && !document.getElementById('notify-email').disabled) {
+        //         notifyMethods.push('email');
+        //     }
+
+        //     if (notifyMethods.length === 0) {
+        //         alert('⚠️ Please select at least one notification method.');
+        //         bookBtn.disabled = false;
+        //         bookBtn.textContent = '📩 Book Appointment & Notify Team';
+        //         return;
+        //     }
+
+        //     const booking = {
+        //         name: document.getElementById('book-name').value,
+        //         phone: document.getElementById('book-phone').value,
+        //         email: document.getElementById('book-email').value.trim() || null,
+        //         plate: document.getElementById('book-plate').value.toUpperCase(),
+        //         date: document.getElementById('book-date').value,
+        //         time: document.getElementById('book-time').value,
+        //         service: document.getElementById('book-service').value,
+        //         description: document.getElementById('book-description').value,
+        //         notifyMethods: notifyMethods
+        //     };
+
+        //     try {
+        //         const savedBooking = await api.createAppointment(booking);
+
+        //         const details = document.getElementById('booking-details');
+        //         details.innerHTML = `
+        //             <p><strong>Name:</strong> ${savedBooking.name}</p>
+        //             <p><strong>Phone:</strong> ${savedBooking.phone}</p>
+        //             ${savedBooking.email ? `<p><strong>Email:</strong> ${savedBooking.email}</p>` : ''}
+        //             <p><strong>Plate:</strong> ${savedBooking.plate}</p>
+        //             <p><strong>Date:</strong> ${new Date(savedBooking.date).toLocaleDateString()}</p>
+        //             <p><strong>Time:</strong> ${savedBooking.time}</p>
+        //             <p><strong>Service:</strong> ${savedBooking.service}</p>
+        //         `;
+
+        //         const notifSummary = document.getElementById('notification-summary');
+        //         const methodLabels = { whatsapp: '💬 WhatsApp', call: '📞 Phone Call', email: '📧 Email' };
+        //         notifSummary.innerHTML = `
+        //             <p class="font-semibold text-blue-900 mb-2">🔔 Notifications via:</p>
+        //             <div class="flex flex-wrap gap-2">
+        //                 ${notifyMethods.map(m => `<span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">${methodLabels[m]}</span>`).join('')}
+        //             </div>
+        //         `;
+
+        //         document.getElementById('bookingSuccessModal').style.display = 'block';
+        //         event.target.reset();
+        //         toggleEmailNotification();
+        //         document.getElementById('notify-whatsapp').checked = true;
+        //         document.getElementById('notify-call').checked = true;
+        //         updateNotifyBoxVisual('whatsapp');
+        //         updateNotifyBoxVisual('call');
+        //         console.log('✅ Saved to server:', savedBooking);
+        //     } catch (error) {
+        //         alert('❌ Error: ' + error.message);
+        //         console.error(error);
+        //     } finally {
+        //         bookBtn.disabled = false;
+        //         bookBtn.textContent = '📩 Book Appointment & Notify Team';
+        //     }
+        // }
         async function handleBooking(event) {
-            event.preventDefault();
-            const bookBtn = document.getElementById('book-btn');
-            bookBtn.disabled = true;
-            bookBtn.textContent = 'Booking...';
+    event.preventDefault();
+    
+    const bookBtn = document.getElementById('book-btn');
+    bookBtn.disabled = true;
+    bookBtn.textContent = 'Booking...';
 
-            const notifyMethods = [];
-            if (document.getElementById('notify-whatsapp').checked) notifyMethods.push('whatsapp');
-            if (document.getElementById('notify-call').checked) notifyMethods.push('call');
-            if (document.getElementById('notify-email').checked && !document.getElementById('notify-email').disabled) {
-                notifyMethods.push('email');
-            }
+    const notifyMethods = [];
+    if (document.getElementById('notify-whatsapp').checked) notifyMethods.push('whatsapp');
+    if (document.getElementById('notify-call').checked) notifyMethods.push('call');
+    if (document.getElementById('notify-email').checked && !document.getElementById('notify-email').disabled) {
+        notifyMethods.push('email');
+    }
 
-            if (notifyMethods.length === 0) {
-                alert('⚠️ Please select at least one notification method.');
-                bookBtn.disabled = false;
-                bookBtn.textContent = '📩 Book Appointment & Notify Team';
-                return;
-            }
+    if (notifyMethods.length === 0) {
+        alert('⚠️ Please select at least one notification method.');
+        bookBtn.disabled = false;
+        bookBtn.textContent = '📩 Book Appointment & Notify Team';
+        return;
+    }
 
-            const booking = {
-                name: document.getElementById('book-name').value,
-                phone: document.getElementById('book-phone').value,
-                email: document.getElementById('book-email').value.trim() || null,
-                plate: document.getElementById('book-plate').value.toUpperCase(),
-                date: document.getElementById('book-date').value,
-                time: document.getElementById('book-time').value,
-                service: document.getElementById('book-service').value,
-                description: document.getElementById('book-description').value,
-                notifyMethods: notifyMethods
-            };
+    const booking = {
+        name: document.getElementById('book-name').value,
+        phone: document.getElementById('book-phone').value,
+        email: document.getElementById('book-email').value.trim() || null,
+        plate: document.getElementById('book-plate').value.toUpperCase(),
+        date: document.getElementById('book-date').value,
+        time: document.getElementById('book-time').value,
+        service: document.getElementById('book-service').value,
+        description: document.getElementById('book-description').value,
+        notifyMethods: notifyMethods
+    };
 
-            try {
-                const savedBooking = await api.createAppointment(booking);
+    try {
+        // Send to backend
+        const savedBooking = await api.createAppointment(booking);
+        
+        // Show success modal
+        const details = document.getElementById('booking-details');
+        details.innerHTML = `
+            <p><strong>Name:</strong> ${savedBooking.name}</p>
+            <p><strong>Phone:</strong> ${savedBooking.phone}</p>
+            ${savedBooking.email ? `<p><strong>Email:</strong> ${savedBooking.email}</p>` : ''}
+            <p><strong>Plate:</strong> ${savedBooking.plate}</p>
+            <p><strong>Date:</strong> ${new Date(savedBooking.date).toLocaleDateString()}</p>
+            <p><strong>Time:</strong> ${savedBooking.time}</p>
+            <p><strong>Service:</strong> ${savedBooking.service}</p>
+        `;
 
-                const details = document.getElementById('booking-details');
-                details.innerHTML = `
-                    <p><strong>Name:</strong> ${savedBooking.name}</p>
-                    <p><strong>Phone:</strong> ${savedBooking.phone}</p>
-                    ${savedBooking.email ? `<p><strong>Email:</strong> ${savedBooking.email}</p>` : ''}
-                    <p><strong>Plate:</strong> ${savedBooking.plate}</p>
-                    <p><strong>Date:</strong> ${new Date(savedBooking.date).toLocaleDateString()}</p>
-                    <p><strong>Time:</strong> ${savedBooking.time}</p>
-                    <p><strong>Service:</strong> ${savedBooking.service}</p>
-                `;
+        const notifSummary = document.getElementById('notification-summary');
+        const methodLabels = { whatsapp: '💬 WhatsApp', call: '📞 Phone Call', email: '📧 Email' };
+        notifSummary.innerHTML = `
+            <p class="font-semibold text-blue-900 mb-2">🔔 Notifications via:</p>
+            <div class="flex flex-wrap gap-2">
+                ${notifyMethods.map(m => `<span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">${methodLabels[m]}</span>`).join('')}
+            </div>
+        `;
 
-                const notifSummary = document.getElementById('notification-summary');
-                const methodLabels = { whatsapp: '💬 WhatsApp', call: '📞 Phone Call', email: '📧 Email' };
-                notifSummary.innerHTML = `
-                    <p class="font-semibold text-blue-900 mb-2">🔔 Notifications via:</p>
-                    <div class="flex flex-wrap gap-2">
-                        ${notifyMethods.map(m => `<span class="bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold">${methodLabels[m]}</span>`).join('')}
-                    </div>
-                `;
-
-                document.getElementById('bookingSuccessModal').style.display = 'block';
-                event.target.reset();
-                toggleEmailNotification();
-                document.getElementById('notify-whatsapp').checked = true;
-                document.getElementById('notify-call').checked = true;
-                updateNotifyBoxVisual('whatsapp');
-                updateNotifyBoxVisual('call');
-                console.log('✅ Saved to server:', savedBooking);
-            } catch (error) {
-                alert('❌ Error: ' + error.message);
-                console.error(error);
-            } finally {
-                bookBtn.disabled = false;
-                bookBtn.textContent = '📩 Book Appointment & Notify Team';
-            }
-        }
-
+        document.getElementById('bookingSuccessModal').style.display = 'block';
+        
+        // Reset form
+        event.target.reset();
+        toggleEmailNotification();
+        document.getElementById('notify-whatsapp').checked = true;
+        document.getElementById('notify-call').checked = true;
+        updateNotifyBoxVisual('whatsapp');
+        updateNotifyBoxVisual('call');
+        
+        console.log('✅ Appointment saved:', savedBooking);
+    } catch (error) {
+        alert('❌ Error booking appointment: ' + error.message);
+        console.error('Booking error:', error);
+    } finally {
+        bookBtn.disabled = false;
+        bookBtn.textContent = '📩 Book Appointment & Notify Team';
+    }
+}
         function closeModal(id) {
             document.getElementById(id).style.display = 'none';
         }

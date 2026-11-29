@@ -160,37 +160,48 @@
         let appointments = [];
         let currentTechFilter = 'all';
 
-        async function initTechnician() {
-            if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'technician') {
-                window.location.href = 'login.html';
-                return;
-            }
-            try {
-                const [techData, jobs, appts] = await Promise.all([
-                    api.getMyTechnicianData(),
-                    api.getMyJobs(),
-                    api.getAppointments().catch(() => [])
-                ]);
-                currentTech = techData;
-                myJobs = jobs;
-                appointments = appts;
+  async function initTechnician() {
+    if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'technician') {
+        window.location.href = 'login.html';
+        return;
+    }
 
-                // ✅ UPDATE HEADER AND WELCOME MESSAGE WITH REAL DATA
-                document.getElementById('tech-name').textContent = currentTech.name;
-                document.getElementById('tech-role').textContent = currentTech.role;
-                document.getElementById('welcome-name').textContent = `Welcome, ${currentTech.name.split(' ')[0]}!`;
-                document.getElementById('welcome-role').textContent = currentTech.role + ' • ' + currentTech.specialty;
-                document.getElementById('tech-avatar').textContent = currentTech.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-                document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    try {
+        // ✅ Fetch technician data and jobs (required)
+        const [techData, jobs] = await Promise.all([
+            api.getMyTechnicianData(),
+            api.getMyJobs()
+        ]);
 
-                renderTechAll();
-            } catch (error) {
-                console.error('Error:', error);
-                alert('❌ Error loading data.');
-                api.logout();
-                window.location.href = 'login.html';
-            }
+        // ✅ Fetch appointments separately with error handling
+        let appts = [];
+        try {
+            appts = await api.getAppointments();
+        } catch (err) {
+            console.warn('⚠️ Could not load appointments:', err.message);
+            appts = [];
         }
+
+        currentTech = techData;
+        myJobs = jobs;
+        appointments = appts;
+
+        // ✅ Update header with real data
+        document.getElementById('tech-name').textContent = currentTech.name;
+        document.getElementById('tech-role').textContent = currentTech.role;
+        document.getElementById('welcome-name').textContent = `Welcome, ${currentTech.name.split(' ')[0]}!`;
+        document.getElementById('welcome-role').textContent = currentTech.role + ' • ' + currentTech.specialty;
+        document.getElementById('tech-avatar').textContent = currentTech.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+        renderTechAll();
+    } catch (error) {
+        console.error('❌ Error loading technician data:', error);
+        alert('❌ Error loading data: ' + error.message);
+        api.logout();
+        window.location.href = 'index.html';  // ✅ Redirect to home page
+    }
+}
 
         function renderTechAll() {
             renderTechStats();
@@ -251,39 +262,132 @@
             }).join('');
         }
 
-        function renderTechAppointments() {
-            const list = document.getElementById('tech-appointments-list');
-            const today = new Date().toISOString().split('T')[0];
-            const upcoming = appointments.filter(a => a.date >= today && a.status !== 'completed');
-            
-            if (upcoming.length === 0) {
-                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No upcoming appointments</p></div>';
-                return;
-            }
+   function renderTechAppointments() {
+    const list = document.getElementById('tech-appointments-list');
+    const today = new Date().toISOString().split('T')[0];
+    
+    // 1. Get the logged-in technician's specialty (lowercase for easy matching)
+    const mySpecialty = currentTech ? currentTech.specialty.toLowerCase() : '';
 
-            list.innerHTML = upcoming.sort((a, b) => new Date(a.date) - new Date(b.date)).map(appt => {
-                const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-                const isToday = appt.date === today;
-                return `
-                    <div class="bg-white p-5 rounded-2xl border ${isToday ? 'border-orange-300 bg-orange-50' : 'border-slate-100'}">
-                        <div class="flex items-center space-x-2 mb-2">
+    // 2. Filter appointments
+    const upcoming = appointments.filter(a => {
+        // First: Remove past dates and completed/cancelled jobs
+        if (a.date < today || a.status === 'completed' || a.status === 'cancelled') return false;
+
+        const service = a.service.toLowerCase();
+        const description = a.description ? a.description.toLowerCase() : '';
+        const combinedText = service + ' ' + description; // Check both service name and description
+
+        // If specialty is "General", show everything
+        if (mySpecialty.includes('general')) return true;
+
+        // 🔧 AC & Radiator Specialist
+        if (mySpecialty.includes('ac') || mySpecialty.includes('radiator')) {
+            return combinedText.includes('ac') || 
+                   combinedText.includes('radiator') || 
+                   combinedText.includes('coolant') || 
+                   combinedText.includes('gas') || 
+                   combinedText.includes('heater') ||
+                   combinedText.includes('temperature');
+        }
+        
+        // 🔧 Engine & Mechanical Specialist
+        if (mySpecialty.includes('engine') || mySpecialty.includes('mechanical')) {
+            return combinedText.includes('engine') || 
+                   combinedText.includes('oil') || 
+                   combinedText.includes('brake') || 
+                   combinedText.includes('tun') || // catches 'tuning' and 'tunning'
+                   combinedText.includes('belt') || 
+                   combinedText.includes('transmission') || 
+                   combinedText.includes('spark') ||
+                   combinedText.includes('clutch');
+        }
+
+        // 🔧 Auto Electrician
+        if (mySpecialty.includes('electrician')) {
+            return combinedText.includes('electrical') || 
+                   combinedText.includes('battery') || 
+                   combinedText.includes('sensor') || 
+                   combinedText.includes('wiring') || 
+                   combinedText.includes('alternator') ||
+                   combinedText.includes('light');
+        }
+
+        // 🔧 Body & Paint
+        if (mySpecialty.includes('body') || mySpecialty.includes('paint')) {
+            return combinedText.includes('body') || 
+                   combinedText.includes('paint') || 
+                   combinedText.includes('dent') || 
+                   combinedText.includes('scratch') || 
+                   combinedText.includes('polish') ||
+                   combinedText.includes('accident');
+        }
+
+        // 🔧 Tires & Alignment
+        if (mySpecialty.includes('tire') || mySpecialty.includes('alignment')) {
+            return combinedText.includes('tire') || 
+                   combinedText.includes('wheel') || 
+                   combinedText.includes('alignment') || 
+                   combinedText.includes('balancing') || 
+                   combinedText.includes('puncture');
+        }
+
+        // 🔧 Diagnostics
+        if (mySpecialty.includes('diagnostic')) {
+            return combinedText.includes('diagnostic') || 
+                   combinedText.includes('scan') || 
+                   combinedText.includes('obd') ||
+                   combinedText.includes('check engine');
+        }
+
+        // Default: If no specific match, show it (Safety net)
+        return true;
+    });
+    
+    // 3. Render the list (Same as before)
+    if (upcoming.length === 0) {
+        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No upcoming appointments for your specialty</p></div>';
+        return;
+    }
+
+    list.innerHTML = upcoming.sort((a, b) => new Date(a.date) - new Date(b.date)).map(appt => {
+        const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        const isToday = appt.date === today;
+        
+        return `
+            <div class="bg-white p-5 rounded-2xl border ${isToday ? 'border-orange-300 bg-orange-50' : 'border-slate-100'}">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-1">
                             <h4 class="font-bold text-slate-900">${appt.name}</h4>
                             <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${appt.plate}</span>
                             ${isToday ? '<span class="text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full font-semibold">TODAY</span>' : ''}
                         </div>
-                        <p class="text-sm text-slate-600">${appt.service} • ${formattedDate} at ${appt.time}</p>
-                        <div class="bg-white p-3 rounded-lg border border-slate-200 mt-3">
-                            <p class="text-xs text-slate-500 mb-1">Description:</p>
-                            <p class="text-sm text-slate-700">${appt.description}</p>
-                        </div>
-                        <div class="mt-3 flex space-x-2">
-                            <a href="tel:${appt.phone}" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center">Call</a>
-                            <a href="https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}" target="_blank" class="flex-1 bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center">WhatsApp</a>
-                        </div>
-                    </div>`;
-            }).join('');
-        }
-
+                        <p class="text-sm text-slate-600 font-semibold">${appt.service}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-sm mb-3">
+                    <div>
+                        <p class="text-slate-500 text-xs">Date</p>
+                        <p class="font-semibold text-slate-900">${formattedDate}</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-500 text-xs">Time</p>
+                        <p class="font-semibold text-slate-900">${appt.time}</p>
+                    </div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <p class="text-xs text-slate-500 mb-1">Description:</p>
+                    <p class="text-sm text-slate-700">${appt.description}</p>
+                </div>
+                <div class="mt-3 flex space-x-2">
+                    <a href="tel:${appt.phone}" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-blue-700">Call Customer</a>
+                    <a href="https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}" target="_blank" class="flex-1 bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-green-600">WhatsApp</a>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
         function renderTechHistory() {
             const list = document.getElementById('tech-history-list');
             const completed = myJobs.filter(j => j.status === 'completed').sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
@@ -392,7 +496,7 @@
 
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
         //  modal techlogout code start 
-        function techLogout() {
+     function techLogout() {
     document.getElementById('logoutModal').classList.remove('hidden');
 }
 
@@ -402,7 +506,7 @@ function closeLogoutModal() {
 
 function confirmLogout() {
     api.logout();
-    window.location.href = 'index.html';
+    window.location.href = 'index.html';  // ✅ Redirect to home page
 }
 //        function techLogout() {
 //     if (!confirm('Logout?')) return;
