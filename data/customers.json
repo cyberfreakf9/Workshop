@@ -29,10 +29,10 @@
           },
           {
             "id": "s2",
-            "type": "Brake Pad Replacement",
+            "type": "",
             "date": "2026-10-28",
             "km": 42100,
-            "cost": 220,
+            "cost": 300,
             "tech": "Ahmed Khan",
             "parts": "Bosch Ceramic",
             "warranty": 12,
@@ -96,6 +96,39 @@
             "notes": ""
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "c1796043264017",
+    "name": "Khalid Mahmood",
+    "phone": "0333234587",
+    "whatsapp": "0333234587",
+    "email": "khalid@gmail.com",
+    "address": "House no 886 Block 17 FB Area karachi",
+    "registeredAt": "2026-11-30T12:54:24.144Z",
+    "cars": [
+      {
+        "id": "car17960432641440",
+        "plate": "KKC-3434",
+        "make": "Unknown",
+        "model": "Unknown",
+        "year": 2026,
+        "color": "N/A",
+        "engine": "Petrol",
+        "km": 0,
+        "services": []
+      },
+      {
+        "id": "car17960432641441",
+        "plate": "KKU-336",
+        "make": "Unknown",
+        "model": "Unknown",
+        "year": 2026,
+        "color": "N/A",
+        "engine": "Petrol",
+        "km": 0,
+        "services": []
       }
     ]
   }

@@ -45,5 +45,13 @@
     "role": "technician",
     "name": "Hamza Ali khan",
     "technicianId": "t4"
+  },
+  {
+    "id": "u1796043264017",
+    "username": "khalid123",
+    "password": "$2a$10$VIFODbu6p7WsyGvzQ3gYdO.jXQpMLk2EvVdNh7L8n3cvE74rIU1MW",
+    "role": "customer",
+    "name": "Khalid Mahmood",
+    "customerId": "c1796043264017"
   }
 ]

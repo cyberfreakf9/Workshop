@@ -79,10 +79,10 @@
             },
             {
               "id": "s2",
-              "type": "Brake Pad Replacement",
+              "type": "",
               "date": "2026-10-28",
               "km": 42100,
-              "cost": 220,
+              "cost": 300,
               "tech": "Ahmed Khan",
               "parts": "Bosch Ceramic",
               "warranty": 12,
@@ -166,9 +166,63 @@
         "call",
         "email"
       ],
-      "status": "pending",
+      "status": "confirmed",
       "createdAt": "2026-11-27T16:14:05.797Z",
       "notificationsSent": false
+    },
+    {
+      "id": "b1795951747331",
+      "name": "Muhammad hanif",
+      "phone": "03002467854",
+      "email": "hanif@gmail.com",
+      "plate": "KKC-5645",
+      "date": "2026-11-30",
+      "time": "12:00",
+      "service": "General Tuning",
+      "description": "General tunning and change oil ",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "confirmed",
+      "createdAt": "2026-11-29T11:29:07.333Z"
+    },
+    {
+      "id": "b1795951813568",
+      "name": "Hassan Mhamood",
+      "phone": "03002467854",
+      "email": "hassan.mhamood4321@gmail.com",
+      "plate": "KKC-5647",
+      "date": "2026-11-30",
+      "time": "13:00",
+      "service": "Radiator Service",
+      "description": "need radiator service and change the coolant",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "confirmed",
+      "createdAt": "2026-11-29T11:30:13.569Z"
+    },
+    {
+      "id": "b1795952101663",
+      "name": "khalid mahmood",
+      "phone": "0313546949",
+      "email": "khalid@gmail.com",
+      "plate": "KCU-3456",
+      "date": "2026-11-30",
+      "time": "15:00",
+      "service": "AC Service & Gas Refill",
+      "description": "Ac gas leackage",
+      "notifyMethods": [
+        "whatsapp",
+        "call",
+        "email"
+      ],
+      "status": "confirmed",
+      "createdAt": "2026-11-29T11:35:01.663Z"
     }
   ],
   "jobs": [
@@ -199,9 +253,14 @@
       "tech": "Sara Riaz",
       "techId": "t2",
       "cost": 120,
-      "status": "pending",
+      "status": "completed",
       "notes": "Gas refill needed",
-      "createdAt": "2026-11-26T10:30:00"
+      "createdAt": "2026-11-26T10:30:00",
+      "actualCost": 120,
+      "partsUsed": "",
+      "workNotes": "",
+      "updatedAt": "2026-11-28T17:06:07.547Z",
+      "completedAt": "2026-11-28T17:06:07.547Z"
     },
     {
       "id": "j3",
@@ -217,6 +276,73 @@
       "createdAt": "2026-11-25T14:00:00",
       "completedAt": "2026-11-25T16:30:00",
       "actualCost": 220
+    },
+    {
+      "id": "j1795885778720",
+      "customer": "Tariq mahmood",
+      "plate": "KKF-1118",
+      "phone": "03002927221",
+      "service": "Radiator Service",
+      "techId": "t2",
+      "cost": 1500,
+      "notes": "Engine hot need radiator service and coolant change",
+      "tech": "Kamran",
+      "status": "completed",
+      "createdAt": "2026-11-28T17:09:38.722Z",
+      "actualCost": 1500,
+      "partsUsed": "",
+      "workNotes": "",
+      "updatedAt": "2026-11-29T12:03:36.929Z",
+      "completedAt": "2026-11-29T12:03:36.929Z"
+    },
+    {
+      "id": "j1795954743304",
+      "customer": "Muhammad hanif",
+      "plate": "KKC-5645",
+      "phone": "03002467854",
+      "service": "General Tuning",
+      "techId": "t1",
+      "cost": 1000,
+      "notes": "General tunning and change oil ",
+      "tech": "Abdul Hameed (Nikka)",
+      "status": "completed",
+      "createdAt": "2026-11-29T12:19:03.305Z",
+      "actualCost": 1000,
+      "partsUsed": "New plug change new air filter",
+      "workNotes": "Complete tunning and change plug and air filter",
+      "updatedAt": "2026-11-29T12:25:29.554Z",
+      "completedAt": "2026-11-29T12:25:29.554Z"
+    },
+    {
+      "id": "j1795954820132",
+      "customer": "Hassan Mhamood",
+      "plate": "KKC-5647",
+      "phone": "03002467854",
+      "service": "Radiator Service",
+      "techId": "t2",
+      "cost": 1000,
+      "notes": "need radiator service and change the coolant",
+      "tech": "Kamran",
+      "status": "pending",
+      "createdAt": "2026-11-29T12:20:20.132Z"
+    },
+    {
+      "id": "j1795954844634",
+      "customer": "khalid mahmood",
+      "plate": "KCU-3456",
+      "phone": "0313546949",
+      "service": "AC Service & Gas Refill",
+      "techId": "t2",
+      "cost": 2000,
+      "notes": "Ac gas leackage",
+      "tech": "Kamran",
+      "status": "completed",
+      "createdAt": "2026-11-29T12:20:44.634Z",
+      "actualCost": 2000,
+      "partsUsed": "Gas",
+      "workNotes": "Service the Ac and Gas fill",
+      "updatedAt": "2026-11-29T12:23:33.705Z",
+      "completedAt": "2026-11-29T12:23:33.705Z"
     }
   ],
   "technicians": [
@@ -323,5 +449,5 @@
       "alert": 3
     }
   ],
-  "backupDate": "2026-11-28T17:02:27.928Z"
+  "backupDate": "2026-11-30T12:52:28.171Z"
 }

@@ -25,8 +25,11 @@
                 <a href="index.html" class="text-blue-600">Home</a>
                 <a href="about.html" class="hover:text-blue-600">About</a>
                 <a href="contact.html" class="hover:text-blue-600">Contact</a>
-                <a href="faq.html" class="hover:text-blue-600">FAQ</a>
-                <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Login</a>
+                <a href="faq.html" class="hover:text-blue-600">FAQ</a> 
+                <!-- <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Login</a> -->
+                <!-- Find the header div and add this button next to the Login button -->
+                <a href="#" onclick="openRegisterModal()" class="bg-green-600 text-white px-5 py-2 rounded-full font-semibold text-sm hover:bg-green-700 transition shadow-md">Register</a>
+                <a href="login.html" class="bg-blue-600 text-white px-5 py-2 rounded-full font-semibold text-sm hover:bg-blue-700 transition">Login</a>
             </nav>
             <div class="flex items-center space-x-3">
                 <div id="workshop-status" class="hidden md:block px-4 py-2 rounded-full text-sm font-semibold bg-green-100 text-green-700">✅ OPEN</div>
@@ -620,6 +623,182 @@
             }
         }
     });
+</script>
+  <!-- if login name code start  -->
+   <script>
+    // Check if user is logged in and update header
+    document.addEventListener('DOMContentLoaded', () => {
+        if (api.isLoggedIn()) {
+            const user = api.getCurrentUser();
+            const loginBtn = document.querySelector('a[href="login.html"]');
+            if (loginBtn && user) {
+                loginBtn.innerHTML = `<div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 bg-white text-blue-600 rounded-full flex items-center justify-center text-xs font-bold">${user.name.charAt(0)}</div>
+                    <span>${user.name}</span>
+                </div>`;
+                loginBtn.href = user.role === 'customer' ? 'dashboard.html' : user.role === 'admin' ? 'admin.html' : 'technician.html';
+            }
+        }
+    });
+</script>
+    <!-- new registeration coe start here befor /body tag  -->
+     <!-- ✅ CUSTOMER REGISTRATION MODAL -->
+<div id="registerModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm overflow-y-auto py-10">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4 my-auto">
+        <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-slate-900">📝 Create Customer Account</h2>
+            <button onclick="closeRegisterModal()" class="text-slate-400 hover:text-slate-700 text-2xl">&times;</button>
+        </div>
+        
+        <form id="registerForm" onsubmit="handleRegister(event)" class="p-6 space-y-4">
+            <!-- Personal Info -->
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
+                    <input type="text" id="reg-name" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Phone Number *</label>
+                    <input type="tel" id="reg-phone" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" placeholder="03001234567">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">WhatsApp Number</label>
+                    <input type="tel" id="reg-whatsapp" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" placeholder="Leave blank if same as phone">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Email (Optional)</label>
+                    <input type="email" id="reg-email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Address</label>
+                    <textarea id="reg-address" rows="2" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" placeholder="House #, Street, Area, City"></textarea>
+                </div>
+            </div>
+
+            <!-- Login Credentials -->
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h3 class="font-bold text-slate-800 mb-3">🔐 Login Credentials</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Username *</label>
+                        <input type="text" id="reg-username" required minlength="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Password * (Min 6 chars)</label>
+                        <input type="password" id="reg-password" required minlength="6" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car Plates -->
+            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-bold text-blue-900">🚗 Add Your Cars (Max 5)</h3>
+                    <button type="button" onclick="addCarPlateInput()" id="add-car-btn" class="bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700">+ Add Car Plate</button>
+                </div>
+                <div id="car-plates-container" class="space-y-2">
+                    <!-- Dynamic inputs will appear here -->
+                </div>
+                <p class="text-xs text-blue-600 mt-2">Enter the license plate number for each car you own.</p>
+            </div>
+
+            <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div id="registerSuccessModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-sm mx-4 text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-2">Registration Successful!</h3>
+        <p class="text-slate-600 mb-6">Your account has been created. Please login to access your dashboard.</p>
+        <button onclick="closeSuccessAndGoToLogin()" class="w-full bg-blue-600 text-white py-2 rounded-xl font-semibold hover:bg-blue-700">Go to Login</button>
+    </div>
+</div>
+
+<script>
+    // Registration Logic
+    function openRegisterModal() {
+        document.getElementById('registerModal').classList.remove('hidden');
+        if(document.getElementById('car-plates-container').children.length === 0) {
+            addCarPlateInput(); // Add first input by default
+        }
+    }
+    function closeRegisterModal() { document.getElementById('registerModal').classList.add('hidden'); }
+    
+    function addCarPlateInput() {
+        const container = document.getElementById('car-plates-container');
+        if (container.children.length >= 5) {
+            alert('Maximum 5 cars allowed!');
+            return;
+        }
+        const div = document.createElement('div');
+        div.className = 'flex gap-2';
+        div.innerHTML = `
+            <input type="text" placeholder="License Plate (e.g., ABC-1234)" class="car-plate-input flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600 uppercase" required>
+            <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:bg-red-50 px-3 rounded-lg">✕</button>
+        `;
+        container.appendChild(div);
+        updateAddButtonState();
+    }
+
+    function updateAddButtonState() {
+        const count = document.getElementById('car-plates-container').children.length;
+        document.getElementById('add-car-btn').disabled = count >= 5;
+        document.getElementById('add-car-btn').className = count >= 5 ? 'bg-gray-400 text-white px-3 py-1 rounded-lg text-sm cursor-not-allowed' : 'bg-blue-600 text-white px-3 py-1 rounded-lg text-sm hover:bg-blue-700';
+    }
+
+    async function handleRegister(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Creating Account...';
+
+        // Collect car plates
+        const plateInputs = document.querySelectorAll('.car-plate-input');
+        const cars = Array.from(plateInputs).map(input => input.value).filter(val => val.trim() !== '');
+
+        const data = {
+            name: document.getElementById('reg-name').value,
+            phone: document.getElementById('reg-phone').value,
+            whatsapp: document.getElementById('reg-whatsapp').value,
+            email: document.getElementById('reg-email').value,
+            address: document.getElementById('reg-address').value,
+            username: document.getElementById('reg-username').value,
+            password: document.getElementById('reg-password').value,
+            cars: cars
+        };
+
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            
+            if (!response.ok) throw new Error(result.error);
+
+            closeRegisterModal();
+            document.getElementById('registerSuccessModal').classList.remove('hidden');
+            document.getElementById('registerForm').reset();
+            document.getElementById('car-plates-container').innerHTML = '';
+            
+        } catch (error) {
+            alert('❌ ' + error.message);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Create Account';
+        }
+    }
+
+    function closeSuccessAndGoToLogin() {
+        document.getElementById('registerSuccessModal').classList.add('hidden');
+        window.location.href = 'login.html';
+    }
 </script>
 </body>
 </html>

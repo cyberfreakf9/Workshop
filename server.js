@@ -3,12 +3,12 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
-const archiver = require('archiver');
 
 const app = express();
 const PORT = 3000;
 const JWT_SECRET = 'mehran_autos_secret_key_2026_change_this';
 
+// ============ MIDDLEWARE ============
 app.use(express.json({ limit: '50mb' }));
 app.use(express.static('public'));
 
@@ -42,42 +42,6 @@ function writeData(filename, data) {
         return false;
     }
 }
-
-// ============ AUTO BACKUP (Daily) ============
-function autoBackup() {
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const backupFile = path.join(backupDir, `auto-backup-${timestamp}.json`);
-    
-    const allData = {
-        users: readData('users.json'),
-        customers: readData('customers.json'),
-        appointments: readData('appointments.json'),
-        jobs: readData('jobs.json'),
-        technicians: readData('technicians.json'),
-        inventory: readData('inventory.json'),
-        backupDate: new Date().toISOString()
-    };
-    
-    fs.writeFileSync(backupFile, JSON.stringify(allData, null, 2));
-    console.log(`✅ Auto backup created: ${backupFile}`);
-    
-    // Keep only last 7 backups
-    const backups = fs.readdirSync(backupDir)
-        .filter(f => f.startsWith('auto-backup-'))
-        .sort()
-        .reverse();
-    
-    if (backups.length > 7) {
-        backups.slice(7).forEach(f => {
-            fs.unlinkSync(path.join(backupDir, f));
-        });
-    }
-}
-
-// Run auto backup every 24 hours
-setInterval(autoBackup, 24 * 60 * 60 * 1000);
-// Run once at startup
-setTimeout(autoBackup, 5000);
 
 // ============ SEED DATA ============
 function seedData() {
@@ -153,40 +117,98 @@ function requireRole(...roles) {
 // ============ AUTH ROUTES ============
 app.post('/api/auth/login', (req, res) => {
     const { username, password } = req.body;
-    if (!username || !password) return res.status(400).json({ error: 'Username and password required' });
-    
+    if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password required' });
+    }
+
     const users = readData('users.json');
-    const user = users.find(u => u.username === username);
-    
+    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+
     if (!user || !bcrypt.compareSync(password, user.password)) {
         return res.status(401).json({ error: 'Invalid credentials' });
     }
-    
-    // const token = jwt.sign(
-    //     { id: user.id, username: user.username, role: user.role, name: user.name },
-    //     JWT_SECRET, { expiresIn: '24h' }
-    // );
+
     const token = jwt.sign(
-    { 
-        id: user.id, 
-        username: user.username, 
-        role: user.role, 
-        name: user.name,
-        customerId: user.customerId || null,
-        technicianId: user.technicianId || null
-    },
-    JWT_SECRET, { expiresIn: '24h' }
-);
+        { 
+            id: user.id, 
+            username: user.username, 
+            role: user.role, 
+            name: user.name,
+            customerId: user.customerId || null,
+            technicianId: user.technicianId || null
+        },
+        JWT_SECRET, { expiresIn: '24h' }
+    );
+
     res.json({
         token,
         user: {
-            id: user.id, username: user.username, role: user.role, name: user.name,
-            customerId: user.customerId, technicianId: user.technicianId
+            id: user.id,
+            username: user.username,
+            role: user.role,
+            name: user.name,
+            customerId: user.customerId,
+            technicianId: user.technicianId
         }
     });
 });
 
-// ✅ NEW: Change Password
+app.post('/api/auth/register', (req, res) => {
+    const { username, password, name, phone, whatsapp, email, address, cars } = req.body;
+
+    if (!username || !password || !name || !phone) {
+        return res.status(400).json({ error: 'Name, Phone, Username, and Password are required' });
+    }
+    if (password.length < 6) {
+        return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    }
+
+    const users = readData('users.json');
+    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        return res.status(400).json({ error: 'Username already taken' });
+    }
+
+    const newUserId = 'u' + Date.now();
+    const newCustId = 'c' + Date.now();
+
+    const newUser = {
+        id: newUserId,
+        username: username.toLowerCase(),
+        password: bcrypt.hashSync(password, 10),
+        role: 'customer',
+        name: name,
+        customerId: newCustId
+    };
+    users.push(newUser);
+    writeData('users.json', users);
+
+    const customers = readData('customers.json');
+    const newCustomer = {
+        id: newCustId,
+        name: name,
+        phone: phone,
+        whatsapp: whatsapp || phone,
+        email: email || '',
+        address: address || '',
+        registeredAt: new Date().toISOString(),
+        cars: (cars || []).map((plate, index) => ({
+            id: 'car' + Date.now() + index,
+            plate: plate.toUpperCase().trim(),
+            make: 'Unknown',
+            model: 'Unknown',
+            year: new Date().getFullYear(),
+            color: 'N/A',
+            engine: 'Petrol',
+            km: 0,
+            services: []
+        }))
+    };
+    customers.push(newCustomer);
+    writeData('customers.json', customers);
+
+    res.json({ success: true, message: 'Registration successful!' });
+});
+
 app.put('/api/auth/change-password', authenticateToken, (req, res) => {
     const { currentPassword, newPassword } = req.body;
     if (!currentPassword || !newPassword) {
@@ -210,15 +232,9 @@ app.put('/api/auth/change-password', authenticateToken, (req, res) => {
 });
 
 // ============ APPOINTMENTS ============
-// ✅ Allow admin AND technician to read appointments
-// ✅ Allow BOTH admin and technician to read appointments
 app.get('/api/appointments', authenticateToken, requireRole('admin', 'technician'), (req, res) => {
     res.json(readData('appointments.json'));
 });
-// });
-// app.get('/api/appointments', authenticateToken, requireRole('admin'), (req, res) => {
-//     res.json(readData('appointments.json'));
-// });
 
 app.post('/api/appointments', (req, res) => {
     const appointments = readData('appointments.json');
@@ -291,7 +307,6 @@ app.put('/api/customers/:id', authenticateToken, requireRole('admin'), (req, res
     res.json(customers[index]);
 });
 
-// ✅ NEW: Delete entire customer
 app.delete('/api/customers/:id', authenticateToken, requireRole('admin'), (req, res) => {
     let customers = readData('customers.json');
     const customer = customers.find(c => c.id === req.params.id);
@@ -300,7 +315,6 @@ app.delete('/api/customers/:id', authenticateToken, requireRole('admin'), (req, 
     customers = customers.filter(c => c.id !== req.params.id);
     writeData('customers.json', customers);
     
-    // Also remove user account if exists
     let users = readData('users.json');
     users = users.filter(u => u.customerId !== req.params.id);
     writeData('users.json', users);
@@ -320,7 +334,6 @@ app.post('/api/customers/:customerId/cars', authenticateToken, (req, res) => {
     res.status(201).json(newCar);
 });
 
-// ✅ NEW: Edit car details
 app.put('/api/customers/:customerId/cars/:carId', authenticateToken, (req, res) => {
     const customers = readData('customers.json');
     const customer = customers.find(c => c.id === req.params.customerId);
@@ -329,7 +342,6 @@ app.put('/api/customers/:customerId/cars/:carId', authenticateToken, (req, res) 
     const carIndex = customer.cars.findIndex(c => c.id === req.params.carId);
     if (carIndex === -1) return res.status(404).json({ error: 'Car not found' });
     
-    // Preserve services array
     const services = customer.cars[carIndex].services;
     customer.cars[carIndex] = { ...customer.cars[carIndex], ...req.body, services };
     writeData('customers.json', customers);
@@ -360,7 +372,6 @@ app.post('/api/customers/:customerId/cars/:carId/services', authenticateToken, (
     res.status(201).json(newService);
 });
 
-// ✅ NEW: Edit service record
 app.put('/api/customers/:customerId/cars/:carId/services/:serviceId', authenticateToken, (req, res) => {
     const customers = readData('customers.json');
     const customer = customers.find(c => c.id === req.params.customerId);
@@ -443,6 +454,18 @@ app.get('/api/technicians', authenticateToken, requireRole('admin'), (req, res) 
     res.json(readData('technicians.json'));
 });
 
+app.get('/api/technicians/public', (req, res) => {
+    const technicians = readData('technicians.json');
+    const publicTechs = technicians.map(t => ({
+        id: t.id,
+        name: t.name,
+        role: t.role,
+        specialty: t.specialty,
+        phone: t.phone
+    }));
+    res.json(publicTechs);
+});
+
 app.get('/api/technicians/me', authenticateToken, requireRole('technician'), (req, res) => {
     const technicians = readData('technicians.json');
     const tech = technicians.find(t => t.id === req.user.technicianId);
@@ -473,18 +496,15 @@ app.post('/api/technicians', authenticateToken, requireRole('admin'), (req, res)
     res.status(201).json(newTech);
 });
 
-// ✅ NEW: Edit technician
 app.put('/api/technicians/:id', authenticateToken, requireRole('admin'), (req, res) => {
     const technicians = readData('technicians.json');
     const index = technicians.findIndex(t => t.id === req.params.id);
     if (index === -1) return res.status(404).json({ error: 'Not found' });
     
-    // Don't allow changing username via this endpoint
     const { username, password, ...updates } = req.body;
     technicians[index] = { ...technicians[index], ...updates };
     writeData('technicians.json', technicians);
     
-    // Also update user name if changed
     if (updates.name) {
         const users = readData('users.json');
         const userIndex = users.findIndex(u => u.technicianId === req.params.id);
@@ -521,7 +541,6 @@ app.post('/api/inventory', authenticateToken, requireRole('admin'), (req, res) =
     res.status(201).json(newItem);
 });
 
-// ✅ NEW: Edit inventory item
 app.put('/api/inventory/:id', authenticateToken, requireRole('admin'), (req, res) => {
     const inventory = readData('inventory.json');
     const index = inventory.findIndex(i => i.id === req.params.id);
@@ -539,7 +558,6 @@ app.delete('/api/inventory/:id', authenticateToken, requireRole('admin'), (req, 
 });
 
 // ============ BACKUP & RESTORE ============
-// ✅ NEW: Export all data as JSON backup
 app.get('/api/backup', authenticateToken, requireRole('admin'), (req, res) => {
     const allData = {
         users: readData('users.json'),
@@ -552,7 +570,6 @@ app.get('/api/backup', authenticateToken, requireRole('admin'), (req, res) => {
         version: '1.0'
     };
     
-    // Also save a copy to backups folder
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const backupFile = path.join(backupDir, `manual-backup-${timestamp}.json`);
     fs.writeFileSync(backupFile, JSON.stringify(allData, null, 2));
@@ -560,7 +577,6 @@ app.get('/api/backup', authenticateToken, requireRole('admin'), (req, res) => {
     res.json(allData);
 });
 
-// ✅ NEW: Import/Restore data from backup
 app.post('/api/restore', authenticateToken, requireRole('admin'), (req, res) => {
     const backupData = req.body;
     
@@ -568,7 +584,6 @@ app.post('/api/restore', authenticateToken, requireRole('admin'), (req, res) => 
         return res.status(400).json({ error: 'Invalid backup file format' });
     }
     
-    // Create safety backup before restore
     const safetyTimestamp = new Date().toISOString().replace(/[:.]/g, '-');
     const safetyBackup = path.join(backupDir, `pre-restore-${safetyTimestamp}.json`);
     const currentData = {
@@ -583,7 +598,6 @@ app.post('/api/restore', authenticateToken, requireRole('admin'), (req, res) => 
     };
     fs.writeFileSync(safetyBackup, JSON.stringify(currentData, null, 2));
     
-    // Restore data
     if (backupData.users) writeData('users.json', backupData.users);
     if (backupData.customers) writeData('customers.json', backupData.customers);
     if (backupData.appointments) writeData('appointments.json', backupData.appointments);
@@ -598,7 +612,6 @@ app.post('/api/restore', authenticateToken, requireRole('admin'), (req, res) => 
     });
 });
 
-// ✅ NEW: List all backups
 app.get('/api/backups', authenticateToken, requireRole('admin'), (req, res) => {
     const backups = fs.readdirSync(backupDir)
         .filter(f => f.endsWith('.json'))
@@ -615,21 +628,6 @@ app.get('/api/backups', authenticateToken, requireRole('admin'), (req, res) => {
 });
 
 // ============ FALLBACK ============
-//   injected code start 
-   // Allow public access to technician list (for the homepage)
-app.get('/api/technicians/public', (req, res) => {
-    const technicians = readData('technicians.json');
-    // Remove sensitive info like passwords before sending to public
-    const publicTechs = technicians.map(t => ({
-        id: t.id,
-        name: t.name,
-        role: t.role,
-        specialty: t.specialty,
-        phone: t.phone
-    }));
-    res.json(publicTechs);
-});
-    // injected code end 
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
@@ -640,7 +638,7 @@ seedData();
 app.listen(PORT, () => {
     console.log('');
     console.log('╔════════════════════════════════════════════════════╗');
-    console.log('║   🚗 Mehran Autos - Mehran Autos Server           ║');
+    console.log('║   🚗 AutoCare Pro - Mehran Autos Server           ║');
     console.log('║   ✅ Server: http://localhost:' + PORT + '                  ║');
     console.log('║   📁 Data: ./data/                                ║');
     console.log('║   💾 Backups: ./backups/                          ║');

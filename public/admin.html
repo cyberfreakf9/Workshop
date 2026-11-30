@@ -18,7 +18,7 @@
                 </button>
                 <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">A</div>
                 <div>
-                    <h1 class="text-lg font-bold text-slate-900">AutoCare <span class="text-blue-600">Admin</span></h1>
+                    <h1 class="text-lg font-bold text-slate-900">Mehran Autos <span class="text-blue-600">Admin</span></h1>
                     <p class="text-xs text-slate-500">Workshop Management Panel</p>
                 </div>
             </div>
@@ -121,6 +121,18 @@
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-100 p-6">
                         <h3 class="text-lg font-bold text-slate-900 mb-4">⚡ Quick Actions</h3>
+                        <!-- Add this inside the grid where "Recent Jobs" is, or right below it -->
+<div class="bg-white rounded-2xl border border-slate-100 p-6 mt-6">
+    <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900">🔔 Recent Customer Registrations</h3>
+        <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">New</span>
+    </div>
+    <div id="recent-registrations-list" class="space-y-3">
+        <!-- Populated by JS -->
+    </div>
+</div>
+                          <!-- step 3 notification job code added start here  -->
+                          <!-- step 3 notificiation job dode end here  -->
                         <div class="grid grid-cols-2 gap-3">
                             <button onclick="showSection('appointments')" class="p-4 bg-orange-50 hover:bg-orange-100 rounded-xl text-left transition">
                                 <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center mb-2">
@@ -724,32 +736,99 @@
         let currentJobFilter = 'all';
         let currentApptFilter = 'all';
 
-      async function initAdmin() {
+//       async function initAdmin() {
+//     if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'admin') {
+//         window.location.href = 'login.html';
+//         return;
+//     }
+
+//     try {
+//         const [customers, technicians, jobs, inventory, appointments] = await Promise.all([
+//             api.getCustomers(),
+//             api.getTechnicians(),
+//             api.getJobs(),
+//             api.getInventory(),
+//             api.getAppointments()  // ✅ This fetches all appointments
+//         ]);
+
+//         adminData = { customers, technicians, jobs, inventory, appointments };
+//         renderAllAdmin();
+//         updateWorkshopStatus();
+//     } catch (error) {
+//         console.error('Error loading admin data:', error);
+//         alert('❌ Error loading data. Please try again.');
+//         api.logout();
+//         window.location.href = 'login.html';
+//     }
+//       }
+// // }
+    //   updated initfunction start here 
+    //    init function end here 
+  async function initAdmin() {
+    // Check if logged in as admin
     if (!api.isLoggedIn() || api.getCurrentUser()?.role !== 'admin') {
+        console.log('⚠️ Not logged in as admin, redirecting to login');
         window.location.href = 'login.html';
         return;
     }
 
-    try {
-        const [customers, technicians, jobs, inventory, appointments] = await Promise.all([
-            api.getCustomers(),
-            api.getTechnicians(),
-            api.getJobs(),
-            api.getInventory(),
-            api.getAppointments()  // ✅ This fetches all appointments
-        ]);
+    console.log('🔄 Loading admin data...');
 
+    try {
+        // Load each data source separately with error handling
+        let customers = [], technicians = [], jobs = [], inventory = [], appointments = [];
+
+        try {
+            customers = await api.getCustomers();
+            console.log('✅ Customers loaded:', customers.length);
+        } catch (e) {
+            console.error('❌ Failed to load customers:', e.message);
+        }
+
+        try {
+            technicians = await api.getTechnicians();
+            console.log('✅ Technicians loaded:', technicians.length);
+        } catch (e) {
+            console.error('❌ Failed to load technicians:', e.message);
+        }
+
+        try {
+            jobs = await api.getJobs();
+            console.log('✅ Jobs loaded:', jobs.length);
+        } catch (e) {
+            console.error('❌ Failed to load jobs:', e.message);
+        }
+
+        try {
+            inventory = await api.getInventory();
+            console.log('✅ Inventory loaded:', inventory.length);
+        } catch (e) {
+            console.error('❌ Failed to load inventory:', e.message);
+        }
+
+        try {
+            appointments = await api.getAppointments();
+            console.log('✅ Appointments loaded:', appointments.length);
+        } catch (e) {
+            console.error('❌ Failed to load appointments:', e.message);
+        }
+
+        // Set adminData even if some failed
         adminData = { customers, technicians, jobs, inventory, appointments };
+        
+        console.log('📊 Final adminData:', adminData);
+        
+        // Render everything
         renderAllAdmin();
         updateWorkshopStatus();
+        
     } catch (error) {
-        console.error('Error loading admin data:', error);
-        alert('❌ Error loading data. Please try again.');
-        api.logout();
-        window.location.href = 'login.html';
+        console.error('❌ Critical error in initAdmin:', error);
+        alert('❌ Error loading data: ' + error.message + '\n\nCheck browser console (F12) for details.');
     }
 }
-        function updateWorkshopStatus() {
+    /////////////////////////////
+    function updateWorkshopStatus() {
     const now = new Date();
     const day = now.getDay(); // 0=Sunday, 1=Monday ... 5=Friday, 6=Saturday
     const hour = now.getHours(); // 0 to 23
@@ -832,6 +911,7 @@ function confirmLogout() {
 
         // ============ DASHBOARD ============
         function renderDashboard() {
+            // renderRecentRegistrations();
             const today = new Date().toISOString().split('T')[0];
             const todayJobs = adminData.jobs.filter(j => j.createdAt.startsWith(today));
             document.getElementById('stat-today-jobs').textContent = todayJobs.length;
@@ -853,6 +933,7 @@ function confirmLogout() {
                     const text = j.status === 'completed' ? 'Completed' : j.status === 'in-progress' ? 'In Progress' : 'Pending';
                     return `<div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl"><div class="flex-1 min-w-0"><p class="font-semibold text-slate-900 text-sm truncate">${j.customer} • ${j.plate}</p><p class="text-xs text-slate-500">${j.service} • ${j.tech}</p></div><span class="text-xs font-semibold px-2 py-1 rounded-full ${color}">${text}</span></div>`;
                 }).join('');
+                 renderRecentRegistrations();
         }
 
         // ============ APPOINTMENTS ============
@@ -1804,6 +1885,73 @@ function showNotification(message, type = 'success') {
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
         initAdmin();
+        // renderregister code start 
+        // ✅ COMPLETE: Render Recent Customer Registrations
+function renderRecentRegistrations() {
+    const list = document.getElementById('recent-registrations-list');
+    
+    // Safety check: if element doesn't exist, stop here
+    if (!list) {
+        console.warn('⚠️ recent-registrations-list element not found');
+        return;
+    }
+
+    // Check if adminData exists
+    if (!adminData || !adminData.customers) {
+        list.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">No data available</p>';
+        return;
+    }
+
+    // Sort customers by newest first (using registeredAt date)
+    const newestCustomers = [...adminData.customers]
+        .sort((a, b) => {
+            const dateA = a.registeredAt ? new Date(a.registeredAt).getTime() : 0;
+            const dateB = b.registeredAt ? new Date(b.registeredAt).getTime() : 0;
+            return dateB - dateA; // Newest first
+        })
+        .slice(0, 5); // Show only top 5
+
+    // Handle empty list
+    if (newestCustomers.length === 0) {
+        list.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">No customers registered yet</p>';
+        return;
+    }
+
+    // Render each customer
+    list.innerHTML = newestCustomers.map(c => {
+        // Check if registered in last 24 hours
+        const isVeryNew = c.registeredAt && (Date.now() - new Date(c.registeredAt).getTime() < 86400000);
+        
+        // Get initials for avatar
+        const initials = c.name ? c.name.charAt(0).toUpperCase() : '?';
+        
+        // Count cars
+        const carCount = c.cars ? c.cars.length : 0;
+        
+        return `
+            <div class="flex items-center justify-between p-3 ${isVeryNew ? 'bg-green-50 border border-green-200' : 'bg-slate-50 border border-slate-100'} rounded-xl transition hover:shadow-sm">
+                <div class="flex items-center space-x-3 flex-1 min-w-0">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                        ${initials}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-slate-900 text-sm truncate">
+                            ${c.name || 'Unknown'}
+                            ${isVeryNew ? '<span class="text-xs bg-green-500 text-white px-1.5 py-0.5 rounded ml-1 font-bold">NEW</span>' : ''}
+                        </p>
+                        <p class="text-xs text-slate-500 truncate">
+                            ${c.phone || 'No phone'} • ${carCount} car${carCount !== 1 ? 's' : ''}
+                        </p>
+                    </div>
+                </div>
+                <button onclick="viewCustomer('${c.id}')" class="text-blue-600 text-xs font-semibold hover:underline flex-shrink-0 ml-2">
+                    View →
+                </button>
+            </div>
+        `;
+    }).join('');
+}
+        // renderregister code end
     </script>
      <!-- modal logout code start -->
       <!-- ✅ PROFESSIONAL LOGOUT MODAL -->
@@ -1829,5 +1977,7 @@ function showNotification(message, type = 'success') {
         </div>
     </div>
 </div>
+ 
+    <!-- /////////////////////////// -->
 </body>
 </html>
