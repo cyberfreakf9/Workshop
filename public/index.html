@@ -43,7 +43,7 @@
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 shadow-lg">
+        <!-- <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 shadow-lg">
             <nav class="px-6 py-4 space-y-1">
                 <a href="index.html" class="block text-blue-600 font-semibold py-3 px-3 rounded-lg bg-blue-50">🏠 Home</a>
                 <a href="about.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">ℹ️ About Us</a>
@@ -53,7 +53,27 @@
                     <a href="login.html" class="block bg-blue-600 text-white px-5 py-3 rounded-xl text-center font-semibold hover:bg-blue-700 transition">🔐 Login</a>
                 </div>
             </nav>
+        </div> -->
+       <!-- ✅ UPDATED MOBILE MENU WITH REGISTER BUTTON -->
+<div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 shadow-lg">
+    <nav class="px-6 py-4 space-y-1">
+        <a href="index.html" class="block text-blue-600 font-semibold py-3 px-3 rounded-lg bg-blue-50">🏠 Home</a>
+        <a href="about.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">ℹ️ About Us</a>
+        <a href="contact.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">📍 Contact</a>
+        <a href="faq.html" class="block text-slate-700 hover:text-blue-600 hover:bg-slate-50 py-3 px-3 rounded-lg transition">❓ FAQ</a>
+        
+        <div class="pt-2 border-t border-slate-100 mt-2 space-y-2">
+            <!-- ✅ REGISTER BUTTON (Green) -->
+            <a href="#" onclick="openRegisterModal(); toggleMobileMenu();" class="block bg-green-600 text-white px-5 py-3 rounded-xl text-center font-semibold hover:bg-green-700 transition shadow-md">
+                📝 Register
+            </a>
+            <!-- ✅ LOGIN BUTTON (Blue) -->
+            <a href="login.html" class="block bg-blue-600 text-white px-5 py-3 rounded-xl text-center font-semibold hover:bg-blue-700 transition">
+                🔐 Login
+            </a>
         </div>
+    </nav>
+</div>
     </header>
 
     <section class="py-16 px-6 text-center fade-in">

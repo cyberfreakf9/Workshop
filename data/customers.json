@@ -111,23 +111,36 @@
       {
         "id": "car17960432641440",
         "plate": "KKC-3434",
-        "make": "Unknown",
-        "model": "Unknown",
-        "year": 2026,
-        "color": "N/A",
+        "make": "Toyota",
+        "model": "Corolla Xli",
+        "year": 2015,
+        "color": "white",
         "engine": "Petrol",
-        "km": 0,
-        "services": []
+        "km": 85000,
+        "services": [
+          {
+            "id": "s1796145421244",
+            "type": "Brake Pad Replacement",
+            "date": "2026-11-29",
+            "km": 85000,
+            "cost": 6500,
+            "tech": "Abdul Hameed",
+            "parts": "MK Front wheel Brake Pad",
+            "warranty": 0,
+            "next": 0,
+            "notes": "General Brake service and front brake pad replacement"
+          }
+        ]
       },
       {
         "id": "car17960432641441",
         "plate": "KKU-336",
-        "make": "Unknown",
-        "model": "Unknown",
-        "year": 2026,
-        "color": "N/A",
+        "make": "Honda",
+        "model": "Civic Reborn",
+        "year": 2007,
+        "color": "Black",
         "engine": "Petrol",
-        "km": 0,
+        "km": 90000,
         "services": []
       }
     ]

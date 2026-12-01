@@ -14,7 +14,7 @@
       "call",
       "email"
     ],
-    "status": "confirmed",
+    "status": "completed",
     "createdAt": "2026-11-27T16:14:05.797Z",
     "notificationsSent": false
   },
@@ -33,26 +33,8 @@
       "call",
       "email"
     ],
-    "status": "confirmed",
+    "status": "completed",
     "createdAt": "2026-11-29T11:29:07.333Z"
-  },
-  {
-    "id": "b1795951813568",
-    "name": "Hassan Mhamood",
-    "phone": "03002467854",
-    "email": "hassan.mhamood4321@gmail.com",
-    "plate": "KKC-5647",
-    "date": "2026-11-30",
-    "time": "13:00",
-    "service": "Radiator Service",
-    "description": "need radiator service and change the coolant",
-    "notifyMethods": [
-      "whatsapp",
-      "call",
-      "email"
-    ],
-    "status": "confirmed",
-    "createdAt": "2026-11-29T11:30:13.569Z"
   },
   {
     "id": "b1795952101663",
@@ -69,7 +51,7 @@
       "call",
       "email"
     ],
-    "status": "confirmed",
+    "status": "completed",
     "createdAt": "2026-11-29T11:35:01.663Z"
   }
 ]
