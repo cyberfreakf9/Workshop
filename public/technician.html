@@ -223,131 +223,225 @@
                 .reduce((sum, j) => sum + (j.actualCost || j.cost || 0), 0);
         }
 
-        function renderTechJobs() {
-            const list = document.getElementById('tech-jobs-list');
-            let jobs = myJobs;
-            if (currentTechFilter !== 'all') jobs = jobs.filter(j => j.status === currentTechFilter);
-            jobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      function renderTechJobs() {
+    const list = document.getElementById('tech-jobs-list');
+    let jobs = myJobs;
+    
+    // Filter logic
+    if (currentTechFilter !== 'all') {
+        jobs = jobs.filter(j => j.status === currentTechFilter);
+    }
+    jobs = [...jobs].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-            if (jobs.length === 0) {
-                list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No jobs</p></div>';
-                return;
-            }
+    if (jobs.length === 0) {
+        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No jobs in this category</p></div>';
+        return;
+    }
 
-            list.innerHTML = jobs.map(j => {
-                const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' :
-                                   j.status === 'in-progress' ? 'bg-blue-100 text-blue-700 border-blue-200' :
-                                   'bg-orange-100 text-orange-700 border-orange-200';
-                const statusText = j.status === 'completed' ? '✓ Completed' : j.status === 'in-progress' ? '⚙️ In Progress' : '⏳ Pending';
-                return `
-                    <div class="bg-white p-5 rounded-2xl border border-slate-100">
-                        <div class="flex items-start justify-between mb-3">
-                            <div>
-                                <div class="flex items-center space-x-2 mb-1">
-                                    <h4 class="font-bold text-slate-900">${j.customer}</h4>
-                                    <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${j.plate}</span>
-                                </div>
-                                <p class="text-sm text-slate-600">${j.service}</p>
-                                ${j.notes ? `<p class="text-xs text-slate-500 mt-1 italic">"${j.notes}"</p>` : ''}
-                            </div>
+    list.innerHTML = jobs.map(j => {
+        const statusColor = j.status === 'completed' ? 'bg-green-100 text-green-700 border-green-200' :
+                           j.status === 'in-progress' ? 'bg-blue-100 text-blue-700 border-blue-200' :
+                           'bg-orange-100 text-orange-700 border-orange-200';
+        const statusText = j.status === 'completed' ? '✓ Completed' : j.status === 'in-progress' ? '⚙️ In Progress' : '⏳ Pending';
+        
+        return `
+            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2 mb-1">
+                            <h4 class="font-bold text-slate-900">${j.customer}</h4>
+                            <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${j.plate}</span>
                             <span class="text-xs font-semibold px-2 py-1 rounded-full border ${statusColor}">${statusText}</span>
                         </div>
-                        ${j.partsUsed ? `<p class="text-xs text-slate-600 mb-2"><strong>Parts:</strong> ${j.partsUsed}</p>` : ''}
-                        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-                            <span class="text-lg font-bold text-slate-900">$${j.actualCost || j.cost || 0}</span>
-                            <button onclick="openUpdateJob('${j.id}')" class="bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-orange-600">
-                                ${j.status === 'completed' ? 'View / Edit' : 'Update Job'}
-                            </button>
-                        </div>
-                    </div>`;
-            }).join('');
-        }
+                        <p class="text-sm text-slate-600">${j.service} • 📞 ${j.phone || 'No Phone'}</p>
+                        ${j.notes ? `<p class="text-xs text-slate-500 mt-1 italic">"${j.notes}"</p>` : ''}
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <span class="text-lg font-bold text-slate-900">$${j.actualCost || j.cost || 0}</span>
+                        
+                        <!-- ✅ STATUS DROPDOWN -->
+                        <select onchange="updateJobStatus('${j.id}', this.value)" class="text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-600 bg-white">
+                            <option value="pending" ${j.status === 'pending' ? 'selected' : ''}>⏳ Pending</option>
+                            <option value="in-progress" ${j.status === 'in-progress' ? 'selected' : ''}>⚙️ In Progress</option>
+                            <option value="completed" ${j.status === 'completed' ? 'selected' : ''}>✓ Completed</option>
+                        </select>
+                        
+                        <!-- ✅ DELETE BUTTON -->
+                        <button onclick="deleteJob('${j.id}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg transition" title="Delete Job">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
 
+// ✅ Helper function to update job status
+async function updateJobStatus(jobId, newStatus) {
+    try {
+        await api.updateJob(jobId, { status: newStatus });
+        // Refresh data
+        myJobs = await api.getMyJobs();
+        appointments = await api.getAppointments(); // Refresh appointments too
+        renderTechAll();
+    } catch (error) {
+        alert('❌ Error updating job: ' + error.message);
+        renderTechJobs(); // Revert UI on error
+    }
+}
+
+// ✅ Helper function to delete job
+async function deleteJob(jobId) {
+    if (!confirm('Are you sure you want to delete this job? This will also remove the appointment.')) return;
+    
+    try {
+        await api.deleteJob(jobId);
+        // Refresh data
+        myJobs = await api.getMyJobs();
+        appointments = await api.getAppointments();
+        renderTechAll();
+    } catch (error) {
+        alert('❌ Error deleting job: ' + error.message);
+    }
+}
+
+//    function renderTechAppointments() {
+//     const list = document.getElementById('tech-appointments-list');
+//     const today = new Date().toISOString().split('T')[0];
+    
+//     // 1. Get the logged-in technician's specialty (lowercase for easy matching)
+//     const mySpecialty = currentTech ? currentTech.specialty.toLowerCase() : '';
+
+//     // 2. Filter appointments
+//     const upcoming = appointments.filter(a => {
+//         // First: Remove past dates and completed/cancelled jobs
+//         if (a.date < today || a.status === 'completed' || a.status === 'cancelled') return false;
+
+//         const service = a.service.toLowerCase();
+//         const description = a.description ? a.description.toLowerCase() : '';
+//         const combinedText = service + ' ' + description; // Check both service name and description
+
+//         // If specialty is "General", show everything
+//         if (mySpecialty.includes('general')) return true;
+
+//         // 🔧 AC & Radiator Specialist
+//         if (mySpecialty.includes('ac') || mySpecialty.includes('radiator')) {
+//             return combinedText.includes('ac') || 
+//                    combinedText.includes('radiator') || 
+//                    combinedText.includes('coolant') || 
+//                    combinedText.includes('gas') || 
+//                    combinedText.includes('heater') ||
+//                    combinedText.includes('temperature');
+//         }
+        
+//         // 🔧 Engine & Mechanical Specialist
+//         if (mySpecialty.includes('engine') || mySpecialty.includes('mechanical')) {
+//             return combinedText.includes('engine') || 
+//                    combinedText.includes('oil') || 
+//                    combinedText.includes('brake') || 
+//                    combinedText.includes('tun') || // catches 'tuning' and 'tunning'
+//                    combinedText.includes('belt') || 
+//                    combinedText.includes('transmission') || 
+//                    combinedText.includes('spark') ||
+//                    combinedText.includes('clutch');
+//         }
+
+//         // 🔧 Auto Electrician
+//         if (mySpecialty.includes('electrician')) {
+//             return combinedText.includes('electrical') || 
+//                    combinedText.includes('battery') || 
+//                    combinedText.includes('sensor') || 
+//                    combinedText.includes('wiring') || 
+//                    combinedText.includes('alternator') ||
+//                    combinedText.includes('light');
+//         }
+
+//         // 🔧 Body & Paint
+//         if (mySpecialty.includes('body') || mySpecialty.includes('paint')) {
+//             return combinedText.includes('body') || 
+//                    combinedText.includes('paint') || 
+//                    combinedText.includes('dent') || 
+//                    combinedText.includes('scratch') || 
+//                    combinedText.includes('polish') ||
+//                    combinedText.includes('accident');
+//         }
+
+//         // 🔧 Tires & Alignment
+//         if (mySpecialty.includes('tire') || mySpecialty.includes('alignment')) {
+//             return combinedText.includes('tire') || 
+//                    combinedText.includes('wheel') || 
+//                    combinedText.includes('alignment') || 
+//                    combinedText.includes('balancing') || 
+//                    combinedText.includes('puncture');
+//         }
+
+//         // 🔧 Diagnostics
+//         if (mySpecialty.includes('diagnostic')) {
+//             return combinedText.includes('diagnostic') || 
+//                    combinedText.includes('scan') || 
+//                    combinedText.includes('obd') ||
+//                    combinedText.includes('check engine');
+//         }
+
+//         // Default: If no specific match, show it (Safety net)
+//         return true;
+//     });
+    
+//     // 3. Render the list (Same as before)
+//     if (upcoming.length === 0) {
+//         list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No upcoming appointments for your specialty</p></div>';
+//         return;
+//     }
+
+//     list.innerHTML = upcoming.sort((a, b) => new Date(a.date) - new Date(b.date)).map(appt => {
+//         const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+//         const isToday = appt.date === today;
+        
+//         return `
+//             <div class="bg-white p-5 rounded-2xl border ${isToday ? 'border-orange-300 bg-orange-50' : 'border-slate-100'}">
+//                 <div class="flex items-start justify-between mb-3">
+//                     <div>
+//                         <div class="flex items-center space-x-2 mb-1">
+//                             <h4 class="font-bold text-slate-900">${appt.name}</h4>
+//                             <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${appt.plate}</span>
+//                             ${isToday ? '<span class="text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full font-semibold">TODAY</span>' : ''}
+//                         </div>
+//                         <p class="text-sm text-slate-600 font-semibold">${appt.service}</p>
+//                     </div>
+//                 </div>
+//                 <div class="grid grid-cols-2 gap-3 text-sm mb-3">
+//                     <div>
+//                         <p class="text-slate-500 text-xs">Date</p>
+//                         <p class="font-semibold text-slate-900">${formattedDate}</p>
+//                     </div>
+//                     <div>
+//                         <p class="text-slate-500 text-xs">Time</p>
+//                         <p class="font-semibold text-slate-900">${appt.time}</p>
+//                     </div>
+//                 </div>
+//                 <div class="bg-white p-3 rounded-lg border border-slate-200">
+//                     <p class="text-xs text-slate-500 mb-1">Description:</p>
+//                     <p class="text-sm text-slate-700">${appt.description}</p>
+//                 </div>
+//                 <div class="mt-3 flex space-x-2">
+//                     <a href="tel:${appt.phone}" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-blue-700">Call Customer</a>
+//                     <a href="https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}" target="_blank" class="flex-1 bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-green-600">WhatsApp</a>
+//                 </div>
+//             </div>
+//         `;
+//     }).join('');
+// }
+    //    function rendertechappointment updated start 
    function renderTechAppointments() {
     const list = document.getElementById('tech-appointments-list');
     const today = new Date().toISOString().split('T')[0];
     
-    // 1. Get the logged-in technician's specialty (lowercase for easy matching)
-    const mySpecialty = currentTech ? currentTech.specialty.toLowerCase() : '';
-
-    // 2. Filter appointments
-    const upcoming = appointments.filter(a => {
-        // First: Remove past dates and completed/cancelled jobs
-        if (a.date < today || a.status === 'completed' || a.status === 'cancelled') return false;
-
-        const service = a.service.toLowerCase();
-        const description = a.description ? a.description.toLowerCase() : '';
-        const combinedText = service + ' ' + description; // Check both service name and description
-
-        // If specialty is "General", show everything
-        if (mySpecialty.includes('general')) return true;
-
-        // 🔧 AC & Radiator Specialist
-        if (mySpecialty.includes('ac') || mySpecialty.includes('radiator')) {
-            return combinedText.includes('ac') || 
-                   combinedText.includes('radiator') || 
-                   combinedText.includes('coolant') || 
-                   combinedText.includes('gas') || 
-                   combinedText.includes('heater') ||
-                   combinedText.includes('temperature');
-        }
-        
-        // 🔧 Engine & Mechanical Specialist
-        if (mySpecialty.includes('engine') || mySpecialty.includes('mechanical')) {
-            return combinedText.includes('engine') || 
-                   combinedText.includes('oil') || 
-                   combinedText.includes('brake') || 
-                   combinedText.includes('tun') || // catches 'tuning' and 'tunning'
-                   combinedText.includes('belt') || 
-                   combinedText.includes('transmission') || 
-                   combinedText.includes('spark') ||
-                   combinedText.includes('clutch');
-        }
-
-        // 🔧 Auto Electrician
-        if (mySpecialty.includes('electrician')) {
-            return combinedText.includes('electrical') || 
-                   combinedText.includes('battery') || 
-                   combinedText.includes('sensor') || 
-                   combinedText.includes('wiring') || 
-                   combinedText.includes('alternator') ||
-                   combinedText.includes('light');
-        }
-
-        // 🔧 Body & Paint
-        if (mySpecialty.includes('body') || mySpecialty.includes('paint')) {
-            return combinedText.includes('body') || 
-                   combinedText.includes('paint') || 
-                   combinedText.includes('dent') || 
-                   combinedText.includes('scratch') || 
-                   combinedText.includes('polish') ||
-                   combinedText.includes('accident');
-        }
-
-        // 🔧 Tires & Alignment
-        if (mySpecialty.includes('tire') || mySpecialty.includes('alignment')) {
-            return combinedText.includes('tire') || 
-                   combinedText.includes('wheel') || 
-                   combinedText.includes('alignment') || 
-                   combinedText.includes('balancing') || 
-                   combinedText.includes('puncture');
-        }
-
-        // 🔧 Diagnostics
-        if (mySpecialty.includes('diagnostic')) {
-            return combinedText.includes('diagnostic') || 
-                   combinedText.includes('scan') || 
-                   combinedText.includes('obd') ||
-                   combinedText.includes('check engine');
-        }
-
-        // Default: If no specific match, show it (Safety net)
-        return true;
-    });
+    const upcoming = appointments.filter(a => a.date >= today && a.status !== 'cancelled');
     
-    // 3. Render the list (Same as before)
     if (upcoming.length === 0) {
-        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No upcoming appointments for your specialty</p></div>';
+        list.innerHTML = '<div class="bg-white rounded-2xl border border-slate-100 p-12 text-center"><p class="text-slate-400">No upcoming appointments</p></div>';
         return;
     }
 
@@ -355,41 +449,127 @@
         const formattedDate = new Date(appt.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
         const isToday = appt.date === today;
         
+        const statusColors = {
+            'pending': 'bg-orange-100 text-orange-700 border-orange-200',
+            'confirmed': 'bg-blue-100 text-blue-700 border-blue-200',
+            'completed': 'bg-green-100 text-green-700 border-green-200',
+            'cancelled': 'bg-slate-100 text-slate-700 border-slate-200'
+        };
+        const currentStatusClass = statusColors[appt.status] || statusColors['pending'];
+
+        // ✅ Show Cost (Default to 0 if not set)
+        const currentCost = appt.cost || 0;
+
         return `
-            <div class="bg-white p-5 rounded-2xl border ${isToday ? 'border-orange-300 bg-orange-50' : 'border-slate-100'}">
-                <div class="flex items-start justify-between mb-3">
-                    <div>
-                        <div class="flex items-center space-x-2 mb-1">
-                            <h4 class="font-bold text-slate-900">${appt.name}</h4>
+            <div class="bg-white p-5 rounded-2xl border ${isToday ? 'border-orange-300 bg-orange-50' : 'border-slate-100'} shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <h4 class="font-bold text-slate-900 text-lg">${appt.name}</h4>
                             <span class="font-mono text-xs bg-slate-100 px-2 py-0.5 rounded">${appt.plate}</span>
+                            <span class="text-xs font-semibold px-2 py-1 rounded-full border ${currentStatusClass} uppercase">${appt.status}</span>
                             ${isToday ? '<span class="text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full font-semibold">TODAY</span>' : ''}
                         </div>
-                        <p class="text-sm text-slate-600 font-semibold">${appt.service}</p>
+                        
+                        <p class="text-sm text-slate-600 font-semibold mb-2">${appt.service}</p>
+                        <p class="text-sm text-slate-700 mb-1">📞 <strong>Phone:</strong> ${appt.phone || 'No Phone Provided'}</p>
+                        
+                        <div class="grid grid-cols-2 gap-3 text-sm mb-3 mt-3">
+                            <div><p class="text-slate-500 text-xs">Date</p><p class="font-semibold text-slate-900">${formattedDate}</p></div>
+                            <div><p class="text-slate-500 text-xs">Time</p><p class="font-semibold text-slate-900">${appt.time}</p></div>
+                        </div>
+                        
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <p class="text-xs text-slate-500 mb-1">Description:</p>
+                            <p class="text-sm text-slate-700">${appt.description}</p>
+                        </div>
                     </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3 text-sm mb-3">
-                    <div>
-                        <p class="text-slate-500 text-xs">Date</p>
-                        <p class="font-semibold text-slate-900">${formattedDate}</p>
+
+                    <div class="flex flex-col space-y-3 min-w-[200px]">
+                        <!-- ✅ COST DISPLAY & EDIT BUTTON -->
+                        <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 text-center">
+                            <p class="text-xs text-blue-600 font-semibold mb-1">Estimated Cost</p>
+                            <p class="text-xl font-bold text-blue-900">$${currentCost}</p>
+                            <button onclick='openEditApptModal(${JSON.stringify(appt).replace(/'/g, "&apos;")})' class="mt-2 w-full bg-blue-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-blue-700 font-semibold">
+                                ✏️ Edit & Set Price
+                            </button>
+                        </div>
+
+                        <!-- STATUS DROPDOWN -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Update Status:</label>
+                            <select onchange="updateTechAppointmentStatus('${appt.id}', this.value)" class="w-full text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-600 bg-white">
+                                <option value="pending" ${appt.status === 'pending' ? 'selected' : ''}>⏳ Pending</option>
+                                <option value="confirmed" ${appt.status === 'confirmed' ? 'selected' : ''}>✓ Confirmed</option>
+                                <option value="completed" ${appt.status === 'completed' ? 'selected' : ''}>✅ Completed</option>
+                                <option value="cancelled" ${appt.status === 'cancelled' ? 'selected' : ''}>✗ Cancelled</option>
+                            </select>
+                        </div>
+
+                        <!-- CALL & WHATSAPP -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="tel:${appt.phone}" class="bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-blue-700">📞 Call</a>
+                            <a href="https://wa.me/${appt.phone ? appt.phone.replace(/[^0-9]/g, '') : ''}" target="_blank" class="bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-green-600">💬 WhatsApp</a>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-slate-500 text-xs">Time</p>
-                        <p class="font-semibold text-slate-900">${appt.time}</p>
-                    </div>
-                </div>
-                <div class="bg-white p-3 rounded-lg border border-slate-200">
-                    <p class="text-xs text-slate-500 mb-1">Description:</p>
-                    <p class="text-sm text-slate-700">${appt.description}</p>
-                </div>
-                <div class="mt-3 flex space-x-2">
-                    <a href="tel:${appt.phone}" class="flex-1 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-blue-700">Call Customer</a>
-                    <a href="https://wa.me/${appt.phone.replace(/[^0-9]/g, '')}" target="_blank" class="flex-1 bg-green-500 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center hover:bg-green-600">WhatsApp</a>
                 </div>
             </div>
         `;
     }).join('');
 }
-        function renderTechHistory() {
+
+// ✅ NEW FUNCTIONS FOR EDIT MODAL
+function openEditApptModal(appt) {
+    document.getElementById('edit-appt-id').value = appt.id;
+    document.getElementById('edit-appt-service').value = appt.service;
+    document.getElementById('edit-appt-cost').value = appt.cost || 0;
+    document.getElementById('edit-appt-desc').value = appt.description || '';
+    document.getElementById('editApptModal').classList.remove('hidden');
+}
+
+async function handleEditAppointment(e) {
+    e.preventDefault();
+    const id = document.getElementById('edit-appt-id').value;
+    const data = {
+        service: document.getElementById('edit-appt-service').value,
+        cost: document.getElementById('edit-appt-cost').value,
+        description: document.getElementById('edit-appt-desc').value
+    };
+
+    try {
+        await api.updateAppointment(id, data);
+        appointments = await api.getAppointments(); // Refresh data
+        renderTechAppointments(); // Re-render list
+        document.getElementById('editApptModal').classList.add('hidden');
+        alert('✅ Appointment updated! You can now Confirm or Complete it.');
+    } catch (error) {
+        alert('❌ Error: ' + error.message);
+    }
+}
+
+// ✅ NEW FUNCTION TO HANDLE STATUS UPDATE
+async function updateTechAppointmentStatus(apptId, newStatus) {
+    try {
+        // Call the API to update status
+        await api.updateAppointment(apptId, { status: newStatus });
+        
+        // Refresh the appointments list from server
+        appointments = await api.getAppointments();
+        
+        // Re-render the list
+        renderTechAppointments();
+        
+        // Optional: Show a small success message
+        console.log(`✅ Appointment ${apptId} updated to ${newStatus}`);
+    } catch (error) {
+        console.error('❌ Error updating status:', error);
+        alert('Failed to update status. Please try again.');
+        // Revert the dropdown visually if it fails (simple reload)
+        renderTechAppointments();
+    }
+}
+
+    function renderTechHistory() {
             const list = document.getElementById('tech-history-list');
             const completed = myJobs.filter(j => j.status === 'completed').sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
             if (completed.length === 0) {
@@ -574,5 +754,38 @@ function confirmLogout() {
         </div>
     </div>
 </div>
-</body>
+     <!-- updated price show code start here  -->
+    <!-- ✅ EDIT APPOINTMENT MODAL -->
+<div id="editApptModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-lg mx-4">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-xl font-bold text-slate-900">Edit Appointment Details</h2>
+            <button onclick="document.getElementById('editApptModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-2xl">&times;</button>
+        </div>
+        <form id="editApptForm" onsubmit="handleEditAppointment(event)" class="space-y-4">
+            <input type="hidden" id="edit-appt-id">
+            
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Service Type</label>
+                <input type="text" id="edit-appt-service" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Estimated Cost / Payment ($)</label>
+                <input type="number" id="edit-appt-cost" min="0" step="0.01" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600" placeholder="Enter amount">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-1">Description / Notes</label>
+                <textarea id="edit-appt-desc" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button type="button" onclick="document.getElementById('editApptModal').classList.add('hidden')" class="flex-1 bg-slate-200 text-slate-700 py-2 rounded-lg font-semibold hover:bg-slate-300">Cancel</button>
+                <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+    </body>
 </html>

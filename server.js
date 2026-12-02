@@ -32,13 +32,13 @@ function readData(filename) {
 
 function writeData(filename, data) {
     const filepath = path.join(dataDir, filename);
-    const tempPath = filepath + '.tmp';
     try {
-        fs.writeFileSync(tempPath, JSON.stringify(data, null, 2), 'utf8');
-        fs.renameSync(tempPath, filepath);
+        // ✅ Direct write to avoid Windows file locking issues
+        fs.writeFileSync(filepath, JSON.stringify(data, null, 2), 'utf8');
+        console.log(`✅ Successfully saved ${filename}`);
         return true;
     } catch (err) {
-        console.error(`Error writing ${filename}:`, err);
+        console.error(`❌ CRITICAL ERROR writing ${filename}:`, err.message);
         return false;
     }
 }
@@ -154,34 +154,47 @@ app.post('/api/auth/login', (req, res) => {
 });
 
 app.post('/api/auth/register', (req, res) => {
+    console.log('📥 Registration attempt:', req.body.username);
+    
     const { username, password, name, phone, whatsapp, email, address, cars } = req.body;
 
+    // 1. Validation
     if (!username || !password || !name || !phone) {
         return res.status(400).json({ error: 'Name, Phone, Username, and Password are required' });
     }
     if (password.length < 6) {
-        return res.status(400).json({ error: 'Password must be at least 6 characters' });
+        return res.status(400).json({ error: 'Password must be at least 6 characters long' });
     }
 
     const users = readData('users.json');
-    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-        return res.status(400).json({ error: 'Username already taken' });
+    
+    // 2. Check if username exists
+    if (users.some(u => u.username.toLowerCase() === username.toLowerCase().trim())) {
+        return res.status(400).json({ error: 'Username already taken. Please choose another.' });
     }
 
+    // 3. Create IDs
     const newUserId = 'u' + Date.now();
     const newCustId = 'c' + Date.now();
 
+    // 4. Create User Account
     const newUser = {
         id: newUserId,
-        username: username.toLowerCase(),
+        username: username.toLowerCase().trim(),
         password: bcrypt.hashSync(password, 10),
         role: 'customer',
         name: name,
         customerId: newCustId
     };
     users.push(newUser);
-    writeData('users.json', users);
+    
+    // ✅ Check if save was successful
+    const usersSaved = writeData('users.json', users);
+    if (!usersSaved) {
+        return res.status(500).json({ error: 'Server failed to save user data. Check terminal for errors.' });
+    }
 
+    // 5. Create Customer Profile with Cars
     const customers = readData('customers.json');
     const newCustomer = {
         id: newCustId,
@@ -204,9 +217,15 @@ app.post('/api/auth/register', (req, res) => {
         }))
     };
     customers.push(newCustomer);
-    writeData('customers.json', customers);
 
-    res.json({ success: true, message: 'Registration successful!' });
+    // ✅ Check if save was successful
+    const customersSaved = writeData('customers.json', customers);
+    if (!customersSaved) {
+        return res.status(500).json({ error: 'Server failed to save customer data. Check terminal for errors.' });
+    }
+
+    console.log('✅ Registration successful for:', username);
+    res.json({ success: true, message: 'Registration successful! Please login.' });
 });
 
 app.put('/api/auth/change-password', authenticateToken, (req, res) => {
@@ -249,15 +268,90 @@ app.post('/api/appointments', (req, res) => {
     res.status(201).json(newAppt);
 });
 
-app.put('/api/appointments/:id', authenticateToken, requireRole('admin'), (req, res) => {
+// ✅ Allow Admin AND Technician to update appointment status
+// ✅ Allow Admin AND Technician to update appointment
+// ✅ Allow Admin AND Technician to update appointment
+// ✅ Allow Admin AND Technician to update appointment
+app.put('/api/appointments/:id', authenticateToken, requireRole('admin', 'technician'), (req, res) => {
     const appointments = readData('appointments.json');
     const index = appointments.findIndex(a => a.id === req.params.id);
     if (index === -1) return res.status(404).json({ error: 'Not found' });
-    appointments[index] = { ...appointments[index], ...req.body };
+    
+    const oldStatus = appointments[index].status;
+    const appt = appointments[index];
+
+    // ✅ Allow updating Cost, Service, and Description
+    if (req.body.cost !== undefined) appointments[index].cost = parseFloat(req.body.cost) || 0;
+    if (req.body.service) appointments[index].service = req.body.service;
+    if (req.body.description) appointments[index].description = req.body.description;
+    if (req.body.status) appointments[index].status = req.body.status;
+
+    // ✅ IF MARKED COMPLETED DIRECTLY
+    if (req.body.status === 'completed' && oldStatus !== 'completed') {
+        const jobs = readData('jobs.json');
+        const technicians = readData('technicians.json');
+        const existingJob = jobs.find(j => j.appointmentId === req.params.id);
+        
+        if (!existingJob) {
+            let techName = 'Admin';
+            let techId = null;
+            if (req.user.role === 'technician') {
+                const tech = technicians.find(t => t.id === req.user.technicianId);
+                if (tech) { techName = tech.name; techId = tech.id; }
+            }
+
+            jobs.push({
+                id: 'j' + Date.now(),
+                appointmentId: req.params.id,
+                customer: appt.name,
+                plate: appt.plate,
+                phone: appt.phone,
+                service: appt.service,
+                techId: techId,
+                tech: techName,
+                status: 'completed',
+                cost: appt.cost || 0, // ✅ USE APPOINTMENT COST
+                notes: appt.description,
+                completedAt: new Date().toISOString(),
+                createdAt: new Date().toISOString()
+            });
+            writeData('jobs.json', jobs);
+        }
+        appointments.splice(index, 1);
+        writeData('appointments.json', appointments);
+        return res.json({ success: true, message: 'Moved to Job History' });
+    }
+
+    // ✅ IF CONFIRMED: Create a Job entry
+    if (req.body.status === 'confirmed' && oldStatus !== 'confirmed') {
+        const jobs = readData('jobs.json');
+        const exists = jobs.find(j => j.appointmentId === req.params.id);
+        
+        if (!exists) {
+            const technicians = readData('technicians.json');
+            const tech = technicians.find(t => t.id === req.user.technicianId);
+            
+            jobs.push({
+                id: 'j' + Date.now(),
+                appointmentId: req.params.id,
+                customer: appt.name,
+                plate: appt.plate,
+                phone: appt.phone,
+                service: appt.service,
+                techId: req.user.technicianId,
+                tech: tech ? tech.name : 'Unknown',
+                status: 'pending',
+                cost: appt.cost || 0, // ✅ USE APPOINTMENT COST
+                notes: appt.description,
+                createdAt: new Date().toISOString()
+            });
+            writeData('jobs.json', jobs);
+        }
+    }
+    
     writeData('appointments.json', appointments);
     res.json(appointments[index]);
 });
-
 app.delete('/api/appointments/:id', authenticateToken, requireRole('admin'), (req, res) => {
     let appointments = readData('appointments.json');
     appointments = appointments.filter(a => a.id !== req.params.id);
@@ -424,27 +518,112 @@ app.post('/api/jobs', authenticateToken, requireRole('admin'), (req, res) => {
     res.status(201).json(newJob);
 });
 
+// ✅ Allow Technician to update their own jobs
+// ✅ Allow Technician to update their own jobs
+// ✅ Allow Technician to update their own jobs
 app.put('/api/jobs/:id', authenticateToken, (req, res) => {
     const jobs = readData('jobs.json');
     const index = jobs.findIndex(j => j.id === req.params.id);
     if (index === -1) return res.status(404).json({ error: 'Not found' });
+    
+    // Security: Only admin or the assigned tech can edit
     if (req.user.role === 'technician' && jobs[index].techId !== req.user.technicianId) {
         return res.status(403).json({ error: 'Not authorized' });
     }
-    
+
     const oldStatus = jobs[index].status;
     jobs[index] = { ...jobs[index], ...req.body, updatedAt: new Date().toISOString() };
+    
+    // ✅ IF COMPLETED: Update linked Appointment AND add to Customer History
     if (req.body.status === 'completed' && oldStatus !== 'completed') {
         jobs[index].completedAt = new Date().toISOString();
         jobs[index].actualCost = req.body.actualCost || jobs[index].cost;
+        
+        // 1. Delete the appointment
+        if (jobs[index].appointmentId) {
+            let appointments = readData('appointments.json');
+            appointments = appointments.filter(a => a.id !== jobs[index].appointmentId);
+            writeData('appointments.json', appointments);
+        }
+
+        // 2. ✅ ADD TO CUSTOMER SERVICE HISTORY
+        const job = jobs[index];
+        const customers = readData('customers.json');
+        
+        // Find customer by name (case-insensitive)
+        let customer = customers.find(c => c.name.toLowerCase() === job.customer.toLowerCase());
+        
+        // If customer doesn't exist in database yet, create them automatically
+        if (!customer) {
+            customer = { 
+                id: 'c' + Date.now(), 
+                name: job.customer, 
+                phone: job.phone || '', 
+                email: '',
+                cars: [] 
+            };
+            customers.push(customer);
+        }
+
+        // Find car by plate number
+        let car = customer.cars.find(c => c.plate.toUpperCase() === job.plate.toUpperCase());
+        
+        // If car isn't in their profile yet, add it automatically
+        if (!car) {
+            car = { 
+                id: 'car' + Date.now(), 
+                plate: job.plate.toUpperCase(), 
+                make: 'Unknown', 
+                model: 'Unknown', 
+                year: new Date().getFullYear(), 
+                km: 0, 
+                services: [] 
+            };
+            customer.cars.push(car);
+        }
+
+        // Create the service record
+        const newService = {
+            id: 's' + Date.now(),
+            type: job.service,
+            date: jobs[index].completedAt ? jobs[index].completedAt.split('T')[0] : new Date().toISOString().split('T')[0],
+            km: job.km || car.km || 0,
+            cost: jobs[index].actualCost || job.cost || 0,
+            tech: job.tech,
+            parts: job.partsUsed || '',
+            warranty: 0,
+            next: 0,
+            notes: job.notes || 'Completed via appointment booking'
+        };
+
+        // Add to car's history
+        car.services.push(newService);
+        writeData('customers.json', customers);
     }
+    
     writeData('jobs.json', jobs);
     res.json(jobs[index]);
 });
+// ✅ Allow Technician to delete their own jobs
+app.delete('/api/jobs/:id', authenticateToken, (req, res) => {
+    const jobs = readData('jobs.json');
+    const jobIndex = jobs.findIndex(j => j.id === req.params.id);
+    if (jobIndex === -1) return res.status(404).json({ error: 'Not found' });
+    
+    const job = jobs[jobIndex];
+    // Security check
+    if (req.user.role !== 'admin' && job.techId !== req.user.technicianId) {
+        return res.status(403).json({ error: 'Not authorized' });
+    }
 
-app.delete('/api/jobs/:id', authenticateToken, requireRole('admin'), (req, res) => {
-    let jobs = readData('jobs.json');
-    jobs = jobs.filter(j => j.id !== req.params.id);
+    // ✅ Delete the linked Appointment as well
+    if (job.appointmentId) {
+        let appointments = readData('appointments.json');
+        appointments = appointments.filter(a => a.id !== job.appointmentId);
+        writeData('appointments.json', appointments);
+    }
+
+    jobs.splice(jobIndex, 1);
     writeData('jobs.json', jobs);
     res.json({ success: true });
 });

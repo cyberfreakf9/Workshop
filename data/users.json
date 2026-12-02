@@ -53,5 +53,13 @@
     "role": "customer",
     "name": "Khalid Mahmood",
     "customerId": "c1796043264017"
+  },
+  {
+    "id": "u1796229677478",
+    "username": "mubeen123",
+    "password": "$2a$10$wVJxSmvxf7HhE7fcCMQGpezpe8wlSi7TtQo6eB.y/1r7fCkWGcdMS",
+    "role": "customer",
+    "name": "Mubeen ahmed",
+    "customerId": "c1796229677479"
   }
 ]

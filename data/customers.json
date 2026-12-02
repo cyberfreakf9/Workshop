@@ -62,6 +62,18 @@
             "warranty": 6,
             "next": 72500,
             "notes": ""
+          },
+          {
+            "id": "s1796237510934",
+            "type": "Radiator Service",
+            "date": "2026-12-02",
+            "km": 62500,
+            "cost": 1000,
+            "tech": "Abdul Hameed (Nikka)",
+            "parts": "",
+            "warranty": 0,
+            "next": 0,
+            "notes": "Need Radiator Service and coolant change"
           }
         ]
       }
@@ -129,6 +141,18 @@
             "warranty": 0,
             "next": 0,
             "notes": "General Brake service and front brake pad replacement"
+          },
+          {
+            "id": "s1796237523148",
+            "type": "Radiator Service",
+            "date": "2026-12-02",
+            "km": 85000,
+            "cost": 1000,
+            "tech": "Abdul Hameed (Nikka)",
+            "parts": "",
+            "warranty": 0,
+            "next": 0,
+            "notes": "Need Radiator Service and coolant change"
           }
         ]
       },
@@ -142,6 +166,41 @@
         "engine": "Petrol",
         "km": 90000,
         "services": []
+      }
+    ]
+  },
+  {
+    "id": "c1796229677479",
+    "name": "Mubeen ahmed",
+    "phone": "0313586745",
+    "whatsapp": "0313586745",
+    "email": "mubeen@gmail.com",
+    "address": "Flat A 18 Yousuf Plaza fb area  block 16",
+    "registeredAt": "2026-12-02T16:41:17.615Z",
+    "cars": [
+      {
+        "id": "car17962296776150",
+        "plate": "KAC-5634",
+        "make": "Toyota",
+        "model": "Corolla Xli",
+        "year": 2010,
+        "color": "white",
+        "engine": "Petrol",
+        "km": 75000,
+        "services": [
+          {
+            "id": "s1796235424064",
+            "type": "Engine Oil Change",
+            "date": "2026-12-02",
+            "km": 75000,
+            "cost": 6500,
+            "tech": "Abdul Hameed (Nikka)",
+            "parts": "",
+            "warranty": 0,
+            "next": 0,
+            "notes": "Need Oil change"
+          }
+        ]
       }
     ]
   }
