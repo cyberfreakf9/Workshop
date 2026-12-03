@@ -224,5 +224,22 @@
     "updatedAt": "2026-12-02T18:51:50.930Z",
     "completedAt": "2026-12-02T18:51:50.930Z",
     "actualCost": 1000
+  },
+  {
+    "id": "j1796318156211",
+    "appointmentId": "b1796318046558",
+    "customer": "Farhan khan",
+    "plate": "KCU-4543",
+    "phone": "0314874654",
+    "service": "Radiator Service",
+    "techId": "t2",
+    "tech": "Kamran",
+    "status": "completed",
+    "cost": 1500,
+    "notes": "Need radiator service and coolant change",
+    "createdAt": "2026-12-03T17:15:56.211Z",
+    "updatedAt": "2026-12-03T17:17:30.843Z",
+    "completedAt": "2026-12-03T17:17:30.843Z",
+    "actualCost": 1500
   }
 ]
